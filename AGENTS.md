@@ -11,7 +11,7 @@ Current user instructions and the actual repository state remain authoritative f
 ## Working context
 
 - `PROJECT_STATE.md` is the single canonical technical implementation snapshot and the Stage 4 document when shared with ChatGPT. It is orientation, not an automatically injected instruction; verify relevant code before making claims or changes.
-- Fixed supplementary context: `../Projects/Agencies/Faura Digital.md` contains broader positioning and ecosystem vision. Read it only when that context matters. No other fixed supplementary-document mapping is configured.
+- Fixed supplementary context: the agencies brief `../Projects/Agencies/README.md` (owner-reviewed 1 December 2026; start here) and `../Projects/Agencies/Faura Digital.md`, which contains broader positioning and ecosystem vision. Read them only when that context matters. No other fixed supplementary-document mapping is configured.
 - The Ukrainian redesign brief and files under `Materials/` are historical planning references, not maintained snapshots of current implementation. Read only relevant material. Stage 1–3 concepts and missing cross-project documents do not block project work.
 - Use current task instructions to define the requested scope within these rules. Do not infer permission for feature work, redesign, or release from context documents.
 
