@@ -4,12 +4,12 @@ This is the technical snapshot for the current repository. When shared with Chat
 
 ## 1. Current product
 
-The repository contains a public, single-page marketing site for a digital-products, technology, AI and venture agency. The current project identity is Faura Digital, while the app, metadata and several public URLs still use SAV.AGENCY during the rebranding and reconstruction phase. The site presents service offers and work, then invites prospective clients to request a Fit Check.
+Faura Digital is the English-language product and technology agency site. It describes the studio’s work for founders, creators, public-interest partners and the other Faura agencies. The public source uses the network’s Digital name, indigo pigment and existing technical origin.
 
 ## 2. Major capabilities
 
 - The page assembles a hero, agency story, proof strip, four capability areas, working method, studio, case cards, pricing and lead form. Navigation and responsive menu behavior are implemented in the React app.
-- Service offers and three case entries are authored in local TypeScript data. Pricing and case statuses are displayed content, not data supplied by a CMS or verified against live projects. Service areas are ordered Digital Products and AI, Websites, Marketing and Growth, Media and Content in the capabilities, pricing catalogue and footer, to match the digital-product positioning.
+- Ten offers in four categories retain their published commercial copy. A single portfolio entry links to the catalogue on this site. The workshop booking journey and its proposed team are labelled Example.
 - The current rendered site is English-only: the i18n provider fixes the locale to English. Ukrainian and Czech strings remain in source data but are not selectable through the current UI.
 - The Fit Check form posts to `/api/lead`. The Vercel-style function validates the email, trims and length-caps every field (keeps the Telegram message under its 4096-character limit), drops submissions that fill a hidden honeypot field, and sends the lead to configured Telegram chats. It has no lead database or other durable storage. The form keeps the visitor's answers on failure and shows a recovery message. The source path is implemented, but successful provider delivery depends on server environment configuration and has not been checked live.
 - The page has a skip link, an SVG favicon, an Apple touch icon, a 1200×630 share image, `robots.txt` and `sitemap.xml` (all in `public/`).
@@ -26,19 +26,19 @@ The frontend is a React 19 single-page app written in TypeScript and built with 
 - `src/components/sections/` — capability, story, method, cases, studio, pricing and lead-form UI.
 - `src/data/offers.ts` and `src/data/cases.ts` — static offer and portfolio content.
 - `src/lib/i18n.tsx` and `src/data/translations.ts` — fixed English runtime and retained locale strings.
-- `api/lead.ts` — form validation, field limits, honeypot and Telegram notification endpoint. The project `tsc` step covers only `src/`; check this file separately (it type-checks with `tsc --strict --module esnext --moduleResolution bundler`).
-- `public/` — favicon, touch icon, share image, robots and sitemap. All absolute URLs use `https://sav-agency.vercel.app/`.
-- `src/styles/globals.css` — colour tokens. `--text-muted` is `#8C8C96` (≥4.5:1 on the dark surfaces) and buttons with white labels use `--accent-fill` `#D63B00`; the brighter `--accent` `#FF4500` stays for marks and lines.
+- `api/lead.ts` — form validation, field limits, honeypot and Telegram notification endpoint. The client build type-checks `src/`; `npm run check:api` checks the handler.
+- `public/` — favicon, touch icon, share image, robots and sitemap. The canonical, Open Graph, robots and sitemap use `https://faura-digital-products-agency.vercel.app/`.
+- `src/styles/globals.css` — colour tokens. `--text-muted` is `#8C8C96` (≥4.5:1 on the dark surfaces) and buttons with white labels use `--accent-fill` `#5546B7`; the brighter `--accent` `#9992FF` stays for marks and lines.
 - `package.json` and `vite.config.ts` — existing `npm run dev`, `npm run build`, and `npm run preview` commands; Vite dev port is 3000.
 
 ## 5. Current limitations and decisions
 
-- The Faura Digital repository identity has not yet been carried through the frontend: visible branding, page metadata and legacy URLs still say SAV.AGENCY. Preserve these technical/public identifiers during the rebrand unless a task explicitly authorizes the migration.
+- Public naming and network links follow the [dated hub contract](docs/shared-content-contract.md). Final domain and language policy remain founder decisions.
 - Ukrainian and Czech localization data is present but runtime language selection is disabled by the current English-only implementation.
 - Offers and portfolio entries are local static content; there is no CMS or application persistence. Lead intake relies on Telegram configuration and is not stored in this app.
 - Provider environment, actual Vercel deployment, public-domain behavior and end-to-end lead delivery are unverified. Local source alone does not establish any of them.
-- Hosting as observed on 2026-11-17 (rechecked the same evening after the Vercel projects were renamed): the Vercel project `faura-digital` (`prj_3clk6CmgsKMG6AdaSVe1seRmCWN9`) in team `andrij-projects` now lists `https://faura-digital-products-agency.vercel.app/` as its only domain; `marketing-agency-seven-theta.vercel.app` is no longer listed. Its latest production deployment dates from 15 August 2026 and serves the same build (identical asset hashes) as `https://sav-agency.vercel.app/` and `https://marketing-agency-dusky.vercel.app/`, matching local commit `1d14bb5`. Those two older addresses are not domains of `faura-digital` and most likely run from the repository owner's Vercel account. Sister sites should link to `faura-digital-products-agency.vercel.app`. Telegram configuration was not rechecked: an earlier check found no environment variables on `faura-digital`, in which case its lead form returns 503. Canonical, Open Graph and sitemap URLs in this repository still use `sav-agency.vercel.app`.
-- `package-lock.json` is git-ignored, so each deployment resolves dependency versions afresh.
+- Hosting as observed on 2026-11-17 (rechecked the same evening after the Vercel projects were renamed): the Vercel project `faura-digital` (`prj_3clk6CmgsKMG6AdaSVe1seRmCWN9`) in team `andrij-projects` now lists `https://faura-digital-products-agency.vercel.app/` as its only domain; `marketing-agency-seven-theta.vercel.app` is no longer listed. Its latest production deployment dates from 15 August 2026 and serves the same build (identical asset hashes) as `https://sav-agency.vercel.app/` and `https://marketing-agency-dusky.vercel.app/`, matching local commit `1d14bb5`. Those two older addresses are not domains of `faura-digital` and most likely run from the repository owner's Vercel account. Sister sites should link to `faura-digital-products-agency.vercel.app`. Telegram configuration was not rechecked: an earlier check found no environment variables on `faura-digital`, in which case its lead form returns 503. That observation predates this brief-build branch.
+- The npm v3 lockfile is tracked. Reproduce in a clean checkout with `npm ci` on Node 22.12+ (22.x).
 
 ## 6. Verification checkpoint
 
@@ -48,3 +48,24 @@ Reviewed 2026-09-24 at branch `main`, commit `1d14bb5` (`Make public site Englis
 
 Not a fresh full review. Full audit and refinement pass on branch `main` at commit `8e9097d`, working tree uncommitted at the time of writing. Inspected all components, styles, data, the lead function, build configuration and the live URLs. Verified: `npm run build` passes; `api/lead.ts` type-checks and its handler was exercised with mock requests (GET health, 405, missing/invalid/oversized email, honeypot, not configured, string body, HTML escaping, long input capped below 4096 characters, Telegram failure); the rendered page at 1440×900 and 390×844 has no console errors, failed requests or horizontal overflow; an automated scan found no text below WCAG AA contrast; keyboard skip link, mobile menu (open, Escape) and the form error path were checked in Chromium. Not verified: real Telegram delivery, the live deployment after these changes, Safari and Firefox. The public site still shows the previous build until these changes are committed and deployed.
 
+
+### Brief build — 2 December 2026
+
+Implemented and checked locally on 3 December 2026, branch `yurii/brief-build`, base `9127c91`.
+
+| Milestone | Implementation | Evidence |
+|---|---|---|
+| M1 · done | Recovered the same project's lockfile and added a standalone API type-check. | Root package ranges and all 11 direct installed versions match. Fresh bundle and API type-check from copied source using the pre-existing packages in a temporary directory. Fresh install remains untested. |
+| M2 · done | English Faura Digital identity, metadata, share assets, four agency roles and handoffs, hub and Linkora footer. | Contract v1.2 byte comparison; local anchors, canonical, responsive navigation and mobile keyboard. Existing public URLs retained from the hub snapshot. |
+| M3 · done | Six stage deliverables, a fictional workshop journey and human review/data boundaries for AI. | Six rendered stages and Example label at both viewport sizes. |
+| M4 · done | Client, creator, venture and public-interest briefs share the same form; the studio links select the relevant path. | All four intercepted payloads include the enquiry type; service choice only travels on client requests. |
+| M5 · done | Existing `#lead` → `POST /api/lead` route. Form preserves input on failure and clears only on explicit acceptance. | Inline handler calls with mocked fetch: validation, honeypot, missing configuration, provider failures and positive acknowledgement. Browser exercised invalid inputs, error/retry, non-JSON and negative responses, focused success and reset. |
+| M6 · done | Sourced in-house case, purpose of commercial orders, original terms. | Deep comparison to base for every category/offer in all three stored locales and all pricing copy except English CTA wording. Expanded the case and all ten offers in Chromium. |
+
+**Case provenance.** The in-house case uses the local site’s own screenshot, catalogue and Fit Check. Its link opens the actual catalogue on the current page. Linkora’s URL is a network reference only. The previous external attribution, proprietary methodology and rollout claims lack corresponding evidence and were removed from the portfolio. No client results, live programs or case endorsements were established.
+
+**Visual verification.** The production bundle was served by Python on loopback. Full-page scroll captures at 1440 and 390 px both reported zero hidden text elements and zero page errors. Both widths also passed anchor, overflow, internal-copy and reduced-motion checks. External requests including hosted fonts were blocked. No deployment, real lead or database migration was performed.
+
+**Founder decisions.** Confirm final domain/language, commercial terms and any future case attributions; settle fund structure and transfer mechanics, platform routing and certification before publishing related claims. Current route proof state is unverified for real delivery.
+
+**For Andrij.** In a clean authorized environment run `npm ci`, `npm run build` and `npm run check:api`. Check live destinations, loaded web fonts, Safari/Firefox and a permitted end-to-end enquiry on an isolated target. The current Telegram adapter requires server-only `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_IDS`. Later wire one shared Faura form and Resend endpoint via `send.motn.systems` with the founders’ recipient and API key in server env. There is no email adapter or migration to activate on this branch.

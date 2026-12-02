@@ -222,6 +222,13 @@ export default function Pricing() {
           </div>
         </section>
 
+        {/* TODO(founders): fund structure and transfer mechanics are deferred. */}
+        <section className={styles.conditions} aria-labelledby="fund-title" data-pricing-support>
+          <header><h3 id="fund-title">What commercial work supports</h3></header>
+          <p>Faura takes commercial orders to help fill Linkora’s fund for projects across the ecosystem.
+            Selected public-interest projects may also be considered for reduced-cost work, barter or pro bono cooperation.</p>
+        </section>
+
         <section className={styles.conditions} aria-labelledby="pricing-conditions-title" data-pricing-support>
           <header>
             <span className={styles.supportEyebrow}>{copy.conditions.eyebrow}</span>

@@ -18,7 +18,7 @@ Current user instructions and the actual repository state remain authoritative f
 ## Development and project constraints
 
 - Existing local commands: `npm run dev` (Vite on port 3000), `npm run build` (TypeScript check and Vite build), and `npm run preview` (local build preview). Check `package.json` before relying on or adding commands.
-- Preserve SAV.AGENCY technical identifiers, URLs and infrastructure during the rebrand unless explicitly asked to change them. The current frontend still uses that brand.
+- Preserve SAV.AGENCY technical identifiers, URLs and infrastructure during the rebrand unless explicitly asked to change them. The frontend now uses the canonical public name.
 - Lead delivery is implemented through `api/lead.ts` and server-side Telegram environment variables. Keep credentials out of client code and logs. Local source does not prove provider configuration, delivery, or deployment status.
 - No Faura Digital-specific GitHub-only access exception is configured. Do not infer live infrastructure access or status from the local checkout.
 

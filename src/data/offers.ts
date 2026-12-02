@@ -64,6 +64,7 @@ export interface PricingSectionCopy {
   };
 }
 
+// TODO(founders): confirm published commercial terms. Retain all existing prices, timelines and scopes until then.
 const samePrice = (value: string): LocalizedText => ({ uk: value, en: value, cs: value });
 
 const marketingGrowth: OfferCategory = {

@@ -69,7 +69,7 @@ export const translations = {
     // Cases
     cases_kicker: 'Вибрані роботи',
     cases_title: 'Продукти, системи та вебсайти',
-    cases_subtitle: 'Кожна робота показує завдання, створений результат, внесок команди й перевірений статус.',
+    cases_subtitle: 'Як влаштовано сайт студії, яким ви користуєтеся.',
     case_challenge: 'Завдання',
     case_result: 'Результат',
     case_build: 'Що створили',
@@ -180,8 +180,8 @@ export const translations = {
     pricing_addons_subtitle: 'Final pricing depends on the agreed scope and complexity.',
 
     cases_kicker: 'Selected work',
-    cases_title: 'Products, systems and websites',
-    cases_subtitle: 'Each project shows the task, what was built, the team’s contribution and its verified status.',
+    cases_title: 'Inside the studio website',
+    cases_subtitle: 'See how the product work fits together on the site you are using.',
     case_challenge: 'Task',
     case_result: 'Result',
     case_build: 'What we built',
@@ -290,7 +290,7 @@ export const translations = {
 
     cases_kicker: 'Vybrané práce',
     cases_title: 'Produkty, systémy a weby',
-    cases_subtitle: 'Každý projekt ukazuje zadání, vytvořený výsledek, přínos týmu a ověřený stav.',
+    cases_subtitle: 'Jak funguje web studia, který právě používáte.',
     case_challenge: 'Zadání',
     case_result: 'Výsledek',
     case_build: 'Co jsme vytvořili',

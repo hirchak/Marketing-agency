@@ -52,200 +52,27 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 18px;
-  align-items: stretch;
 }
 
 .card {
-  background: rgba(18, 18, 18, 0.72);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  transition: border-color 0.3s, box-shadow 0.3s;
-  transform-style: preserve-3d;
-  will-change: transform;
-  position: relative;
-  grid-column: span 4;
-}
-
-.card:hover {
-  border-color: rgba(153, 146, 255, 0.4);
-  box-shadow: 0 34px 70px rgba(0, 0, 0, 0.52);
-}
-
-.card.featured {
-  border-color: rgba(153, 146, 255, 0.3);
-  background:
-    linear-gradient(145deg, rgba(153, 146, 255, 0.08) 0%, rgba(18, 18, 18, 0.88) 40%, rgba(10, 10, 10, 0.76) 100%);
-}
-
-.card.featured:first-child {
-  grid-column: span 7;
-}
-
-.card.featured:nth-child(2) {
-  grid-column: span 5;
-}
-
-.cardHeader {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border);
-  background: rgba(0, 0, 0, 0.2);
-}
-
-.statusBadge {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 4px 10px;
-  border-radius: 4px;
-  border: 1px solid;
-}
-
-.statusBadge[data-status="live"] {
-  color: #22c55e;
-  border-color: rgba(34, 197, 94, 0.3);
-  background: rgba(34, 197, 94, 0.1);
-}
-
-.statusBadge[data-status="progress"] {
-  color: #f59e0b;
-  border-color: rgba(245, 158, 11, 0.3);
-  background: rgba(245, 158, 11, 0.1);
-}
-
-.statusBadge[data-status="proprietary"] {
-  color: var(--accent);
-  border-color: rgba(153, 146, 255, 0.3);
-  background: rgba(153, 146, 255, 0.1);
-}
-
-.year {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-muted);
-}
-
-.mockup {
-  position: relative;
-  height: 280px;
-  background:
-    radial-gradient(circle at 18% 20%, rgba(153, 146, 255, 0.18), transparent 34%),
-    radial-gradient(circle at 86% 72%, rgba(255, 255, 255, 0.06), transparent 30%),
-    linear-gradient(180deg, #202020 0%, var(--bg-primary) 100%);
-  border-bottom: 1px solid var(--border);
   overflow: hidden;
-  will-change: transform;
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
 }
 
 .thumbnail {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.browserMockup {
-  position: absolute;
-  inset: 22px;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.07), transparent 34%),
-    var(--bg-primary);
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-}
-
-.card.featured:first-child .mockup {
-  height: 390px;
-}
-
-.card.featured:first-child .browserMockup {
-  inset: 24px;
-}
-
-.mockupBar {
-  height: 22px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  padding: 0 8px;
-  gap: 4px;
-}
-
-.mockupBar span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--border);
-}
-
-.mockupBar span:first-child { background: #ef4444; }
-.mockupBar span:nth-child(2) { background: #f59e0b; }
-.mockupBar span:nth-child(3) { background: #22c55e; }
-
-.mockupContent {
-  padding: 16px;
-}
-
-.mockupHero {
-  height: 108px;
-  display: flex;
-  align-items: end;
-  padding: 14px;
-  background:
-    radial-gradient(circle at 76% 24%, rgba(255, 255, 255, 0.22), transparent 24%),
-    linear-gradient(120deg, var(--accent) 0%, rgba(153, 146, 255, 0.24) 58%, rgba(255, 255, 255, 0.08) 100%);
-  border-radius: 8px;
-  margin-bottom: 12px;
-}
-
-.mockupHero span {
-  font-family: var(--font-mono);
-  font-size: 0.55rem;
-  text-transform: uppercase;
-  color: white;
-  letter-spacing: 0.06em;
-}
-
-.mockupGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-bottom: 8px;
-}
-
-.mockupGrid > div {
-  height: 42px;
-  background: var(--surface);
-  border-radius: 3px;
-  border: 1px solid var(--border);
-}
-
-.mockupLine {
-  width: 70%;
-  height: 8px;
-  background: var(--surface);
-  border-radius: 3px;
+  height: auto;
 }
 
 .cardContent {
-  padding: 26px;
-}
-
-.titleRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: 14px;
-  margin-bottom: 20px;
+  padding: clamp(20px, 3vw, 42px);
 }
 
 .caseType {
@@ -266,7 +93,8 @@
 }
 
 .liveLink {
-  flex-shrink: 0;
+  display: inline-block;
+  margin-top: 12px;
   padding: 7px 10px;
   font-size: 0.72rem;
   font-weight: 700;
@@ -279,31 +107,8 @@
 
 .liveLink:hover {
   color: white;
-  background: var(--accent);
+  background: var(--accent-fill);
   border-color: var(--accent);
-}
-
-.caseMeta {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.metaItem {
-  display: grid;
-  grid-template-columns: 92px 1fr;
-  gap: 4px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-}
-
-.metaLabel {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
 }
 
 .metaValue {
@@ -312,118 +117,33 @@
   line-height: 1.55;
 }
 
-.services,
-.stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.details {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-bright);
 }
 
-.services {
-  margin-bottom: 12px;
+.details summary {
+  cursor: pointer;
+  color: var(--accent);
 }
 
-.serviceItem,
-.stackItem {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  padding: 5px 8px;
-  border-radius: 4px;
+.details[open] summary,
+.cardTitle {
+  margin-bottom: 10px;
 }
 
-.serviceItem {
-  color: var(--text-primary);
-  background: rgba(153, 146, 255, 0.12);
-  border: 1px solid rgba(153, 146, 255, 0.22);
-}
-
-.stackItem {
-  color: var(--text-muted);
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-
-/* A single non-featured case after the featured pair fills the row instead of leaving an orphan column */
-@media (min-width: 1025px) {
-  .card:not(.featured):last-child:nth-child(3n) {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto 1fr;
-  }
-
-  .card:not(.featured):last-child:nth-child(3n) .cardHeader {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .card:not(.featured):last-child:nth-child(3n) .mockup {
-    grid-column: 1;
-    grid-row: 2;
-    height: auto;
-    min-height: 260px;
-  }
-
-  .card:not(.featured):last-child:nth-child(3n) .cardContent {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    border-left: 1px solid var(--border);
-  }
-}
-
-@media (max-width: 1024px) {
-  .header {
-    grid-template-columns: 1fr;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-    max-width: 720px;
-    margin: 0 auto;
-  }
-
-  .card,
-  .card.featured:first-child,
-  .card.featured:nth-child(2) {
-    grid-column: auto;
-  }
-}
-
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .section {
     padding: 80px 0;
   }
 
-  .container {
-    padding: 0 18px;
-  }
-
-  .cardContent {
-    padding: 20px;
-  }
-
-  .mockup,
-  .card.featured:first-child .mockup {
-    height: 260px;
-  }
-
-  .titleRow {
-    display: block;
-  }
-
-  .liveLink {
-    display: inline-block;
-    margin-top: 12px;
-  }
-
-  .metaItem {
+  .header,
+  .card {
     grid-template-columns: 1fr;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .card {
-    opacity: 1 !important;
-    transform: none !important;
+  .container {
+    padding: 0 18px;
   }
 }

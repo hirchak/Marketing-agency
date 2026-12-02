@@ -2,7 +2,7 @@
 
 Faura Digital, previously developed as Dig A and Digital Products Agency, is the digital-product, technology, AI, and development agency within the Faura ecosystem.
 
-The project is in a rebranding and reconstruction phase. The canonical vision is maintained in `../Projects/Agencies/Faura Digital.md`. SAV.AGENCY and other legacy names may remain in code and historical implementation notes until a separate technical rebranding task changes them.
+The public site follows the [Faura network contract](docs/shared-content-contract.md). The owner-reviewed Digital brief lives in `../../materials/brief.md` within the agency workspace.
 
 ## Current implementation
 
