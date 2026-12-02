@@ -1,5 +1,6 @@
 import { useI18n } from '../../lib/i18n';
 import type { Language } from '../../data/translations';
+import { hubUrl, linkoraUrl } from '../../data/network';
 import styles from './Footer.module.css';
 
 const serviceNames: Record<Language, string[]> = {
@@ -17,7 +18,7 @@ export default function Footer() {
         <div className={styles.grid}>
           <div className={styles.brand}>
             <a href="#main" className={styles.logo}>
-              SAV<span className={styles.accent}>.</span>AGENCY
+              Faura <span className={styles.accent}>Digital</span>
             </a>
             <p className={styles.tagline}>{t('footer_tagline')}</p>
           </div>
@@ -51,6 +52,7 @@ export default function Footer() {
         </div>
 
         <div className={styles.bottom}>
+          <p>Part of the <a href={hubUrl}>Faura network</a> within <a href={linkoraUrl}>Linkora</a></p>
           <p>{t('footer_copyright')}</p>
         </div>
       </div>

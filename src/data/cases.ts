@@ -21,8 +21,8 @@ export interface CaseItem {
 export const cases: CaseItem[] = [
   {
     id: 'sav-agency',
-    title: 'SAV.AGENCY',
-    url: 'https://sav-agency.vercel.app',
+    title: 'Faura Digital',
+    url: 'https://faura-digital-products-agency.vercel.app',
     year: '2026',
     type: {
       uk: 'Продуктовий сайт агенції',

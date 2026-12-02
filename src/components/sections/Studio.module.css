@@ -2,7 +2,7 @@
   position: relative;
   padding: 128px 0;
   background:
-    radial-gradient(circle at 78% 16%, rgba(255, 69, 0, 0.1), transparent 30%),
+    radial-gradient(circle at 78% 16%, rgba(153, 146, 255, 0.1), transparent 30%),
     linear-gradient(180deg, rgba(10, 10, 10, 0.82), rgba(18, 18, 18, 0.76));
   overflow: hidden;
   isolation: isolate;
@@ -80,7 +80,7 @@
 .intro {
   max-width: 520px;
   padding-left: 22px;
-  border-left: 1px solid rgba(255, 69, 0, 0.55);
+  border-left: 1px solid rgba(153, 146, 255, 0.55);
   color: var(--text-secondary);
   font-size: clamp(0.96rem, 1.4vw, 1.08rem);
   line-height: 1.75;
@@ -114,9 +114,9 @@
   bottom: -90px;
   width: 180px;
   height: 180px;
-  border: 1px solid rgba(255, 69, 0, 0.12);
+  border: 1px solid rgba(153, 146, 255, 0.12);
   border-radius: 50%;
-  box-shadow: 0 0 52px rgba(255, 69, 0, 0.06);
+  box-shadow: 0 0 52px rgba(153, 146, 255, 0.06);
   transition: border-color 0.35s ease, transform 0.35s ease;
 }
 
@@ -171,9 +171,9 @@
   align-items: center;
   margin-top: 18px;
   padding: 32px 38px;
-  border: 1px solid rgba(255, 69, 0, 0.28);
+  border: 1px solid rgba(153, 146, 255, 0.28);
   background:
-    radial-gradient(circle at 8% 50%, rgba(255, 69, 0, 0.14), transparent 28%),
+    radial-gradient(circle at 8% 50%, rgba(153, 146, 255, 0.14), transparent 28%),
     rgba(18, 18, 18, 0.72);
 }
 
@@ -262,7 +262,7 @@
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 7px rgba(255, 69, 0, 0.11), 0 0 24px rgba(255, 69, 0, 0.38);
+  box-shadow: 0 0 0 7px rgba(153, 146, 255, 0.11), 0 0 24px rgba(153, 146, 255, 0.38);
 }
 
 .ecosystemContent {
@@ -291,17 +291,27 @@
 }
 
 .ecosystemPartners {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 8px;
   margin: 15px 0 0;
   padding: 0;
   list-style: none;
 }
 
+.ecosystemPartners a,
+.ecosystemMark a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ecosystemPartners span {
+  display: block;
+}
+
 .ecosystemPartners li {
   padding: 6px 9px;
-  border: 1px solid rgba(255, 69, 0, 0.28);
+  border: 1px solid rgba(153, 146, 255, 0.28);
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -311,12 +321,12 @@
 @media (hover: hover) {
   .principle:hover {
     background:
-      linear-gradient(145deg, rgba(255, 69, 0, 0.09), transparent 54%),
+      linear-gradient(145deg, rgba(153, 146, 255, 0.09), transparent 54%),
       rgba(14, 14, 14, 0.94);
   }
 
   .principle:hover::after {
-    border-color: rgba(255, 69, 0, 0.28);
+    border-color: rgba(153, 146, 255, 0.28);
     transform: translate(-8px, -8px);
   }
 }

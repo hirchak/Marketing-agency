@@ -156,7 +156,7 @@ export default function Hero() {
         ctx.beginPath();
         ctx.moveTo(startX, startY);
         ctx.quadraticCurveTo(controlX, controlY, endX, endY);
-        ctx.strokeStyle = `rgba(255, 69, 0, ${0.035 + i * 0.008})`;
+        ctx.strokeStyle = `rgba(153, 146, 255, ${0.035 + i * 0.008})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -182,7 +182,7 @@ export default function Hero() {
 
         pCtx.beginPath();
         pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        pCtx.fillStyle = `rgba(255, 69, 0, ${p.alpha})`;
+        pCtx.fillStyle = `rgba(153, 146, 255, ${p.alpha})`;
         pCtx.fill();
       });
     };
@@ -251,7 +251,7 @@ export default function Hero() {
 
   const consoleCopy = lang === 'uk'
     ? {
-        eyebrow: 'SAV Product Studio',
+        eyebrow: 'Faura Digital Studio',
         title: 'Від ідеї до робочого продукту',
         status: 'Гнучка команда фахівців',
         flow: ['Discover', 'Design', 'Build', 'Launch'],
@@ -269,7 +269,7 @@ export default function Hero() {
       }
     : lang === 'cs'
     ? {
-        eyebrow: 'SAV Product Studio',
+        eyebrow: 'Faura Digital Studio',
         title: 'Od nápadu k funkčnímu produktu',
         status: 'Flexibilní tým specialistů',
         flow: ['Discover', 'Design', 'Build', 'Launch'],
@@ -286,7 +286,7 @@ export default function Hero() {
         liveLabel: 'AI-native',
       }
     : {
-        eyebrow: 'SAV Product Studio',
+        eyebrow: 'Faura Digital Studio',
         title: 'From idea to working product',
         status: 'Flexible specialist team',
         flow: ['Discover', 'Design', 'Build', 'Launch'],
@@ -371,7 +371,7 @@ export default function Hero() {
               </div>
 
               <div className={styles.consoleOrbit} aria-hidden="true" data-console-row>
-                <span className={styles.orbitCore}>SAV</span>
+                <span className={styles.orbitCore}>FD</span>
                 <span className={styles.orbitRing} />
                 <div className={styles.systemPath}>
                   {consoleCopy.flow.map((step) => (

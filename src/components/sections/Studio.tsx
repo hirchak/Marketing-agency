@@ -3,6 +3,7 @@ import type { Language } from '../../data/translations';
 import { useI18n } from '../../lib/i18n';
 import { gsap, useGSAP } from '../../lib/gsap';
 import AmbientBackground from '../ambient/AmbientBackground';
+import { agencies, hubUrl } from '../../data/network';
 import styles from './Studio.module.css';
 
 interface StudioCopy {
@@ -24,7 +25,6 @@ interface StudioCopy {
   ecosystemLabel: string;
   ecosystemTitle: string;
   ecosystemBody: string;
-  ecosystemPartners: string[];
 }
 
 const copy: Record<Language, StudioCopy> = {
@@ -32,7 +32,7 @@ const copy: Record<Language, StudioCopy> = {
     kicker: 'Студія / Мережа / Ventures',
     title: 'Продуктова студія.',
     titleAccent: 'Мережа творців. Venture layer.',
-    intro: 'SAV.AGENCY знаходить здібних творців і перспективні проєкти, об’єднує потрібних людей навколо задачі та формує гнучкі команди з внутрішніх спеціалістів, незалежних професіоналів, партнерів, засновників і зовнішніх експертів.',
+    intro: 'Faura Digital знаходить здібних творців і перспективні проєкти, об’єднує потрібних людей навколо задачі та формує гнучкі команди з внутрішніх спеціалістів, незалежних професіоналів, партнерів, засновників і зовнішніх експертів.',
     principles: [
       {
         label: 'Створення',
@@ -59,15 +59,14 @@ const copy: Record<Language, StudioCopy> = {
       { title: 'Гнучка проєктна команда', body: 'Кожен проєкт отримує власну комбінацію product, design, engineering, growth та галузевої експертизи.' },
     ],
     ecosystemLabel: 'Ширша екосистема',
-    ecosystemTitle: 'Технологічна спроможність 34ForFree7',
-    ecosystemBody: 'Коли інша агенція або спільнота знаходить проблему, яку можна розв’язати технологією, SAV.AGENCY може дослідити потребу, визначити продуктову можливість, зібрати команду, створити й протестувати рішення та за потреби перетворити його на повторно використовуваний продукт.',
-    ecosystemPartners: ['Personal Growth & Brand', 'Business', 'Impact'],
+    ecosystemTitle: 'Технологічна спроможність Faura Agency',
+    ecosystemBody: 'Коли інша агенція або спільнота знаходить проблему, яку можна розв’язати технологією, Faura Digital може дослідити потребу, визначити продуктову можливість, зібрати команду, створити й протестувати рішення та за потреби перетворити його на повторно використовуваний продукт.',
   },
   en: {
     kicker: 'Studio / Network / Ventures',
     title: 'Product studio.',
     titleAccent: 'Creator network. Venture layer.',
-    intro: 'SAV.AGENCY discovers capable creators and promising projects, brings the right people around the task and forms flexible teams from agency specialists, independent professionals, partners, founders and external experts.',
+    intro: 'Faura Digital discovers capable creators and promising projects, brings the right people around the task and forms flexible teams from agency specialists, independent professionals, partners, founders and external experts.',
     principles: [
       {
         label: 'Build',
@@ -94,15 +93,14 @@ const copy: Record<Language, StudioCopy> = {
       { title: 'Flexible project teams', body: 'Each project gets its own combination of product, design, engineering, growth and relevant industry expertise.' },
     ],
     ecosystemLabel: 'Wider ecosystem',
-    ecosystemTitle: 'The technology capability of 34ForFree7',
-    ecosystemBody: 'When another agency or community identifies a problem that technology can solve, SAV.AGENCY can explore the need, define the product opportunity, assemble a team, build and test the solution, and—where useful—turn it into a reusable product.',
-    ecosystemPartners: ['Personal Growth & Brand', 'Business', 'Impact'],
+    ecosystemTitle: 'One project, a team across agencies',
+    ecosystemBody: 'Start with the agency closest to your task and agree who will coordinate the work. When a partner identifies a technology need, Faura Digital takes the product brief, brings in specialists and tests the solution with the people who will use it. A useful tool can then be adapted for other projects.',
   },
   cs: {
     kicker: 'Studio / Síť / Ventures',
     title: 'Produktové studio.',
     titleAccent: 'Síť tvůrců. Venture vrstva.',
-    intro: 'SAV.AGENCY vyhledává schopné tvůrce a perspektivní projekty, spojuje správné lidi kolem zadání a skládá flexibilní týmy z agenturních specialistů, nezávislých profesionálů, partnerů, zakladatelů a externích expertů.',
+    intro: 'Faura Digital vyhledává schopné tvůrce a perspektivní projekty, spojuje správné lidi kolem zadání a skládá flexibilní týmy z agenturních specialistů, nezávislých profesionálů, partnerů, zakladatelů a externích expertů.',
     principles: [
       {
         label: 'Tvorba',
@@ -129,9 +127,8 @@ const copy: Record<Language, StudioCopy> = {
       { title: 'Flexibilní projektové týmy', body: 'Každý projekt dostává vlastní kombinaci produktové, designové, technické, růstové a oborové expertizy.' },
     ],
     ecosystemLabel: 'Širší ekosystém',
-    ecosystemTitle: 'Technologická kapacita 34ForFree7',
-    ecosystemBody: 'Když jiná agentura nebo komunita objeví problém řešitelný technologií, SAV.AGENCY může prozkoumat potřebu, definovat produktovou příležitost, sestavit tým, řešení vytvořit a otestovat a tam, kde to dává smysl, z něj udělat znovu použitelný produkt.',
-    ecosystemPartners: ['Personal Growth & Brand', 'Business', 'Impact'],
+    ecosystemTitle: 'Technologická kapacita Faura Agency',
+    ecosystemBody: 'Když jiná agentura nebo komunita objeví problém řešitelný technologií, Faura Digital může prozkoumat potřebu, definovat produktovou příležitost, sestavit tým, řešení vytvořit a otestovat a tam, kde to dává smysl, z něj udělat znovu použitelný produkt.',
   },
 };
 
@@ -210,9 +207,9 @@ export default function Studio() {
         </div>
 
         <div className={styles.ecosystem} data-studio-reveal>
-          <div className={styles.ecosystemMark} aria-hidden="true">
+          <div className={styles.ecosystemMark}>
             <span className={styles.pulse} />
-            <strong>34ForFree7</strong>
+            <a href={hubUrl}><strong>Faura Agency</strong></a>
           </div>
           <div className={styles.ecosystemContent}>
             <span className={styles.ecosystemLabel}>{content.ecosystemLabel}</span>
@@ -220,7 +217,12 @@ export default function Studio() {
             <div>
               <p>{content.ecosystemBody}</p>
               <ul className={styles.ecosystemPartners} aria-label={content.ecosystemLabel}>
-                {content.ecosystemPartners.map((partner) => <li key={partner}>{partner}</li>)}
+                {agencies.map((agency) => (
+                  <li key={agency.id}>
+                    <a href={agency.url}>{agency.name}</a>
+                    <span>{agency.role}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>

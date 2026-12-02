@@ -78,8 +78,8 @@ export default function Header() {
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.container}>
-        <a href="#main" className={styles.logo} onClick={closeMenu} aria-label="SAV.AGENCY home">
-          SAV<span className={styles.logoAccent}>.</span>AGENCY
+        <a href="#main" className={styles.logo} onClick={closeMenu} aria-label="Faura Digital home">
+          Faura <span className={styles.logoAccent}>Digital</span>
         </a>
 
         <nav

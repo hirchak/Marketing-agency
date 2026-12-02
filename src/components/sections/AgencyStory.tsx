@@ -27,10 +27,10 @@ interface AgencyStoryCopy {
 
 const copy: Record<Language, AgencyStoryCopy> = {
   uk: {
-    kicker: 'Digital Products Agency',
+    kicker: 'Faura Digital',
     title: 'Люди, ідеї та технології.',
     titleAccent: 'Зібрані, щоб створювати корисне.',
-    positioning: 'SAV.AGENCY — агенція цифрових продуктів, технологій і венчурних проєктів, яка об’єднує сильних людей для створення корисних продуктів, платформ, стартапів і нових цифрових бізнесів.',
+    positioning: 'Faura Digital — агенція цифрових продуктів, технологій і венчурних проєктів, яка об’єднує сильних людей для створення корисних продуктів, платформ, стартапів і нових цифрових бізнесів.',
     missionLabel: 'Місія',
     mission: 'Знаходити здібних людей і змістовні цифрові ідеї, формувати сильні команди та допомагати перетворювати їхній потенціал на продукти, що створюють реальну цінність.',
     audiencesLabel: 'Для кого',
@@ -64,10 +64,10 @@ const copy: Record<Language, AgencyStoryCopy> = {
     principle: 'Знаходити хороших людей. Знаходити змістовні проблеми. Об’єднувати правильних людей. Створювати корисні речі.',
   },
   en: {
-    kicker: 'Digital Products Agency',
+    kicker: 'Faura Digital',
     title: 'People, ideas and technology.',
     titleAccent: 'Assembled to build useful things.',
-    positioning: 'SAV.AGENCY is a digital product, technology and venture agency that brings strong people together to build useful products, platforms, startups and new digital businesses.',
+    positioning: 'Faura Digital is a digital product, technology and venture agency that brings strong people together to build useful products, platforms, startups and new digital businesses.',
     missionLabel: 'Mission',
     mission: 'Find capable people and meaningful digital ideas, connect them into strong teams and help transform their potential into products that create real value.',
     audiencesLabel: 'Who it serves',
@@ -101,10 +101,10 @@ const copy: Record<Language, AgencyStoryCopy> = {
     principle: 'Find good people. Find meaningful problems. Bring the right people together. Build useful things.',
   },
   cs: {
-    kicker: 'Digital Products Agency',
+    kicker: 'Faura Digital',
     title: 'Lidé, nápady a technologie.',
     titleAccent: 'Spojené pro tvorbu užitečných věcí.',
-    positioning: 'SAV.AGENCY je agentura pro digitální produkty, technologie a nové projekty, která spojuje schopné lidi a tvoří užitečné produkty, platformy, startupy a nové digitální firmy.',
+    positioning: 'Faura Digital je agentura pro digitální produkty, technologie a nové projekty, která spojuje schopné lidi a tvoří užitečné produkty, platformy, startupy a nové digitální firmy.',
     missionLabel: 'Poslání',
     mission: 'Nacházet schopné lidi a smysluplné digitální nápady, spojovat je do silných týmů a pomáhat měnit jejich potenciál v produkty se skutečnou hodnotou.',
     audiencesLabel: 'Pro koho',

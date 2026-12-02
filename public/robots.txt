@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://sav-agency.vercel.app/sitemap.xml
+Sitemap: https://faura-digital-products-agency.vercel.app/sitemap.xml

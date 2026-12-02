@@ -14,13 +14,13 @@
   --border: rgba(255, 255, 255, 0.08);
   --border-bright: rgba(255, 255, 255, 0.15);
 
-  /* Accent - Industrial Orange */
-  --accent: #FF4500;
-  --accent-hover: #FF5722;
-  --accent-muted: rgba(255, 69, 0, 0.15);
-  /* Solid fill for buttons with white labels (4.7:1); the bright accent stays for marks and lines */
-  --accent-fill: #D63B00;
-  --accent-fill-hover: #C23400;
+  /* Accent - Digital Indigo */
+  --accent: #9992FF;
+  --accent-hover: #B2AAFF;
+  --accent-muted: rgba(153, 146, 255, 0.15);
+  /* Solid fill for buttons with white labels; the bright accent stays for marks and lines */
+  --accent-fill: #5546B7;
+  --accent-fill-hover: #493E99;
 
   /* Secondary Accent - Technical Cyan (use sparingly) */
   --accent-cyan: #00FFCC;
@@ -42,7 +42,7 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 40px rgba(255, 69, 0, 0.3);
+  --shadow-glow: 0 0 40px rgba(153, 146, 255, 0.3);
 }
 
 *, *::before, *::after {
@@ -79,7 +79,7 @@ body {
 }
 
 ::selection {
-  background: rgba(255, 69, 0, 0.32);
+  background: rgba(153, 146, 255, 0.32);
   color: #fff;
 }
 

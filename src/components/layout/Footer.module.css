@@ -102,3 +102,9 @@
     padding: 60px 0 32px;
   }
 }
+
+.bottom a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

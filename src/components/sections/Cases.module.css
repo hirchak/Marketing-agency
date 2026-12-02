@@ -2,7 +2,7 @@
   position: relative;
   padding: 132px 0;
   background:
-    radial-gradient(circle at 16% 18%, rgba(255, 69, 0, 0.1), transparent 32%),
+    radial-gradient(circle at 16% 18%, rgba(153, 146, 255, 0.1), transparent 32%),
     rgba(10, 10, 10, 0.78);
   overflow: hidden;
 }
@@ -70,14 +70,14 @@
 }
 
 .card:hover {
-  border-color: rgba(255, 69, 0, 0.4);
+  border-color: rgba(153, 146, 255, 0.4);
   box-shadow: 0 34px 70px rgba(0, 0, 0, 0.52);
 }
 
 .card.featured {
-  border-color: rgba(255, 69, 0, 0.3);
+  border-color: rgba(153, 146, 255, 0.3);
   background:
-    linear-gradient(145deg, rgba(255, 69, 0, 0.08) 0%, rgba(18, 18, 18, 0.88) 40%, rgba(10, 10, 10, 0.76) 100%);
+    linear-gradient(145deg, rgba(153, 146, 255, 0.08) 0%, rgba(18, 18, 18, 0.88) 40%, rgba(10, 10, 10, 0.76) 100%);
 }
 
 .card.featured:first-child {
@@ -122,8 +122,8 @@
 
 .statusBadge[data-status="proprietary"] {
   color: var(--accent);
-  border-color: rgba(255, 69, 0, 0.3);
-  background: rgba(255, 69, 0, 0.1);
+  border-color: rgba(153, 146, 255, 0.3);
+  background: rgba(153, 146, 255, 0.1);
 }
 
 .year {
@@ -136,7 +136,7 @@
   position: relative;
   height: 280px;
   background:
-    radial-gradient(circle at 18% 20%, rgba(255, 69, 0, 0.18), transparent 34%),
+    radial-gradient(circle at 18% 20%, rgba(153, 146, 255, 0.18), transparent 34%),
     radial-gradient(circle at 86% 72%, rgba(255, 255, 255, 0.06), transparent 30%),
     linear-gradient(180deg, #202020 0%, var(--bg-primary) 100%);
   border-bottom: 1px solid var(--border);
@@ -202,7 +202,7 @@
   padding: 14px;
   background:
     radial-gradient(circle at 76% 24%, rgba(255, 255, 255, 0.22), transparent 24%),
-    linear-gradient(120deg, var(--accent) 0%, rgba(255, 69, 0, 0.24) 58%, rgba(255, 255, 255, 0.08) 100%);
+    linear-gradient(120deg, var(--accent) 0%, rgba(153, 146, 255, 0.24) 58%, rgba(255, 255, 255, 0.08) 100%);
   border-radius: 8px;
   margin-bottom: 12px;
 }
@@ -333,8 +333,8 @@
 
 .serviceItem {
   color: var(--text-primary);
-  background: rgba(255, 69, 0, 0.12);
-  border: 1px solid rgba(255, 69, 0, 0.22);
+  background: rgba(153, 146, 255, 0.12);
+  border: 1px solid rgba(153, 146, 255, 0.22);
 }
 
 .stackItem {

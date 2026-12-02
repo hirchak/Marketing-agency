@@ -585,7 +585,7 @@ export const pricingCopy: Record<OfferLocale, PricingSectionCopy> = {
       preparation: 'Before the conversation, provide a website or project link, relevant numbers or a short description of the current process.',
       startingOptionsLabel: 'Main starting options',
       startingOptions: ['Starter Website — EUR 350–900', 'Growth Audit — EUR 600–900', 'AI Business System Discovery — EUR 900–2,500', 'Media and Content — defined after Fit Check'],
-      cta: 'Book a Fit Check',
+      cta: 'View Fit Check',
     },
     conditions: {
       eyebrow: 'Conditions',

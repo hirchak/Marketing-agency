@@ -11,7 +11,7 @@ export const translations = {
 
     // Hero
     hero_headline: 'Створюємо корисні цифрові продукти.',
-    hero_subtitle: 'SAV.AGENCY — агенція цифрових продуктів, технологій і венчурних проєктів. Ми об’єднуємо сильних людей, щоб перетворювати змістовні ідеї на сайти, платформи, AI-системи й нові цифрові бізнеси — від стратегії та дизайну до розробки, запуску й росту.',
+    hero_subtitle: 'Faura Digital — агенція цифрових продуктів, технологій і венчурних проєктів. Ми об’єднуємо сильних людей, щоб перетворювати змістовні ідеї на сайти, платформи, AI-системи й нові цифрові бізнеси — від стратегії та дизайну до розробки, запуску й росту.',
     hero_cta_primary: 'Записатися на Fit Check',
     hero_cta_secondary: 'Переглянути послуги',
 
@@ -108,7 +108,7 @@ export const translations = {
     footer_contact: 'Контакти',
     footer_telegram: 'Telegram',
     footer_email: 'Email',
-    footer_copyright: '© 2026 SAV.AGENCY',
+    footer_copyright: '© 2026 Faura Digital',
 
     // Starting options
     option_starter_website: 'Starter Website',
@@ -125,11 +125,11 @@ export const translations = {
     nav_studio: 'Agency',
     nav_pricing: 'Pricing',
     nav_audit: 'Fit Check',
-    cta_audit: 'Book a Fit Check',
+    cta_audit: 'View Fit Check',
 
     hero_headline: 'We build useful digital products.',
-    hero_subtitle: 'SAV.AGENCY is a digital product, technology and venture agency. We bring strong people together to turn meaningful ideas into websites, platforms, AI systems and new digital businesses — from strategy and design through development, launch and growth.',
-    hero_cta_primary: 'Book a Fit Check',
+    hero_subtitle: 'Faura Digital is the technology and product department of Faura Agency. We help founders, creators and communities turn a problem into a website, a platform or a new digital business.',
+    hero_cta_primary: 'View Fit Check',
     hero_cta_secondary: 'Explore services',
 
     proof_1: 'Websites',
@@ -218,7 +218,7 @@ export const translations = {
     footer_contact: 'Contact',
     footer_telegram: 'Telegram',
     footer_email: 'Email',
-    footer_copyright: '© 2026 SAV.AGENCY',
+    footer_copyright: '© 2026 Faura Digital',
 
     option_starter_website: 'Starter Website',
     option_growth_audit: 'Growth Audit',
@@ -237,7 +237,7 @@ export const translations = {
     cta_audit: 'Domluvit Fit Check',
 
     hero_headline: 'Tvoříme užitečné digitální produkty.',
-    hero_subtitle: 'SAV.AGENCY je agentura pro digitální produkty, technologie a nové projekty. Spojujeme schopné lidi a proměňujeme smysluplné nápady ve weby, platformy, AI systémy a nové digitální firmy — od strategie a designu přes vývoj až po spuštění a růst.',
+    hero_subtitle: 'Faura Digital je agentura pro digitální produkty, technologie a nové projekty. Spojujeme schopné lidi a proměňujeme smysluplné nápady ve weby, platformy, AI systémy a nové digitální firmy — od strategie a designu přes vývoj až po spuštění a růst.',
     hero_cta_primary: 'Domluvit Fit Check',
     hero_cta_secondary: 'Prozkoumat služby',
 
@@ -327,7 +327,7 @@ export const translations = {
     footer_contact: 'Kontakty',
     footer_telegram: 'Telegram',
     footer_email: 'Email',
-    footer_copyright: '© 2026 SAV.AGENCY',
+    footer_copyright: '© 2026 Faura Digital',
 
     option_starter_website: 'Starter Website',
     option_growth_audit: 'Growth Audit',

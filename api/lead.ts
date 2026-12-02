@@ -72,7 +72,7 @@ function formatLeadMessage(lead: Lead, source: string) {
     .map(([field, label]) => `<b>${label}:</b> ${escapeHtml(lead[field] as string)}`)
     .join('\n');
 
-  return `<b>New SAV.AGENCY lead</b>\n\n${details}\n\n<b>Source:</b> ${escapeHtml(source)}`;
+  return `<b>New Faura Digital lead</b>\n\n${details}\n\n<b>Source:</b> ${escapeHtml(source)}`;
 }
 
 async function notifyTelegram(lead: Lead, source: string) {
@@ -137,7 +137,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return;
   }
 
-  const host = typeof req.headers.host === 'string' ? req.headers.host : 'sav-agency.vercel.app';
+  const host = typeof req.headers.host === 'string' ? req.headers.host : 'faura-digital-products-agency.vercel.app';
   const telegram = await notifyTelegram(lead, host);
 
   if (!telegram.configured) {
