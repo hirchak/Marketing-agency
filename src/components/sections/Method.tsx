@@ -20,7 +20,7 @@ const steps: Step[] = [
 ];
 
 export default function Method() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [activeStep, setActiveStep] = useState(0);
   const [progressHeight, setProgressHeight] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
@@ -68,6 +68,7 @@ export default function Method() {
       <AmbientBackground variant="method" />
       <div className={styles.container}>
         <div className={styles.header}>
+          {lang === 'en' && <span className={styles.example}>Example</span>}
           <h2 className={styles.title}>{t('method_title')}</h2>
           <p className={styles.subtitle}>{t('method_subtitle')}</p>
         </div>

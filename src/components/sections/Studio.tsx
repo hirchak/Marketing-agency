@@ -71,7 +71,7 @@ const copy: Record<Language, StudioCopy> = {
       {
         label: 'Build',
         title: 'AI-native product development',
-        body: 'Modern AI tools help small teams prototype faster, automate work, test more ideas and build sophisticated, highly specialized systems.',
+        body: 'Prototype with synthetic or permissioned data. Before sending information to a model, agree what can leave the product. Test outputs against examples and failure cases. A person reviews sensitive decisions and signs off before release.',
       },
       {
         label: 'Network',
