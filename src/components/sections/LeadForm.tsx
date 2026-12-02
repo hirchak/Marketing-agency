@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useI18n } from '../../lib/i18n';
 import { TranslationKey } from '../../data/translations';
+import { enquiryPaths, type EnquiryPath } from '../../data/enquiries';
 import styles from './LeadForm.module.css';
 import AmbientBackground from '../ambient/AmbientBackground';
 
@@ -22,7 +23,12 @@ const emptyForm = {
   telegram: '',
 };
 
-export default function LeadForm() {
+interface LeadFormProps {
+  path: EnquiryPath;
+  onPathChange: (path: EnquiryPath) => void;
+}
+
+export default function LeadForm({ path, onPathChange }: LeadFormProps) {
   const { t } = useI18n();
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -66,7 +72,12 @@ export default function LeadForm() {
       const response = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, company: honeypot }),
+        body: JSON.stringify({
+          ...formData,
+          what_build: path === 'client' ? formData.what_build : undefined,
+          enquiry_type: enquiryPaths[path].label,
+          company: honeypot,
+        }),
       });
 
       if (response.ok) {
@@ -113,6 +124,16 @@ export default function LeadForm() {
               <input id="lead-company" type="text" name="company" tabIndex={-1} autoComplete="off" />
             </div>
 
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="lead-path">What brings you here?</label>
+              <select id="lead-path" className={styles.select} value={path}
+                onChange={(event) => onPathChange(event.target.value as EnquiryPath)}>
+                {Object.entries(enquiryPaths).map(([id, option]) => (
+                  <option key={id} value={id}>{option.label}</option>
+                ))}
+              </select>
+            </div>
+
             <div className={styles.row}>
               <div className={styles.field}>
                 <label className={styles.label} htmlFor="lead-website">{t('field_website')}</label>
@@ -129,32 +150,37 @@ export default function LeadForm() {
                   maxLength={300}
                 />
               </div>
-              <div className={styles.field}>
-                <label className={styles.label} htmlFor="lead-service">{t('field_what_build')}</label>
-                <select
-                  id="lead-service"
-                  name="what_build"
-                  value={formData.what_build}
-                  onChange={handleChange}
-                  className={styles.select}
-                  required
-                >
-                  <option value="" disabled>{t('field_what_build')}</option>
-                  {projectOptions.map((option) => (
-                    <option key={option.value} value={option.value}>{t(option.labelKey)}</option>
-                  ))}
-                </select>
-              </div>
+              {path === 'client' && (
+                <div className={styles.field}>
+                  <label className={styles.label} htmlFor="lead-service">{t('field_what_build')}</label>
+                  <select
+                    id="lead-service"
+                    name="what_build"
+                    value={formData.what_build}
+                    onChange={handleChange}
+                    className={styles.select}
+                    required
+                  >
+                    <option value="" disabled>{t('field_what_build')}</option>
+                    {['Discovery', 'Product strategy', 'Design', 'Development', 'Launch', 'Growth'].map((stage) => (
+                      <option key={stage} value={stage}>{stage}</option>
+                    ))}
+                    {projectOptions.map((option) => (
+                      <option key={option.value} value={option.value}>{t(option.labelKey)}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
             </div>
 
             <div className={styles.field}>
-              <label className={styles.label} htmlFor="lead-task">{t('field_friction')}</label>
+              <label className={styles.label} htmlFor="lead-task">{enquiryPaths[path].prompt}</label>
               <textarea
                 id="lead-task"
                 name="friction"
                 value={formData.friction}
                 onChange={handleChange}
-                placeholder={t('field_friction_placeholder')}
+
                 className={styles.textarea}
                 rows={4}
                 maxLength={2000}

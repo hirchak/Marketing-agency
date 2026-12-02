@@ -11,6 +11,7 @@ const TELEGRAM_API = 'https://api.telegram.org';
 
 // Telegram rejects messages over 4096 characters, so every field is capped before sending.
 const FIELD_LIMITS = {
+  enquiry_type: 60,
   website: 300,
   what_build: 120,
   niche: 300,
@@ -25,6 +26,7 @@ type LeadField = keyof typeof FIELD_LIMITS;
 type Lead = Partial<Record<LeadField, string>>;
 
 const FIELD_LABELS: Array<[LeadField, string]> = [
+  ['enquiry_type', 'Enquiry type'],
   ['website', 'Website/product'],
   ['what_build', 'Starting option'],
   ['niche', 'Market/audience'],

@@ -164,6 +164,16 @@
   line-height: 1.65;
 }
 
+.pathLink {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .ecosystem {
   display: grid;
   grid-template-columns: minmax(210px, 0.34fr) minmax(0, 1fr);

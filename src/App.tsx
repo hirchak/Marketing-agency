@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { I18nProvider } from './lib/i18n';
 import { gsap, useGSAP } from './lib/gsap';
+import type { EnquiryPath } from './data/enquiries';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import Hero from './components/hero/Hero';
@@ -17,6 +18,7 @@ import MotionAtmosphere from './components/ambient/MotionAtmosphere';
 
 function AppContent() {
   const [isLoaded, setIsLoaded] = useState(false);
+  const [enquiryPath, setEnquiryPath] = useState<EnquiryPath>('client');
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -79,9 +81,9 @@ function AppContent() {
         <Capabilities />
         <Method />
         <Cases />
-        <Studio />
+        <Studio onEnquire={setEnquiryPath} />
         <Pricing />
-        <LeadForm />
+        <LeadForm path={enquiryPath} onPathChange={setEnquiryPath} />
       </main>
       <Footer />
     </div>
