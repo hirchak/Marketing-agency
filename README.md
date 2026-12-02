@@ -10,6 +10,8 @@ The project is in a rebranding and reconstruction phase. The canonical vision is
 
 ## Development
 
+Use Node 22.12+ on the Node 22 line. In a clean checkout, run `npm ci` with the tracked npm lockfile, then `npm run build` and `npm run check:api`. The latter checks the server function separately from the Vite frontend. Only `dist/` contains the public static build.
+
 The existing scripts are declared in `package.json`:
 
 - `npm run dev` — start the Vite development server (port 3000).
