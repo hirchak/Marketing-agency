@@ -208,7 +208,7 @@ export const translations = {
     field_telegram: 'Telegram (optional)',
     field_telegram_placeholder: '@handle',
     btn_submit: 'Request a Fit Check',
-    form_success: 'Thank you. We will review the context and contact you about the Fit Check.',
+    form_success: 'Thank you. Your Fit Check request was sent.',
     form_note: 'Share a link, relevant numbers or a short description of the current process.',
     form_error: 'We could not send your request. Your answers are still in the form, so please try again in a moment.',
 

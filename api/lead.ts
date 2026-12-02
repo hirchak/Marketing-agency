@@ -77,6 +77,7 @@ function formatLeadMessage(lead: Lead, source: string) {
   return `<b>New Faura Digital lead</b>\n\n${details}\n\n<b>Source:</b> ${escapeHtml(source)}`;
 }
 
+// TODO(founders): switch this delivery step to the shared Faura form and Resend endpoint once the founders configure it.
 async function notifyTelegram(lead: Lead, source: string) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatIds = process.env.TELEGRAM_CHAT_IDS?.split(',').map((id) => id.trim()).filter(Boolean) || [];
@@ -87,9 +88,10 @@ async function notifyTelegram(lead: Lead, source: string) {
 
   const message = formatLeadMessage(lead, source);
   const results = await Promise.allSettled(
-    chatIds.map((chatId) =>
-      fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
+    chatIds.map(async (chatId) => {
+      const response = await fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
         method: 'POST',
+        signal: AbortSignal.timeout(8000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           chat_id: chatId,
@@ -97,13 +99,14 @@ async function notifyTelegram(lead: Lead, source: string) {
           parse_mode: 'HTML',
           disable_web_page_preview: true,
         }),
-      })
-    )
+      });
+      return response.ok && (await response.json())?.ok === true;
+    })
   );
 
   return {
     configured: true,
-    delivered: results.some((result) => result.status === 'fulfilled' && result.value.ok),
+    delivered: results.some((result) => result.status === 'fulfilled' && result.value === true),
   };
 }
 
@@ -139,16 +142,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return;
   }
 
-  const host = typeof req.headers.host === 'string' ? req.headers.host : 'faura-digital-products-agency.vercel.app';
+  const host = typeof req.headers.host === 'string' ? req.headers.host.slice(0, 253) : 'faura-digital-products-agency.vercel.app';
   const telegram = await notifyTelegram(lead, host);
 
   if (!telegram.configured) {
-    res.status(503).json({ error: 'Lead notification is not configured' });
+    res.status(503).json({ error: 'Unable to send the request. Please try again later.' });
     return;
   }
 
   if (!telegram.delivered) {
-    res.status(502).json({ error: 'Lead notification failed' });
+    res.status(502).json({ error: 'Unable to send the request. Please try again later.' });
     return;
   }
 
