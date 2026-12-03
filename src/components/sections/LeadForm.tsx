@@ -30,7 +30,7 @@ interface LeadFormProps {
 
 export default function LeadForm({ path, onPathChange }: LeadFormProps) {
   const { t } = useI18n();
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const ref = useRef<HTMLElement>(null);
   const [formData, setFormData] = useState(emptyForm);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -42,7 +42,8 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+    setVisible(false);
 
     const observer = new IntersectionObserver(
       ([entry]) => {

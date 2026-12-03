@@ -1,13 +1,45 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig, type Plugin } from 'vite';
+import react from '@vitejs/plugin-react';
+import { agencies, hubUrl } from './src/data/network';
+import { translations } from './src/data/translations';
 
-export default defineConfig({
-  plugins: [react()],
-  build: {
-    outDir: 'dist',
-    sourcemap: false,
-  },
-  server: {
-    port: 3000,
-  },
-})
+const siteUrl = process.env.SITE_URL ?? 'https://faura-digital-products-agency.vercel.app';
+const origin = new URL(siteUrl).origin;
+const copy = translations.en;
+const capabilities = [copy.cap_products_title, copy.cap_websites_title, copy.cap_marketing_title, copy.cap_media_title];
+const stages = [copy.step_understand, copy.step_prioritize, copy.step_plan, copy.step_produce, copy.step_verify, copy.step_improve];
+
+function publicMetadata(): Plugin {
+  return {
+    name: 'faura-public-metadata',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: html => html.replaceAll('%SITE_URL%', origin).replaceAll('%SITE_DESCRIPTION%', copy.footer_tagline),
+    },
+    generateBundle() {
+      const files = {
+        'robots.txt': `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`,
+        'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${origin}/</loc><lastmod>2026-12-03</lastmod></url>\n</urlset>\n`,
+        'llms.txt': [
+          '# Faura Digital', '', '> ' + copy.footer_tagline, '',
+          '## On this page', '',
+          `- [Capabilities](${origin}/#capabilities) — ${capabilities.join(', ')}`,
+          `- [Method](${origin}/#method) — ${stages.join(', ')}`,
+          `- [Fit Check](${origin}/#lead)`, '', '## Agencies', '',
+          `- [Faura Agency](${hubUrl})`,
+          ...agencies.filter(agency => agency.id !== 'digital').map(agency => `- [${agency.name}](${agency.url})`), '',
+        ].join('\n'),
+      };
+      for (const [fileName, source] of Object.entries(files)) {
+        this.emitFile({ type: 'asset', fileName, source });
+      }
+    },
+  };
+}
+
+export default defineConfig(({ isSsrBuild }) => ({
+  plugins: [react(), !isSsrBuild && publicMetadata()],
+  ssr: { noExternal: ['gsap', '@gsap/react'] },
+  build: { outDir: 'dist', sourcemap: false },
+  server: { port: 3000 },
+}));

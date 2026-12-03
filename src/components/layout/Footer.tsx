@@ -24,7 +24,7 @@ export default function Footer() {
           </div>
 
           <div className={styles.section}>
-            <h4>{t('footer_nav')}</h4>
+            <h2>{t('footer_nav')}</h2>
             <ul>
               <li><a href="#agency">{t('nav_studio')}</a></li>
               <li><a href="#work">{t('nav_work')}</a></li>
@@ -36,7 +36,7 @@ export default function Footer() {
           </div>
 
           <div className={styles.section}>
-            <h4>{t('footer_services')}</h4>
+            <h2>{t('footer_services')}</h2>
             <ul>
               {serviceNames[lang].map((service) => (
                 <li key={service}><a href="#pricing">{service}</a></li>
@@ -45,7 +45,7 @@ export default function Footer() {
           </div>
 
           <div className={styles.section}>
-            <h4>{t('footer_contact')}</h4>
+            <h2>{t('footer_contact')}</h2>
             <ul>
               <li><a href="#lead">{t('cta_audit')}</a></li>
             </ul>

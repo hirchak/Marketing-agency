@@ -212,7 +212,7 @@ export const translations = {
     form_note: 'Share a link, relevant numbers or a short description of the current process.',
     form_error: 'We could not send your request. Your answers are still in the form, so please try again in a moment.',
 
-    footer_tagline: 'A digital product, technology and venture agency that brings strong people together to build useful things.',
+    footer_tagline: 'Faura Digital brings strong people together to build useful websites, digital products, AI systems, platforms and new digital businesses.',
     footer_nav: 'Navigation',
     footer_services: 'Service areas',
     footer_contact: 'Contact',
