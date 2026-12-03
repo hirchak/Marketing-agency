@@ -3,7 +3,7 @@ import { useI18n } from '../../lib/i18n';
 import type { TranslationKey } from '../../data/translations';
 import { gsap, useGSAP } from '../../lib/gsap';
 import styles from './Capabilities.module.css';
-import AmbientBackground from '../ambient/AmbientBackground';
+import { AmbientBackground } from '../ambient/DeferredAmbient';
 
 interface Capability {
   titleKey: TranslationKey;
@@ -95,22 +95,20 @@ export default function Capabilities() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
-      gsap.set('[data-capability-card]', { y: 0 });
-      return;
-    }
-
-    gsap.from('[data-capability-card]', {
-      y: 42,
-      duration: 0.72,
-      stagger: { each: 0.08, from: 'start' },
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 68%',
-        once: true,
-      },
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('[data-capability-card]', {
+        y: 42,
+        duration: 0.72,
+        stagger: { each: 0.08, from: 'start' },
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 68%',
+          once: true,
+        },
+      });
     });
+    return () => media.revert();
   }, { scope: sectionRef });
 
   return (

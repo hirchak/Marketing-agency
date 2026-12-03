@@ -95,7 +95,7 @@
   font-size: 0.9rem;
   color: var(--text-primary);
   background: rgba(10, 10, 10, 0.58);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-sm);
   transition: all 0.2s;
   font-family: inherit;
@@ -110,7 +110,8 @@
 .select:focus,
 .textarea:focus,
 :global(faura-help)::part(field):focus {
-  outline: none;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
   border-color: var(--accent);
   background: rgba(20, 20, 20, 0.86);
   box-shadow: 0 0 0 3px rgba(153, 146, 255, 0.11);

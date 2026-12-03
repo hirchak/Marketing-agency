@@ -1,3 +1,52 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Match fallback x-height and line metrics to the Latin web fonts. */
+@font-face {
+  font-family: 'Bricolage Grotesque fallback';
+  src: local('Arial');
+  size-adjust: 99.76%;
+  ascent-override: 93.22%;
+  descent-override: 27.06%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans fallback';
+  src: local('Arial');
+  size-adjust: 103.36%;
+  ascent-override: 100.42%;
+  descent-override: 21.48%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono fallback';
+  src: local('Courier New');
+  size-adjust: 130.07%;
+  ascent-override: 78.42%;
+  descent-override: 23.06%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Colors - The Engineered Ecosystem */
   --bg-primary: #0A0A0A;
@@ -9,7 +58,8 @@
   --text-primary: #F4F4F5;
   --text-secondary: #A1A1AA;
   /* Muted text must stay readable on every surface: >=4.5:1 on #181818 */
-  --text-muted: #8C8C96;
+  --text-muted: #9A9AA4;
+  --control-border: #80808B;
 
   --border: rgba(255, 255, 255, 0.08);
   --border-bright: rgba(255, 255, 255, 0.15);
@@ -27,9 +77,9 @@
   --accent-cyan-muted: rgba(0, 255, 204, 0.1);
 
   /* Typography */
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Bricolage Grotesque', 'Bricolage Grotesque fallback', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Plus Jakarta Sans fallback', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono fallback', monospace;
 
   /* Spacing */
   --container: 1280px;
@@ -172,10 +222,10 @@ section {
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -223,4 +273,38 @@ section {
   #pricing [data-pricing-category] > div { display: block; }
   [data-pricing-card] { break-inside: avoid; margin-block: 1rem; border: 1px solid #888; }
   a[href^="http"]::after { content: " [" attr(href) "]"; font: .8em/1.3 sans-serif; overflow-wrap: anywhere; }
+}
+
+@media screen {
+  main > section[id] {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto var(--section-height, 60rem);
+  }
+  #agency, #studio { --section-height: 110rem; }
+  #method { --section-height: 84rem; }
+  #pricing { --section-height: 200rem; }
+  #help { --section-height: 24rem; }
+}
+@media screen and (max-width: 700px) {
+  #agency, #studio { --section-height: 188rem; }
+  #capabilities, #method { --section-height: 100rem; }
+  #pricing { --section-height: 365rem; }
+  #lead { --section-height: 78rem; }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --text-secondary: #e6e6ec;
+    --text-muted: #d3d3de;
+    --border: #777780;
+    --border-bright: #aaaab5;
+    --control-border: #d3d3de;
+    --accent: #c8c3ff;
+  }
+}
+@media (forced-colors: active) {
+  :root { --accent: Highlight; --control-border: ButtonText; }
+  a { color: LinkText; }
+  button, select, input, textarea, summary { border: 1px solid ButtonText; }
+  :focus-visible, faura-help::part(field):focus-visible { outline: 3px solid Highlight !important; }
+  .app > [aria-hidden], canvas { display: none; }
 }

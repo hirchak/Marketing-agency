@@ -1,6 +1,7 @@
 // The host reads only its own public JSON and the visitor's Help controls.
 import { answerDemo, prepareRequest, readCatalogue, resolveRoute, searchGuide } from './help-port.js';
 
+const demoLabel = 'Demo provider · Faura catalogue v1';
 const unknown = "I don't know. This site's guide doesn't cover that yet.";
 const styles = `
   :host {display:block; font:inherit; color:inherit}
@@ -14,7 +15,7 @@ const styles = `
   option {color:CanvasText; background:Canvas}
   button,summary {cursor:pointer}
   summary:hover {text-decoration:underline}
-  :focus-visible {outline:3px solid currentColor; outline-offset:3px}
+  :focus-visible {outline:3px solid var(--text-primary); outline-offset:3px}
   form,fieldset,.preview {margin:0; padding:0; border:0}
   label,summary,legend {font-weight:600}
   .query {display:flex; gap:.6rem; margin-top:.4rem}
@@ -34,7 +35,7 @@ const styles = `
   summary {min-height:44px; padding-block:.65rem}
   .layout > div, fieldset {min-width:0}
   [aria-live]:not(:empty) {margin-top:1rem; max-width:70ch}
-  [aria-live] p + p, blockquote, .meta {font-size:.875rem; color:var(--text-secondary)}
+  [aria-live] p:not(:first-child), blockquote, .meta {font-size:.875rem; color:var(--text-secondary)}
   blockquote {border-color:var(--border-bright)}
   button:disabled {opacity:.6; cursor:default}
   @media(max-width:650px) {
@@ -137,7 +138,7 @@ class FauraHelp extends HTMLElement {
         status.append(line);
         if (provenance) status.append(element('blockquote', source.passage));
       }
-      if (provenance) status.append(element('p', `Demo provider · ${provenance.model}`));
+      if (provenance) status.append(element('p', demoLabel));
     }
     function plainSearch() {
       const matches = searchGuide(catalogue, input.value);
@@ -146,7 +147,7 @@ class FauraHelp extends HTMLElement {
       for (const entry of matches) {
         const button = element('button', entry.question);
         button.type = 'button';
-      button.part.add('secondary');
+        button.part.add('secondary');
         button.onclick = () => { input.value = entry.question; get('form').requestSubmit(); };
         status.append(button);
       }
@@ -166,7 +167,7 @@ class FauraHelp extends HTMLElement {
       if (choice.state !== 'available') return;
       if (searchGuide(catalogue, input.value).length > 1) return plainSearch();
       request = prepareRequest(catalogue, input.value);
-      get('pre').textContent = JSON.stringify(request, null, 2);
+      get('pre').textContent = [request.question, ...request.passages.map(passage => passage.text)].join('\n\n');
       preview.hidden = false;
       get('.confirm').focus();
     };
@@ -176,7 +177,7 @@ class FauraHelp extends HTMLElement {
         const result = answerDemo(route(), request, catalogue);
         const entry = catalogue.entries.find(item => item.id === result.entryId);
         if (result.status === 'answered' && entry) showAnswer(entry, result);
-        else fallback(unknown + ' Demo provider · ' + result.model);
+        else fallback(unknown + ' ' + demoLabel);
       } catch {
         fallback('Demo could not answer this question.');
       }

@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import type { Language } from '../../data/translations';
 import { useI18n } from '../../lib/i18n';
 import { gsap, useGSAP } from '../../lib/gsap';
-import AmbientBackground from '../ambient/AmbientBackground';
+import { AmbientBackground } from '../ambient/DeferredAmbient';
 import type { EnquiryPath } from '../../data/enquiries';
 import { agencies, hubUrl } from '../../data/network';
 import styles from './Studio.module.css';
@@ -32,40 +32,6 @@ interface StudioCopy {
 }
 
 const copy: Record<Language, StudioCopy> = {
-  uk: {
-    kicker: 'Студія / Мережа / Ventures',
-    title: 'Продуктова студія.',
-    titleAccent: 'Мережа творців. Venture layer.',
-    intro: 'Faura Digital знаходить здібних творців і перспективні проєкти, об’єднує потрібних людей навколо задачі та формує гнучкі команди з внутрішніх спеціалістів, незалежних професіоналів, партнерів, засновників і зовнішніх експертів.',
-    principles: [
-      {
-        label: 'Створення',
-        title: 'AI-native продуктова розробка',
-        body: 'Сучасні AI-інструменти допомагають малим командам швидше прототипувати, автоматизувати роботу, тестувати більше ідей і створювати складні спеціалізовані системи.',
-      },
-      {
-        label: 'Мережа',
-        title: 'Сильні люди навколо задачі',
-        body: 'Розробники, AI-білдери, дизайнери, product-менеджери, дослідники й growth-фахівці можуть обмінюватися знаннями, формувати команди та запускати експерименти разом.',
-      },
-      {
-        label: 'Ventures',
-        title: 'Від співпраці до спільного продукту',
-        body: 'Окремі перспективні ідеї від клієнтів, засновників, спеціалістів, спільнот або екосистеми можуть стати спільними ventures — за взаємної зацікавленості й чіткого fit.',
-      },
-    ],
-    networkLabel: 'Мережа в дії',
-    networkTitle: 'Інфраструктура для співпраці та навчання через реальні проєкти',
-    networkItems: [
-      { title: 'Пошук через Linkora', body: 'У міру розвитку мережі Linkora може допомагати знаходити людей, навички, ідеї, команди й можливості для співпраці.' },
-      { title: 'Навчання разом', body: 'Воркшопи, хакатони, продуктові розбори, AI-експерименти та робочі сесії допомагають людям навчатися через створення реальних речей.' },
-      { title: 'Технології суспільної користі', body: 'Агенція може створювати цифрову інфраструктуру для громад, освіти, екології, культури, NGO, муніципалітетів і державних сервісів.' },
-      { title: 'Гнучка проєктна команда', body: 'Кожен проєкт отримує власну комбінацію product, design, engineering, growth та галузевої експертизи.' },
-    ],
-    ecosystemLabel: 'Ширша екосистема',
-    ecosystemTitle: 'Технологічна спроможність Faura Agency',
-    ecosystemBody: 'Коли інша агенція або спільнота знаходить проблему, яку можна розв’язати технологією, Faura Digital може дослідити потребу, визначити продуктову можливість, зібрати команду, створити й протестувати рішення та за потреби перетворити його на повторно використовуваний продукт.',
-  },
   en: {
     kicker: 'Studio / Network / Ventures',
     title: 'Build with the studio.',
@@ -105,40 +71,6 @@ const copy: Record<Language, StudioCopy> = {
     ecosystemLabel: 'Wider ecosystem',
     ecosystemTitle: 'One project, a team across agencies',
     ecosystemBody: 'Start with the agency closest to your task and agree who will coordinate the work. When a partner identifies a technology need, Faura Digital takes the product brief, brings in specialists and tests the solution with the people who will use it. A useful tool can then be adapted for other projects.',
-  },
-  cs: {
-    kicker: 'Studio / Síť / Ventures',
-    title: 'Produktové studio.',
-    titleAccent: 'Síť tvůrců. Venture vrstva.',
-    intro: 'Faura Digital vyhledává schopné tvůrce a perspektivní projekty, spojuje správné lidi kolem zadání a skládá flexibilní týmy z agenturních specialistů, nezávislých profesionálů, partnerů, zakladatelů a externích expertů.',
-    principles: [
-      {
-        label: 'Tvorba',
-        title: 'AI-native produktový vývoj',
-        body: 'Moderní AI nástroje pomáhají malým týmům rychleji prototypovat, automatizovat práci, testovat více nápadů a tvořit sofistikované specializované systémy.',
-      },
-      {
-        label: 'Síť',
-        title: 'Silní lidé kolem zadání',
-        body: 'Vývojáři, AI tvůrci, designéři, produktoví manažeři, výzkumníci a growth specialisté mohou sdílet znalosti, skládat týmy a společně spouštět experimenty.',
-      },
-      {
-        label: 'Ventures',
-        title: 'Od spolupráce ke společnému produktu',
-        body: 'Vybrané nápady od klientů, zakladatelů, specialistů, komunit nebo ekosystému se mohou stát společnými ventures — pokud existuje jasná shoda na obou stranách.',
-      },
-    ],
-    networkLabel: 'Síť v praxi',
-    networkTitle: 'Infrastruktura pro spolupráci a učení prostřednictvím reálných projektů',
-    networkItems: [
-      { title: 'Objevování přes Linkoru', body: 'S rozvojem sítě může Linkora pomáhat nacházet lidi, dovednosti, nápady, týmy a příležitosti ke spolupráci.' },
-      { title: 'Společné učení', body: 'Workshopy, hackathony, produktové rozbory, AI experimenty a pracovní setkání pomáhají lidem učit se tvorbou skutečných věcí.' },
-      { title: 'Technologie ve veřejném zájmu', body: 'Agentura může tvořit digitální infrastrukturu pro komunity, vzdělávání, ekologii, kulturu, neziskové organizace, obce a veřejné služby.' },
-      { title: 'Flexibilní projektové týmy', body: 'Každý projekt dostává vlastní kombinaci produktové, designové, technické, růstové a oborové expertizy.' },
-    ],
-    ecosystemLabel: 'Širší ekosystém',
-    ecosystemTitle: 'Technologická kapacita Faura Agency',
-    ecosystemBody: 'Když jiná agentura nebo komunita objeví problém řešitelný technologií, Faura Digital může prozkoumat potřebu, definovat produktovou příležitost, sestavit tým, řešení vytvořit a otestovat a tam, kde to dává smysl, z něj udělat znovu použitelný produkt.',
   },
 };
 

@@ -3,7 +3,7 @@ import { useI18n } from '../../lib/i18n';
 import { TranslationKey } from '../../data/translations';
 import { enquiryPaths, type EnquiryPath } from '../../data/enquiries';
 import styles from './LeadForm.module.css';
-import AmbientBackground from '../ambient/AmbientBackground';
+import { AmbientBackground } from '../ambient/DeferredAmbient';
 
 const projectOptions: Array<{ value: string; labelKey: TranslationKey }> = [
   { value: 'Starter Website', labelKey: 'option_starter_website' },

@@ -3,7 +3,7 @@ import { useI18n } from '../../lib/i18n';
 import { offerCategories, pricingCopy } from '../../data/offers';
 import { gsap, useGSAP } from '../../lib/gsap';
 import styles from './Pricing.module.css';
-import AmbientBackground from '../ambient/AmbientBackground';
+import { AmbientBackground } from '../ambient/DeferredAmbient';
 
 export default function Pricing() {
   const { lang } = useI18n();
@@ -11,51 +11,47 @@ export default function Pricing() {
   const copy = pricingCopy[lang];
 
   useGSAP(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const animatedElements = '[data-pricing-category], [data-pricing-card], [data-pricing-support]';
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.utils.toArray<HTMLElement>('[data-pricing-category]').forEach((category) => {
+        gsap.from(category, {
+          y: 34,
+          opacity: 0,
+          duration: 0.7,
+          scrollTrigger: {
+            trigger: category,
+            start: 'top 82%',
+            once: true,
+          },
+        });
+      });
 
-    if (reduceMotion) {
-      gsap.set(animatedElements, { clearProps: 'all' });
-      return;
-    }
+      gsap.utils.toArray<HTMLElement>('[data-pricing-card]').forEach((card) => {
+        gsap.from(card, {
+          y: 24,
+          opacity: 0,
+          duration: 0.58,
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
 
-    gsap.utils.toArray<HTMLElement>('[data-pricing-category]').forEach((category) => {
-      gsap.from(category, {
-        y: 34,
+      gsap.from('[data-pricing-support]', {
+        y: 28,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.68,
+        stagger: 0.12,
         scrollTrigger: {
-          trigger: category,
+          trigger: '[data-pricing-support]',
           start: 'top 82%',
           once: true,
         },
       });
     });
-
-    gsap.utils.toArray<HTMLElement>('[data-pricing-card]').forEach((card) => {
-      gsap.from(card, {
-        y: 24,
-        opacity: 0,
-        duration: 0.58,
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 88%',
-          once: true,
-        },
-      });
-    });
-
-    gsap.from('[data-pricing-support]', {
-      y: 28,
-      opacity: 0,
-      duration: 0.68,
-      stagger: 0.12,
-      scrollTrigger: {
-        trigger: '[data-pricing-support]',
-        start: 'top 82%',
-        once: true,
-      },
-    });
+    return () => media.revert();
   }, { scope: ref });
 
   return (

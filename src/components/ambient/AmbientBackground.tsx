@@ -19,7 +19,8 @@ export default function AmbientBackground({ variant }: AmbientBackgroundProps) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (window.innerWidth < 768) return;
 
-    let active = false;
+    let inView = false;
+    let time = 0;
 
     const resize = () => {
       canvas.width = canvas.offsetWidth;
@@ -47,8 +48,8 @@ export default function AmbientBackground({ variant }: AmbientBackgroundProps) {
 
     const drawDataPoints = (count: number, opacity: number) => {
       for (let i = 0; i < count; i++) {
-        const x = (Math.sin(i * 0.7 + animationRef.current * 0.0003) + 1) / 2 * canvas.width;
-        const y = (Math.cos(i * 0.5 + animationRef.current * 0.0002) + 1) / 2 * canvas.height;
+        const x = (Math.sin(i * 0.7 + time * 0.0003) + 1) / 2 * canvas.width;
+        const y = (Math.cos(i * 0.5 + time * 0.0002) + 1) / 2 * canvas.height;
         ctx.beginPath();
         ctx.arc(x, y, 1.5, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(153, 146, 255, ${opacity})`;
@@ -121,7 +122,7 @@ export default function AmbientBackground({ variant }: AmbientBackgroundProps) {
         const seed = i * 137.5;
         const x = ((seed * 7) % canvas.width);
         const y = ((seed * 13) % canvas.height);
-        const offset = Math.sin(animationRef.current * 0.001 + seed) * 10;
+        const offset = Math.sin(time * 0.001 + seed) * 10;
 
         ctx.beginPath();
         ctx.arc(x + offset, y + offset * 0.5, 1, 0, Math.PI * 2);
@@ -131,7 +132,7 @@ export default function AmbientBackground({ variant }: AmbientBackgroundProps) {
     };
 
     const animate = () => {
-      if (!active) return;
+      if (!inView || document.hidden) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       switch (variant) {
@@ -160,33 +161,36 @@ export default function AmbientBackground({ variant }: AmbientBackgroundProps) {
           break;
       }
 
-      animationRef.current += 16;
+      time += 16;
       animationRef.current = requestAnimationFrame(animate);
     };
 
     resize();
     window.addEventListener('resize', resize);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        active = entry.isIntersecting;
-        if (active) {
-          cancelAnimationFrame(animationRef.current);
-          animationRef.current = requestAnimationFrame(animate);
-        }
-      },
-      { rootMargin: '320px 0px' }
-    );
+    function syncAnimation() {
+      cancelAnimationFrame(animationRef.current);
+      if (inView && !document.hidden) {
+        resize();
+        animationRef.current = requestAnimationFrame(animate);
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncAnimation();
+    });
     observer.observe(canvas);
+    document.addEventListener('visibilitychange', syncAnimation);
 
     return () => {
       window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', syncAnimation);
       observer.disconnect();
       cancelAnimationFrame(animationRef.current);
     };
   }, [variant]);
 
   return (
-    <div className={`${styles.container} ${styles[variant]}`}>
+    <div aria-hidden="true" className={`${styles.container} ${styles[variant]}`}>
       <canvas ref={canvasRef} className={styles.canvas} />
     </div>
   );

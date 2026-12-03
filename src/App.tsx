@@ -2,7 +2,7 @@ import { createElement } from "react";
 import guide from "../public/faq-content.json";
 import { useState, useEffect, useRef } from 'react';
 import { I18nProvider } from './lib/i18n';
-import { gsap, useGSAP } from './lib/gsap';
+import { gsap, ScrollTrigger, useGSAP } from './lib/gsap';
 import type { EnquiryPath } from './data/enquiries';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
@@ -16,7 +16,7 @@ import Studio from './components/sections/Studio';
 import Pricing from './components/sections/Pricing';
 import LeadForm from './components/sections/LeadForm';
 import AuroraVeil from './components/ambient/AuroraVeil';
-import MotionAtmosphere from './components/ambient/MotionAtmosphere';
+import { AmbientProvider, MotionAtmosphere } from './components/ambient/DeferredAmbient';
 
 function AppContent() {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -55,6 +55,18 @@ function AppContent() {
     };
   }, []);
 
+  useEffect(() => {
+    // Web fonts and newly rendered sections can move downstream trigger positions.
+    if (!mainRef.current) return;
+    let frame = 0;
+    const sizes = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    });
+    for (const section of mainRef.current.children) sizes.observe(section);
+    return () => { sizes.disconnect(); cancelAnimationFrame(frame); };
+  }, []);
+
   useGSAP(() => {
     const mm = gsap.matchMedia();
 
@@ -77,11 +89,9 @@ function AppContent() {
             section,
             {
               y: isMobile ? 24 : 42,
-              autoAlpha: 0.78,
             },
             {
               y: 0,
-              autoAlpha: 1,
               ease: 'none',
               scrollTrigger: {
                 trigger: section,
@@ -138,7 +148,7 @@ function AppContent() {
 export default function App() {
   return (
     <I18nProvider>
-      <AppContent />
+      <AmbientProvider><AppContent /></AmbientProvider>
     </I18nProvider>
   );
 }

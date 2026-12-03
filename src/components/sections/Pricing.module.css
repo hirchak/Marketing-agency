@@ -702,3 +702,5 @@
     transform: none !important;
   }
 }
+
+.scopeDetails summary:focus-visible { outline-offset: -4px; }

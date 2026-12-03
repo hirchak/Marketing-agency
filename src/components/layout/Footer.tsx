@@ -3,11 +3,7 @@ import type { Language } from '../../data/translations';
 import { hubUrl, linkoraUrl } from '../../data/network';
 import styles from './Footer.module.css';
 
-const serviceNames: Record<Language, string[]> = {
-  uk: ['Цифрові продукти та AI', 'Вебсайти', 'Маркетинг і зростання', 'Медіа та контент'],
-  en: ['Digital Products and AI', 'Websites', 'Marketing and Growth', 'Media and Content'],
-  cs: ['Digitální produkty a AI', 'Webové stránky', 'Marketing a růst', 'Média a obsah'],
-};
+const serviceNames: Record<Language, string[]> = { en: ['Digital Products and AI', 'Websites', 'Marketing and Growth', 'Media and Content'] };
 
 export default function Footer() {
   const { t, lang } = useI18n();

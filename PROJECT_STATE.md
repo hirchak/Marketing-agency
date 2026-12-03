@@ -10,25 +10,25 @@ Faura Digital is the English-language product and technology agency site. It des
 
 - The page assembles a hero, agency story, proof strip, four capability areas, working method, studio, case cards, pricing and lead form. Navigation and responsive menu behavior are implemented in the React app.
 - Ten offers in four categories retain their published commercial copy. A single portfolio entry links to the catalogue on this site. The workshop booking journey and its proposed team are labelled Example.
-- The current rendered site is English-only: the i18n provider fixes the locale to English. Ukrainian and Czech strings remain in source data but are not selectable through the current UI.
-- The Fit Check form posts to `/api/lead`. The Vercel-style function validates the email, trims and length-caps every field (keeps the Telegram message under its 4096-character limit), drops submissions that fill a hidden honeypot field, and sends the lead to configured Telegram chats. It has no lead database or other durable storage. The form keeps the visitor's answers on failure and shows a recovery message. The source path is implemented, but successful provider delivery depends on server environment configuration and has not been checked live.
-- The page has a skip link, an SVG favicon, an Apple touch icon, a 1200×630 share image, `robots.txt` and `sitemap.xml` (all in `public/`).
+- The current rendered site is English-only: the i18n provider fixes the locale to English. Ukrainian and Czech copy is preserved in unimported modules under `src/data/locales/`.
+- The Fit Check form posts to `/api/lead`. The Vercel-style function validates the email, trims and length-caps every field (keeps the Telegram message under its 4096-character limit), drops submissions that fill a hidden honeypot field, and sends the lead to configured Telegram chats. It has no lead database or other durable storage. The form keeps a tab-local draft across reloads, offers copying on failure and clears the draft after an explicit acceptance. The source path is implemented, but successful provider delivery depends on server environment configuration and has not been checked live.
+- The page has a skip link, an SVG favicon, an Apple touch icon, a 1200×630 share image, a static 404 and build-generated search metadata.
 - The footer offers only the Fit Check as a contact path. The former `info@sav.agency` and `t.me/andrisav` links were removed on 2026-11-17: `sav.agency` has no mail server and its DNS points to a domain marketplace, and `@andrisav` does not resolve to a Telegram profile. A verified public contact still needs to be supplied.
 - The page includes GSAP motion and ambient visual effects, with reduced-motion handling in the main section animations.
 
 ## 3. Technical foundation
 
-The frontend is a React 19 single-page app written in TypeScript and built with Vite 8. It uses CSS Modules plus global styles, GSAP with `@gsap/react`, and Google Fonts loaded from the HTML entry point. `api/lead.ts` is a Node-style Vercel function and calls the Telegram Bot API using server-side `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_IDS` variables. This site has no authentication, database, CMS, or payment integration.
+The frontend is a React 19 single-page app written in TypeScript and built with Vite 8. It uses CSS Modules plus global styles, GSAP with `@gsap/react`, and three self-hosted Latin variable fonts. A server entry generates the HTML during the build and React hydrates it in the browser. `api/lead.ts` is a Node-style Vercel function and calls the Telegram Bot API using server-side `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_IDS` variables. This site has no authentication, database, CMS, or payment integration.
 
 ## 4. Useful code map
 
 - `src/App.tsx` — page assembly, section order and main scroll animations.
 - `src/components/sections/` — capability, story, method, cases, studio, pricing and lead-form UI.
 - `src/data/offers.ts` and `src/data/cases.ts` — static offer and portfolio content.
-- `src/lib/i18n.tsx` and `src/data/translations.ts` — fixed English runtime and retained locale strings.
+- `src/lib/i18n.tsx` and `src/data/translations.ts` — English runtime. The other locales live in `src/data/locales/`.
 - `api/lead.ts` — form validation, field limits, honeypot and Telegram notification endpoint. The client build type-checks `src/`; `npm run check:api` checks the handler.
-- `public/` — favicon, touch icon, share image, robots and sitemap. The canonical, Open Graph, robots and sitemap use `https://faura-digital-products-agency.vercel.app/`.
-- `src/styles/globals.css` — colour tokens. `--text-muted` is `#8C8C96` (≥4.5:1 on the dark surfaces) and buttons with white labels use `--accent-fill` `#5546B7`; the brighter `--accent` `#9992FF` stays for marks and lines.
+- `public/` — favicon, touch icon, share image, static 404, Help catalogue and font files with their OFL licences. `vite.config.ts` uses `SITE_URL` for the canonical, share addresses, robots, sitemap and llms.txt. `scripts/prerender.mjs` writes the HTML and structured data using the same canonical.
+- `src/styles/globals.css` — colour tokens. `--text-muted` is `#9A9AA4` (≥4.5:1 on the dark surfaces) and buttons with white labels use `--accent-fill` `#5546B7`; the brighter `--accent` `#9992FF` stays for marks and lines.
 - `package.json` and `vite.config.ts` — existing `npm run dev`, `npm run build`, and `npm run preview` commands; Vite dev port is 3000.
 
 ## 5. Current limitations and decisions
@@ -76,3 +76,50 @@ Implemented and checked locally on 3 December 2026, branch `yurii/brief-build`, 
 - **M7 · Done.** Two English questions cover products and the six-stage workshop example. Native disclosures link to the public source sections. The local JSON is the only searchable catalogue. The Help UI makes no enquiry or provider request.
 - **Local verification.** npm run check:api and npm run build (Vite); git diff --check. Chromium at 1440 and 390: both questions in Off and Demo, citation targets and passages, unsupported price, ambiguous topic, cancellation, unavailable routes, missing catalogue, refresh to Off and zero horizontal overflow.
 - **For Andrij.** Walk the two layouts on the reviewed preview, including keyboard and screen-reader use, Fit Check access and the source wording. Record acceptance for this site. No migration or environment variable is needed. Real managed/personal providers, credentials, limits and billing belong to final integration.
+
+## Brief build — 3 December 2026 · extension M8–M10
+
+| Card | Local result on `yurii/brief-build` |
+|---|---|
+| M8 · done | One prerendered English page, including its four capabilities, six stages, ten offers, Fit Check and two FAQs. React hydrates the same tree. One build origin supplies canonical and social addresses, robots, sitemap, llms.txt and the Digital organization. The parent identifier belongs to the hub. Chromium with and without JavaScript, the example.org override and the return to the default origin passed. All service names, summaries and FAQ answers match visible copy. |
+| M9 · done | Four paths share a tab-local Fit Check draft. Validation focuses a linked summary. Offline, unavailable and refused/timed-out requests preserve the answers and offer copying. Tested a blocked request, mocked 404, 503, 502, a full 15-second stall and explicit acceptance at both sizes. Checked clipboard writing and the selectable fallback, reload, path switching, clear-on-success, static mobile navigation, menu focus/scroll lock/resize and the local 404. Chromium’s A4 PDF includes all ten offers and their expanded scopes. Disclosure state returns after printing. |
+| M10 · done | The English bundle excludes the archived Ukrainian and Czech copy. The two ambient components load after paint with motion enabled. Reduced motion skips both chunks. Canvas visibility, keyboard focus, the dark palette, deferred section layout and system colour modes are handled locally. Help uses the hub’s human-readable Demo preview and the same provider module. Three Latin variable fonts with OFL licences load from the site. |
+
+### Build and browser measurements
+
+Vite 8.0.9, Node 22.14.0, same installed packages. The baseline was rebuilt from `f90541b`. Raw bytes come from the emitted files. Gzip figures sum Vite’s individually rounded chunk reports, in decimal kB.
+
+| Client assets | Before, bytes / gzip kB | After, bytes / gzip kB |
+|---|---:|---:|
+| Initial JS, including shared React runtime | 439,444 / 146.80 | 381,751 / 128.13 |
+| All bundled JS, including both ambient chunks | 439,444 / 146.80 | 388,610 / 130.62 |
+| Initial CSS | 60,710 / 12.53 | 61,499 / 12.85 |
+| All bundled CSS | 60,710 / 12.53 | 64,472 / 13.93 |
+| Final index.html with head and body, raw bytes | 3,930 | 56,675 |
+
+The two plain public Help scripts sit outside those Vite totals (12,976 → 13,056 raw bytes combined). The previous HTML requested 11 font weights across three families from two third-party hosts and shipped zero local font files. The new page loads three local WOFF2s (109,096 bytes total), with zero third-party requests. Historical remote font transfer size was not measured.
+
+The final Chromium walkthrough covered 1440×900 and 390×664 with touch and keyboard. It also checked visible text at 320 px and 200% zoom, scrolled to every section heading and offer with motion enabled, expanded a scope, checked focus and Help on both layouts and inspected the screenshots. Zero horizontal overflow, page errors or hydration warnings. Reduced motion had zero active CSS animations and zero requests for either ambient chunk. More-contrast and forced-colour modes were exercised. An instrumented canvas paused off screen and on a simulated hidden-tab event, resumed when visible, and unmounted when the motion preference changed.
+
+### Contrast
+
+WCAG relative-luminance ratios below use the computed foreground and the brightest sampled background behind the text, including the rendered gradient. Each column gives the lower result from the motion and reduced-motion passes for that viewport. The animated card surface varies slightly over time.
+
+| Foreground and surface | 1440 px | 390 px |
+|---|---:|---:|
+| Capability copy `#A1A1AA` on the indigo card | 4.80:1 | 6.21:1 |
+| Mono accent label `#9992FF` on the card | 5.29:1 | 6.69:1 |
+| Muted price label `#9A9AA4` on the offer | 6.92:1 | 7.02:1 |
+| Placeholder `#9A9AA4` on the field | 6.72:1 | 6.83:1 |
+| Hero accent `#9992FF` on its gradient | 7.16:1 | 6.23:1 |
+| Fit Check subtitle `#A1A1AA` on the section | 7.04:1 | 6.79:1 |
+| White submit label on indigo | 7.13:1 | 6.76:1 |
+| Field border `#80808B` against the field | 4.80:1 | 4.87:1 |
+
+The original 78% section opacity reduced the muted-text/elevated-surface pair to 3.41:1 when composited on `#0A0A0A`. Section movement now keeps full opacity. The original 11% white input border measured 1.33:1. The updated accent/focus colour on `#0A0A0A` measures 7.46:1. Completed method checks use the same dark/indigo pair in reverse. The pricing disclosure keeps its focus outline inside the clipped card.
+
+### For Andrij
+
+On an authorized hosted preview, check the prerendered response, the actual HTTP 404 page, social cards and the structured-data validator. With an approved destination and server-only `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_IDS`, verify one permitted end-to-end enquiry. Check a physical phone, screen readers, Safari printing and hosted Lighthouse. Local lead success and failures were browser mocks. AI defaults to Off and the labelled Demo runs only on loopback. No migration or provider setup accompanies these cards.
+
+Founder decisions remain open for the shared inbox, prices and terms, Faura/MOTN identity, final domains/languages, external case permissions and AI-crawler policy.

@@ -129,7 +129,7 @@
   color: var(--text-primary);
   font-size: 0.95rem;
   font-weight: 700;
-  border: 1px solid var(--border-bright);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-sm);
   transition: all 0.3s;
 }
@@ -445,7 +445,7 @@
   font-size: 0.58rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  transform: rotate(var(--angle)) translateX(108px) rotate(var(--reverse-angle));
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateX(94px) rotate(var(--reverse-angle));
 }
 
 .systemPath span:first-child {

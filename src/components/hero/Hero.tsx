@@ -21,14 +21,12 @@ export default function Hero() {
   const cta2Ref = useRef<HTMLAnchorElement>(null);
 
   const isMobile = useRef(false);
-  const prefersReducedMotion = useRef(false);
 
   // Particle system ref
   const particles = useRef<Particle[]>([]);
   const animationId = useRef<number>(0);
 
   useGSAP(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mm = gsap.matchMedia();
 
     mm.add(
@@ -37,7 +35,7 @@ export default function Hero() {
         reduceMotion: '(prefers-reduced-motion: reduce)',
       },
       (context) => {
-        const { isDesktop } = context.conditions || {};
+        const { isDesktop, reduceMotion } = context.conditions || {};
         if (reduceMotion) {
           gsap.set('[data-hero-reveal], [data-hero-console], [data-console-row]', { autoAlpha: 1, y: 0, x: 0, clipPath: 'inset(0% 0% 0% 0%)' });
           return;
@@ -82,10 +80,6 @@ export default function Hero() {
   }, { scope: heroRef, dependencies: [lang], revertOnUpdate: true });
 
   useEffect(() => {
-    prefersReducedMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }, []);
-
-  useEffect(() => {
     const canvas = canvasRef.current;
     const particleCanvas = particleRef.current;
     const hero = heroRef.current;
@@ -96,6 +90,7 @@ export default function Hero() {
 
     let time = 0;
     let active = false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const resize = () => {
       canvas.width = canvas.offsetWidth;
@@ -103,7 +98,7 @@ export default function Hero() {
       isMobile.current = window.innerWidth < 768;
 
       // Setup particles
-      if (particleCanvas && !prefersReducedMotion.current) {
+      if (particleCanvas && !reducedMotion.matches) {
         particleCanvas.width = canvas.offsetWidth;
         particleCanvas.height = canvas.offsetHeight;
         initParticles();
@@ -111,7 +106,7 @@ export default function Hero() {
     };
 
     const initParticles = () => {
-      if (!particleCanvas || prefersReducedMotion.current) return;
+      if (!particleCanvas || reducedMotion.matches) return;
       const density = isMobile.current ? 15 : 40;
       particles.current = Array.from({ length: density }, () => ({
         x: Math.random() * particleCanvas.width,
@@ -163,7 +158,7 @@ export default function Hero() {
     };
 
     const animateParticles = () => {
-      if (!particleCanvas || prefersReducedMotion.current) return;
+      if (!particleCanvas || reducedMotion.matches) return;
 
       const pCtx = particleCanvas.getContext('2d');
       if (!pCtx) return;
@@ -189,7 +184,7 @@ export default function Hero() {
 
     // The product console carries the system diagram; the canvas only adds a quiet moving grid and particles.
     const animate = () => {
-      if (!active) return;
+      if (!active || document.hidden) return;
       time += 0.008;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -198,13 +193,20 @@ export default function Hero() {
       drawOperatingGrid();
       drawSignalRoutes();
 
-      if (prefersReducedMotion.current) return; // one static frame, no loop
+      if (reducedMotion.matches) return; // one static frame, no loop
 
       animateParticles();
       animationId.current = requestAnimationFrame(animate);
     };
 
     resize();
+    const restart = () => {
+      cancelAnimationFrame(animationId.current);
+      resize();
+      if (active && !document.hidden) animate();
+    };
+    reducedMotion.addEventListener('change', restart);
+    document.addEventListener('visibilitychange', restart);
     window.addEventListener('resize', resize);
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -219,89 +221,39 @@ export default function Hero() {
     observer.observe(hero);
 
     return () => {
+      reducedMotion.removeEventListener('change', restart);
+      document.removeEventListener('visibilitychange', restart);
       window.removeEventListener('resize', resize);
       observer.disconnect();
       cancelAnimationFrame(animationId.current);
     };
   }, []);
 
-  const proofChips = lang === 'uk'
-    ? ['Продуктова стратегія', 'UX/UI', 'Розробка', 'AI та автоматизація', 'Запуск і ріст']
-    : lang === 'cs'
-    ? ['Produktová strategie', 'UX/UI', 'Vývoj', 'AI a automatizace', 'Spuštění a růst']
-    : ['Product strategy', 'UX/UI', 'Software', 'AI & automation', 'Launch & growth'];
+  const proofChips = ['Product strategy', 'UX/UI', 'Software', 'AI & automation', 'Launch & growth'];
 
-  const signalSteps = lang === 'uk'
-    ? [
-        ['01', 'Відкрити', 'Проблема, користувачі, можливість'],
-        ['02', 'Створити', 'Стратегія, дизайн, технологія'],
-        ['03', 'Запустити', 'Тестування, аналітика, розвиток'],
-      ]
-    : lang === 'cs'
-    ? [
-        ['01', 'Objevit', 'Problém, uživatelé, příležitost'],
-        ['02', 'Vytvořit', 'Strategie, design, technologie'],
-        ['03', 'Spustit', 'Testování, analytika, rozvoj'],
-      ]
-    : [
-        ['01', 'Discover', 'Problem, users, opportunity'],
-        ['02', 'Build', 'Strategy, design, technology'],
-        ['03', 'Launch', 'Testing, analytics, iteration'],
-      ];
+  const signalSteps = [
+    ['01', 'Discover', 'Problem, users, opportunity'],
+    ['02', 'Build', 'Strategy, design, technology'],
+    ['03', 'Launch', 'Testing, analytics, iteration'],
+  ];
 
-  const consoleCopy = lang === 'uk'
-    ? {
-        eyebrow: 'Faura Digital Studio',
-        title: 'Від ідеї до робочого продукту',
-        status: 'Гнучка команда фахівців',
-        flow: ['Discover', 'Design', 'Build', 'Launch'],
-        modules: [
-          ['01', 'Напрям продукту', 'Проблема, користувачі, пріоритети'],
-          ['02', 'Створення продукту', 'UX, розробка, AI та автоматизація'],
-          ['03', 'Запуск і ріст', 'Тестування, аналітика, ітерації'],
-        ],
-        metrics: [
-          ['Стратегія', 'напрям'],
-          ['Продукт', 'робоча версія'],
-          ['Розвиток', 'постійно'],
-        ],
-        liveLabel: 'AI-native',
-      }
-    : lang === 'cs'
-    ? {
-        eyebrow: 'Faura Digital Studio',
-        title: 'Od nápadu k funkčnímu produktu',
-        status: 'Flexibilní tým specialistů',
-        flow: ['Discover', 'Design', 'Build', 'Launch'],
-        modules: [
-          ['01', 'Směr produktu', 'Problém, uživatelé, priority'],
-          ['02', 'Tvorba produktu', 'UX, vývoj, AI a automatizace'],
-          ['03', 'Spuštění a růst', 'Testování, analytika, iterace'],
-        ],
-        metrics: [
-          ['Strategie', 'směr'],
-          ['Produkt', 'funkční verze'],
-          ['Rozvoj', 'průběžně'],
-        ],
-        liveLabel: 'AI-native',
-      }
-    : {
-        eyebrow: 'Faura Digital Studio',
-        title: 'From idea to working product',
-        status: 'Flexible specialist team',
-        flow: ['Discover', 'Design', 'Build', 'Launch'],
-        modules: [
-          ['01', 'Product direction', 'Problem, users, priorities'],
-          ['02', 'Product build', 'UX, software, AI and automation'],
-          ['03', 'Launch and growth', 'Testing, analytics, iteration'],
-        ],
-        metrics: [
-          ['Strategy', 'direction'],
-          ['Product', 'working build'],
-          ['Growth', 'continuous'],
-        ],
-        liveLabel: 'AI-native',
-      };
+  const consoleCopy = {
+    eyebrow: 'Faura Digital Studio',
+    title: 'From idea to working product',
+    status: 'Flexible specialist team',
+    flow: ['Discover', 'Design', 'Build', 'Launch'],
+    modules: [
+      ['01', 'Product direction', 'Problem, users, priorities'],
+      ['02', 'Product build', 'UX, software, AI and automation'],
+      ['03', 'Launch and growth', 'Testing, analytics, iteration'],
+    ],
+    metrics: [
+      ['Strategy', 'direction'],
+      ['Product', 'working build'],
+      ['Growth', 'continuous'],
+    ],
+    liveLabel: 'AI-native',
+  };
 
   return (
     <section className={styles.hero} ref={heroRef}>

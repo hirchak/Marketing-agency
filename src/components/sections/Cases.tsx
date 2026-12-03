@@ -3,29 +3,27 @@ import { useI18n } from '../../lib/i18n';
 import { cases } from '../../data/cases';
 import { gsap, useGSAP } from '../../lib/gsap';
 import styles from './Cases.module.css';
-import AmbientBackground from '../ambient/AmbientBackground';
+import { AmbientBackground } from '../ambient/DeferredAmbient';
 
 export default function Cases() {
   const { t, lang } = useI18n();
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
-      gsap.set('[data-case-card]', { y: 0 });
-      return;
-    }
-
-    gsap.from('[data-case-card]', {
-      y: 54,
-      duration: 0.82,
-      stagger: 0.12,
-      scrollTrigger: {
-        trigger: ref.current,
-        start: 'top 70%',
-        once: true,
-      },
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('[data-case-card]', {
+        y: 54,
+        duration: 0.82,
+        stagger: 0.12,
+        scrollTrigger: {
+          trigger: ref.current,
+          start: 'top 70%',
+          once: true,
+        },
+      });
     });
+    return () => media.revert();
   }, { scope: ref });
 
   return (

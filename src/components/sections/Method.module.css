@@ -107,7 +107,7 @@
 .stepDot.completed {
   background: var(--accent);
   border-color: var(--accent);
-  color: white;
+  color: var(--bg-primary);
 }
 
 .stepDot.current {

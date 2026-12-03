@@ -17,12 +17,13 @@ const items: ProofItem[] = [
 
 export default function ProofStrip() {
   const { t } = useI18n();
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+    setVisible(false);
 
     const observer = new IntersectionObserver(
       ([entry]) => {

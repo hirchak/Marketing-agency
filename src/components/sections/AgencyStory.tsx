@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import type { Language } from '../../data/translations';
 import { useI18n } from '../../lib/i18n';
 import { gsap, useGSAP } from '../../lib/gsap';
-import AmbientBackground from '../ambient/AmbientBackground';
+import { AmbientBackground } from '../ambient/DeferredAmbient';
 import styles from './AgencyStory.module.css';
 
 interface AgencyStoryCopy {
@@ -26,43 +26,6 @@ interface AgencyStoryCopy {
 }
 
 const copy: Record<Language, AgencyStoryCopy> = {
-  uk: {
-    kicker: 'Faura Digital',
-    title: 'Люди, ідеї та технології.',
-    titleAccent: 'Зібрані, щоб створювати корисне.',
-    positioning: 'Faura Digital — агенція цифрових продуктів, технологій і венчурних проєктів, яка об’єднує сильних людей для створення корисних продуктів, платформ, стартапів і нових цифрових бізнесів.',
-    missionLabel: 'Місія',
-    mission: 'Знаходити здібних людей і змістовні цифрові ідеї, формувати сильні команди та допомагати перетворювати їхній потенціал на продукти, що створюють реальну цінність.',
-    audiencesLabel: 'Для кого',
-    audiencesTitle: 'Для тих, хто створює щось корисне',
-    audiences: [
-      'Засновники та підприємці',
-      'Розробники, AI-білдери й дизайнери',
-      'Продуктові команди та компанії',
-      'Спільноти, NGO та державні інституції',
-    ],
-    buildsLabel: 'Що ми створюємо',
-    buildsTitle: 'Від першого MVP до цифрової інфраструктури',
-    builds: [
-      'Вебсайти', 'SaaS-продукти', 'AI-продукти', 'Застосунки',
-      'Платформи й маркетплейси', 'Внутрішні бізнес-інструменти',
-      'Платформи для спільнот', 'Системи автоматизації',
-      'Цифрові сервіси та MVP', 'Експериментальні продукти',
-      'Технології суспільної користі', 'Нові цифрові бізнеси',
-    ],
-    journeyLabel: 'Повний продуктовий шлях',
-    journeyTitle: 'Від ранньої ідеї до робочого продукту — і далі.',
-    stages: [
-      { title: 'Discovery', body: 'Проблема, користувачі, ринок, бачення, технології та можливість.' },
-      { title: 'Продуктова стратегія', body: 'Цінність, функції, бізнес-модель, пріоритети, roadmap і валідація.' },
-      { title: 'Дизайн', body: 'UX, сценарії, інформаційна архітектура, інтерфейси та прототипи.' },
-      { title: 'Розробка', body: 'Frontend, backend, дані, AI, автоматизація, інфраструктура та інтеграції.' },
-      { title: 'Запуск', body: 'Тестування, onboarding, аналітика, перші користувачі й комунікація.' },
-      { title: 'Зростання', body: 'Покращення, конверсія, утримання, нові функції, партнерства й масштабування.' },
-    ],
-    principleLabel: 'Основний принцип',
-    principle: 'Знаходити хороших людей. Знаходити змістовні проблеми. Об’єднувати правильних людей. Створювати корисні речі.',
-  },
   en: {
     kicker: 'Faura Digital',
     title: 'People, ideas and technology.',
@@ -99,43 +62,6 @@ const copy: Record<Language, AgencyStoryCopy> = {
     ],
     principleLabel: 'Core principle',
     principle: 'Find good people. Find meaningful problems. Bring the right people together. Build useful things.',
-  },
-  cs: {
-    kicker: 'Faura Digital',
-    title: 'Lidé, nápady a technologie.',
-    titleAccent: 'Spojené pro tvorbu užitečných věcí.',
-    positioning: 'Faura Digital je agentura pro digitální produkty, technologie a nové projekty, která spojuje schopné lidi a tvoří užitečné produkty, platformy, startupy a nové digitální firmy.',
-    missionLabel: 'Poslání',
-    mission: 'Nacházet schopné lidi a smysluplné digitální nápady, spojovat je do silných týmů a pomáhat měnit jejich potenciál v produkty se skutečnou hodnotou.',
-    audiencesLabel: 'Pro koho',
-    audiencesTitle: 'Pro lidi, kteří tvoří něco užitečného',
-    audiences: [
-      'Zakladatelé a podnikatelé',
-      'Vývojáři, AI tvůrci a designéři',
-      'Produktové týmy a firmy',
-      'Komunity, neziskové a veřejné instituce',
-    ],
-    buildsLabel: 'Co tvoříme',
-    buildsTitle: 'Od prvního MVP po digitální infrastrukturu',
-    builds: [
-      'Webové stránky', 'SaaS produkty', 'AI produkty', 'Aplikace',
-      'Platformy a online tržiště', 'Interní firemní nástroje',
-      'Komunitní platformy', 'Automatizační systémy',
-      'Digitální služby a MVP', 'Experimentální produkty',
-      'Technologie ve veřejném zájmu', 'Nové digitální firmy',
-    ],
-    journeyLabel: 'Celá produktová cesta',
-    journeyTitle: 'Od prvního nápadu k fungujícímu produktu — a dál.',
-    stages: [
-      { title: 'Discovery', body: 'Problém, uživatelé, trh, vize zakladatele, technologie a příležitost.' },
-      { title: 'Produktová strategie', body: 'Hodnota, funkce, obchodní model, priority, roadmapa a validace.' },
-      { title: 'Design', body: 'UX, uživatelské cesty, informační architektura, rozhraní a prototypy.' },
-      { title: 'Vývoj', body: 'Frontend, backend, data, AI, automatizace, infrastruktura a integrace.' },
-      { title: 'Spuštění', body: 'Testování, onboarding, analytika, první uživatelé a komunikace.' },
-      { title: 'Růst', body: 'Zlepšování, konverze, retence, nové funkce, partnerství a škálování.' },
-    ],
-    principleLabel: 'Základní princip',
-    principle: 'Nacházet dobré lidi. Nacházet smysluplné problémy. Spojovat správné lidi. Tvořit užitečné věci.',
   },
 };
 
