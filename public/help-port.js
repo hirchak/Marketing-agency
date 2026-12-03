@@ -23,7 +23,7 @@ function normalized(text) {
 
 export function readCatalogue(data, siteId, locale) {
   const hasText = value => typeof value === 'string' && value.trim().length > 0;
-  const validSource = source => source && /^[a-z][a-z0-9-]*$/i.test(source.id)
+  const validSource = source => source && hasText(source.id) && /^[a-z][a-z0-9-]*$/i.test(source.id)
     && /^#[a-z][a-z0-9-]*$/i.test(source.anchor) && hasText(source.heading) && hasText(source.passage);
   const validEntry = entry => entry && hasText(entry.id) && hasText(entry.question) && hasText(entry.answer)
     && hasText(entry.revision) && Array.isArray(entry.aliases) && entry.aliases.every(hasText)
@@ -36,12 +36,20 @@ export function readCatalogue(data, siteId, locale) {
   return data;
 }
 
-// Match only a published question or an editorially selected alias. No best guess.
+// Plain, case-insensitive phrase search within published questions and aliases.
 export function searchGuide(catalogue, question) {
   const query = normalized(question);
   if (!query) return [];
+  const terms = query.split(' ');
   return catalogue.entries.filter(entry =>
-    [entry.question, ...entry.aliases].some(term => normalized(term) === query));
+    [entry.question, ...entry.aliases].some(label => {
+      const phrase = normalized(label);
+      // A literal phrase is useful even when the visitor types only part of a title.
+      // Keep every query word: a qualified request (e.g. price or booking) must match in full.
+      return phrase === query || (query.length >= 3 && terms.some(word => word.length > 2
+        && !['what', 'where', 'which', 'does', 'the', 'can', 'for', 'how', 'who', 'are', 'you', 'your', 'before', 'with', 'see'].includes(word))
+        && (' ' + phrase + ' ').includes(' ' + query + ' '));
+    }));
 }
 
 export function prepareRequest(catalogue, question) {

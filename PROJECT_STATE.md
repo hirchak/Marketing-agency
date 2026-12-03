@@ -69,3 +69,10 @@ Implemented and checked locally on 3 December 2026, branch `yurii/brief-build`, 
 **Founder decisions.** Confirm final domain/language, commercial terms and any future case attributions; settle fund structure and transfer mechanics, platform routing and certification before publishing related claims. Current route proof state is unverified for real delivery.
 
 **For Andrij.** In a clean authorized environment run `npm ci`, `npm run build` and `npm run check:api`. Check live destinations, loaded web fonts, Safari/Firefox and a permitted end-to-end enquiry on an isolated target. The current Telegram adapter requires server-only `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_IDS`. Later wire one shared Faura form and Resend endpoint via `send.motn.systems` with the founders’ recipient and API key in server env. There is no email adapter or migration to activate on this branch.
+
+## AI foundation — 3 December 2026
+
+- **M6 · Done.** Help settings at the section after Method use contract 1.3. Off searches locally. Demo is an explicit loopback-only choice with a cancellable preview of the exact request. It returns catalogue IDs under `demo / faura-catalogue-v1`. Managed and personal providers are unavailable. The choice and query live only in this page.
+- **M7 · Done.** Two English questions cover products and the six-stage workshop example. Native disclosures link to the public source sections. The local JSON is the only searchable catalogue. The Help UI makes no enquiry or provider request.
+- **Local verification.** npm run check:api and npm run build (Vite); git diff --check. Chromium at 1440 and 390: both questions in Off and Demo, citation targets and passages, unsupported price, ambiguous topic, cancellation, unavailable routes, missing catalogue, refresh to Off and zero horizontal overflow.
+- **For Andrij.** Walk the two layouts on the reviewed preview, including keyboard and screen-reader use, Fit Check access and the source wording. Record acceptance for this site. No migration or environment variable is needed. Real managed/personal providers, credentials, limits and billing belong to final integration.

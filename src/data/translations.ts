@@ -154,7 +154,7 @@ export const translations = {
     cap_offers_label: 'Ways to work',
 
     method_title: 'A booking tool for a shared workshop',
-    method_subtitle: 'A community workshop lends tools to its members. Here is how a team could take its paper booking sheet online.',
+    method_subtitle: 'A community workshop lends tools to its members. Here is how a team could take its paper booking sheet online. Follow the workshop booking tool through discovery, product strategy, design, development, launch and growth.',
     step_understand: 'Discovery',
     step_understand_desc: 'Watch the volunteer at the tool desk and talk to borrowers. Map where two people can reserve the same drill.',
     step_prioritize: 'Product strategy',

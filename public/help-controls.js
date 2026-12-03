@@ -28,6 +28,7 @@ const styles = `
   .preview {margin-top:1rem}
   pre {white-space:pre-wrap; overflow-wrap:anywhere; font:.85rem/1.5 monospace; max-height:16rem;
     overflow:auto; padding:.75rem; background:color-mix(in srgb,currentColor 6%,transparent)}
+  [aria-live] button {margin:0 .4rem .4rem 0}
   .actions {display:flex; flex-wrap:wrap; gap:.5rem}
   a {color:inherit; text-underline-offset:.2em}
   @media(max-width:650px){.layout {grid-template-columns:1fr; gap:1rem} .query {flex-wrap:wrap}
@@ -41,9 +42,11 @@ function element(tag, text) {
 }
 
 class FauraHelp extends HTMLElement {
+  disconnectedCallback() { this.releaseLayout?.(); }
   async connectedCallback() {
-    if (this.shadowRoot) return;
-    const root = this.attachShadow({ mode: 'open' });
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' });
+    const connection = Symbol();
+    this.connection = connection;
     root.innerHTML = `<style>${styles}</style><div class="layout" hidden>
       <div>
         <form><label for="question">Ask a question</label>
@@ -74,10 +77,12 @@ class FauraHelp extends HTMLElement {
       if (!response.ok) throw new Error('Missing guide.');
       catalogue = readCatalogue(await response.json(), this.dataset.site, 'en');
     } catch {
+      if (!this.isConnected || this.connection !== connection) return;
       root.replaceChildren(element('p', 'The search guide could not load. Use the source links in this section.'));
       return;
     }
 
+    if (!this.isConnected || this.connection !== connection) return;
     for (const entry of catalogue.entries) {
       const option = document.createElement('option');
       option.value = entry.question;
@@ -90,6 +95,9 @@ class FauraHelp extends HTMLElement {
     const settings = get('.settings');
     const wide = matchMedia('(min-width:651px)');
     settings.open = wide.matches;
+    const setLayout = event => { settings.open = event.matches; };
+    wide.addEventListener('change', setLayout);
+    this.releaseLayout = () => wide.removeEventListener('change', setLayout);
     const route = () => resolveRoute(selector.value, location.hostname);
     let request;
 
@@ -165,7 +173,7 @@ class FauraHelp extends HTMLElement {
     };
     function cancel() { clearPreview(); input.focus(); }
     get('.cancel').onclick = cancel;
-    root.addEventListener('keydown', event => {
+    get('.layout').onkeydown = event => {
       if (event.key !== 'Escape') return;
       if (!preview.hidden) cancel();
       else if (settings.open && settings.contains(root.activeElement)) {
@@ -174,7 +182,7 @@ class FauraHelp extends HTMLElement {
       } else return;
       event.preventDefault();
       event.stopPropagation();
-    });
+    };
     input.oninput = clear;
     selector.onchange = updateMode;
     updateMode();

@@ -2,6 +2,13 @@
   "contract": "1.3",
   "siteId": "digital",
   "locale": "en",
+  "roles": [
+    {
+      "id": "digital",
+      "role": "Digital product development",
+      "revision": "2026-12-03"
+    }
+  ],
   "entries": [
     {
       "id": "products",
@@ -27,6 +34,27 @@
           "heading": "Digital Products and AI",
           "anchor": "#cap-products",
           "passage": "We design roles, journeys, data, automation and operational logic, then build AI assistants, portals, platforms, internal systems and MVPs."
+        }
+      ],
+      "revision": "2026-12-03"
+    },
+    {
+      "id": "method",
+      "question": "Where can I see how a product is developed?",
+      "aliases": [
+        "how is a product developed",
+        "product development",
+        "method",
+        "product",
+        "workshop example"
+      ],
+      "answer": "In Method, follow a workshop booking tool through discovery, product strategy, design, development, launch and growth.",
+      "sources": [
+        {
+          "id": "method",
+          "heading": "A booking tool for a shared workshop",
+          "anchor": "#method",
+          "passage": "Follow the workshop booking tool through discovery, product strategy, design, development, launch and growth."
         }
       ],
       "revision": "2026-12-03"

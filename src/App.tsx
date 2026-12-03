@@ -25,6 +25,13 @@ function AppContent() {
 
   useEffect(() => {
     setIsLoaded(true);
+    // The initial fragment can arrive before Vite has mounted the FAQ section.
+    if (window.location.hash === '#help') {
+      const frame = requestAnimationFrame(() => {
+        document.getElementById('help')?.scrollIntoView({ behavior: 'instant' });
+      });
+      return () => cancelAnimationFrame(frame);
+    }
   }, []);
 
   useGSAP(() => {
