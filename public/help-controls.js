@@ -8,18 +8,18 @@ const styles = `
   [hidden] {display:none !important}
   .layout {display:grid; grid-template-columns:minmax(0, 2fr) minmax(13rem, 1fr);
     gap:clamp(1.5rem,5vw,5rem); align-items:start}
-  input,select,button {font:inherit; color:inherit; border:1px solid currentColor;
-    border-radius:.35rem; padding:.55rem .8rem; min-height:44px; background:transparent}
+  input,select,button {font:inherit; color:inherit}
+  button {border:0; background:transparent}
   input,select {width:100%; min-width:0}
   option {color:CanvasText; background:Canvas}
   button,summary {cursor:pointer}
-  button:hover,summary:hover {text-decoration:underline}
+  summary:hover {text-decoration:underline}
   :focus-visible {outline:3px solid currentColor; outline-offset:3px}
   form,fieldset,.preview {margin:0; padding:0; border:0}
   label,summary,legend {font-weight:600}
   .query {display:flex; gap:.6rem; margin-top:.4rem}
   .query button {flex:none}
-  .settings {border-top:1px solid currentColor; padding:.65rem 0}
+  .settings {border-top:1px solid var(--border-bright); padding:.65rem 0}
   .settings fieldset {margin:.6rem 0 0}
   .settings label, .meta {font-size:.875rem}
   .settings select {margin-top:.25rem}
@@ -31,8 +31,18 @@ const styles = `
   [aria-live] button {margin:0 .4rem .4rem 0}
   .actions {display:flex; flex-wrap:wrap; gap:.5rem}
   a {color:inherit; text-underline-offset:.2em}
-  @media(max-width:650px){.layout {grid-template-columns:1fr; gap:1rem} .query {flex-wrap:wrap}
-    .query input {flex-basis:100%}}
+  summary {min-height:44px; padding-block:.65rem}
+  .layout > div, fieldset {min-width:0}
+  [aria-live]:not(:empty) {margin-top:1rem; max-width:70ch}
+  [aria-live] p + p, blockquote, .meta {font-size:.875rem; color:var(--text-secondary)}
+  blockquote {border-color:var(--border-bright)}
+  button:disabled {opacity:.6; cursor:default}
+  @media(max-width:650px) {
+    .layout {grid-template-columns:minmax(0,1fr); gap:1rem}
+    .query, .actions {display:grid}
+    button {width:100%; min-height:44px}
+    [aria-live] a {display:inline-flex; align-items:center; min-height:44px}
+  }
 `;
 
 function element(tag, text) {
@@ -49,21 +59,21 @@ class FauraHelp extends HTMLElement {
     this.connection = connection;
     root.innerHTML = `<style>${styles}</style><div class="layout" hidden>
       <div>
-        <form><label for="question">Ask a question</label>
-          <div class="query"><input id="question" type="search" maxlength="300" list="topics" required autocomplete="off">
-          <button type="submit">Search guide</button></div>
+        <form><label part="label" for="question">Ask a question</label>
+          <div class="query"><input part="field" id="question" type="search" maxlength="300" list="topics" required autocomplete="off">
+          <button part="primary" type="submit">Search guide</button></div>
           <datalist id="topics"></datalist>
         </form>
         <div class="preview" hidden>
           <strong>Review your Demo request</strong><p>Destination: This browser tab</p>
           <pre tabindex="0"></pre><div class="actions">
-          <button type="button" class="confirm">Run Demo</button>
-          <button type="button" class="cancel">Cancel</button></div>
+          <button type="button" class="confirm" part="primary">Run Demo</button>
+          <button type="button" class="cancel" part="secondary">Cancel</button></div>
         </div>
         <div role="status" aria-live="polite"></div>
       </div>
       <details class="settings"><summary>Help settings</summary><fieldset aria-label="Help settings">
-        <label for="provider">Provider</label><select id="provider">
+        <label part="label" for="provider">Provider</label><select part="field select" id="provider">
           <option value="off">Off</option><option value="demo">Demo provider</option>
           <option value="managed">Our AI</option><option value="own">Your AI</option>
         </select><p class="meta" role="status"></p></fieldset></details>
@@ -136,6 +146,7 @@ class FauraHelp extends HTMLElement {
       for (const entry of matches) {
         const button = element('button', entry.question);
         button.type = 'button';
+      button.part.add('secondary');
         button.onclick = () => { input.value = entry.question; get('form').requestSubmit(); };
         status.append(button);
       }
@@ -143,6 +154,7 @@ class FauraHelp extends HTMLElement {
     function fallback(message) {
       const button = element('button', 'Search without AI');
       button.type = 'button';
+      button.part.add('secondary');
       button.onclick = () => { selector.value = 'off'; updateMode(); plainSearch(); input.focus(); };
       status.replaceChildren(element('p', message), button);
     }

@@ -77,7 +77,8 @@
   gap: 8px;
 }
 
-.label {
+.label,
+:global(faura-help)::part(label) {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-secondary);
@@ -87,7 +88,8 @@
 
 .input,
 .select,
-.textarea {
+.textarea,
+:global(faura-help)::part(field) {
   min-height: 52px;
   padding: 15px 16px;
   font-size: 0.9rem;
@@ -106,14 +108,16 @@
 
 .input:focus,
 .select:focus,
-.textarea:focus {
+.textarea:focus,
+:global(faura-help)::part(field):focus {
   outline: none;
   border-color: var(--accent);
   background: rgba(20, 20, 20, 0.86);
   box-shadow: 0 0 0 3px rgba(153, 146, 255, 0.11);
 }
 
-.select {
+.select,
+:global(faura-help)::part(select) {
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6L8 10L12 6' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");

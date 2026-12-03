@@ -93,7 +93,8 @@
   margin-bottom: 40px;
 }
 
-.ctaPrimary {
+.ctaPrimary,
+:global(faura-help)::part(primary) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -110,13 +111,15 @@
   transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
 }
 
-.ctaPrimary:hover {
+.ctaPrimary:hover,
+:global(faura-help)::part(primary):hover {
   background: var(--accent-fill-hover);
   box-shadow: 0 0 30px rgba(153, 146, 255, 0.35);
   transform: translateY(-2px);
 }
 
-.ctaSecondary {
+.ctaSecondary,
+:global(faura-help)::part(secondary) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -131,7 +134,8 @@
   transition: all 0.3s;
 }
 
-.ctaSecondary:hover {
+.ctaSecondary:hover,
+:global(faura-help)::part(secondary):hover {
   background: rgba(255, 255, 255, 0.05);
   border-color: var(--text-secondary);
 }
