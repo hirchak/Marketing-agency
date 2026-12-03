@@ -1,3 +1,5 @@
+import { createElement } from "react";
+import guide from "../public/faq-content.json";
 import { useState, useEffect, useRef } from 'react';
 import { I18nProvider } from './lib/i18n';
 import { gsap, useGSAP } from './lib/gsap';
@@ -80,6 +82,21 @@ function AppContent() {
         <AgencyStory />
         <Capabilities />
         <Method />
+        <section id="help" className="container site-help" aria-labelledby="help-title">
+          <h2 id="help-title">Help with Faura Digital</h2>
+          <div className="help-topics">
+            {guide.entries.map(entry => (
+              <details key={entry.id}>
+                <summary>{entry.question}</summary>
+                <p>{entry.answer}</p>
+                <p>Source: {entry.sources.map((source, i) => (
+                  <span key={source.id}>{i > 0 && " · "}<a href={source.anchor}>{source.heading}</a></span>
+                ))}</p>
+              </details>
+            ))}
+          </div>
+          {createElement("faura-help", { "data-site": "digital" })}
+        </section>
         <Cases />
         <Studio onEnquire={setEnquiryPath} />
         <Pricing />

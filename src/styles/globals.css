@@ -178,3 +178,19 @@ section {
     transition-duration: 0.01ms !important;
   }
 }
+
+.site-help {
+  position: relative;
+  scroll-margin-top: 7rem;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.site-help h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  line-height: 1.15;
+}
+.help-topics { margin-bottom: 1.5rem; }
+.help-topics details { padding-block: .65rem; border-bottom: 1px solid currentColor; }
+.help-topics summary { cursor: pointer; font-weight: 600; min-height: 2rem; }
+.help-topics p { max-width: 70ch; margin: .55rem 0; }
+.help-topics a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }

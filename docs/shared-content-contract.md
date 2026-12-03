@@ -1,6 +1,6 @@
 # Faura network — shared content contract
 
-**Version 1.2 · 2026-12-02 · canonical source: Faura Agency hub repository.** Copy this version as a static snapshot into each specialist repository; the hub owns shared wording, each specialist owns its detailed offer. Review changes against the owner-reviewed Faura Agencies brief (1 December 2026, sections 1–7), the Faura Agency brief and the ecosystem foundation/vision. No runtime dependency, shared API or automatic cross-repo publication.
+**Version 1.3 · 2026-12-03 · canonical source: Faura Agency hub repository.** Copy this version as a static snapshot into each specialist repository; the hub owns shared wording, each specialist owns its detailed offer. Review changes against the owner-reviewed Faura Agencies brief (1 December 2026, sections 1–7), the Faura Agency brief and the ecosystem foundation/vision. No runtime dependency, shared API or automatic cross-repo publication.
 
 ## Records
 
@@ -49,3 +49,14 @@ Use one of `informational` (section explains process, no intake), `unverified` (
 - Footer: “Part of the Faura network within Linkora”; use canonical names and link to hub/Linkora. Keep the MOTN and MOTN OS separation in internal documentation only; do not mention either in public Faura copy.
 - Preserve each site's visual identity; pigment only for the corresponding agency, mix only for shared work; deep text on light pigment, never faint paint as text. On the hub keep equal order Human, Business, Digital, Impact.
 - Review at 1440 and 390 px: no horizontal overflow; readable wrapped text; reachable links, visible keyboard focus and logical order; reduced-motion preference; route anchors and actual contact state; no unverified capacity/price/case claims. Check metadata against intended origin, and keep internal docs out of deployed files.
+
+## Browser Help · protocol 1
+
+Each site ships its own reviewed public catalogue and a byte-identical copy of the hub's pure provider port. Keep the site ID and locale fixed at the host. Review a new hub revision and copy it deliberately. Never ship this document, proof states or editorial notes as catalogue fields.
+
+| Message | Public fields |
+|---|---|
+| Request | `version: 1`, `siteId`, `locale`, exact `question`, `passages[]` containing only approved `entryId`, `sourceId`, and verbatim `text`. |
+| Response | `version: 1`, `status: answered / unsupported`, approved `entryId` or null, `sourceIds[]`, `providerId`, `model`, `isDemo`. Resolve answer text and links from that site's catalogue. |
+
+Availability is explicit: Off, available, or unavailable with the reason for the selected route. Off is the initial mode on every page load. Demo runs in page memory on loopback only. Managed and own routes remain unavailable. The host previews the exact request and destination and requires confirmation. Changing the query or mode invalidates the preview. Neither the port nor its host accesses enquiry fields, cookies, analytics or persistent storage. The host only loads its own static catalogue without credentials. A future draft that changes data requires separate human acceptance.

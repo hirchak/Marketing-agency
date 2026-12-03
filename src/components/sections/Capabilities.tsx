@@ -68,6 +68,7 @@ function CapabilityCard({
   return (
     <article
       ref={cardRef}
+      id={capability.titleKey.replace("cap_", "cap-").replace("_title", "")}
       data-capability-card
       className={`${styles.card} ${capability.accent ? styles.accent : ''}`}
       aria-labelledby={titleId}

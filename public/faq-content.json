@@ -1,0 +1,35 @@
+{
+  "contract": "1.3",
+  "siteId": "digital",
+  "locale": "en",
+  "entries": [
+    {
+      "id": "products",
+      "question": "What does the Digital team build?",
+      "aliases": [
+        "what do you build",
+        "digital products",
+        "websites",
+        "MVPs",
+        "products",
+        "product"
+      ],
+      "answer": "Faura Digital builds websites, platforms and minimum viable products (MVPs).",
+      "sources": [
+        {
+          "id": "websites",
+          "heading": "Websites",
+          "anchor": "#cap-websites",
+          "passage": "We build responsive websites around one clear customer action"
+        },
+        {
+          "id": "platforms",
+          "heading": "Digital Products and AI",
+          "anchor": "#cap-products",
+          "passage": "We design roles, journeys, data, automation and operational logic, then build AI assistants, portals, platforms, internal systems and MVPs."
+        }
+      ],
+      "revision": "2026-12-03"
+    }
+  ]
+}
