@@ -1,7 +1,6 @@
 // The host reads only its own public JSON and the visitor's Help controls.
 import { answerDemo, prepareRequest, readCatalogue, resolveRoute, searchGuide } from './help-port.js';
 
-const demoLabel = 'Demo provider · Faura catalogue v1';
 const unknown = "I don't know. This site's guide doesn't cover that yet.";
 const styles = `
   :host {display:block; font:inherit; color:inherit}
@@ -138,7 +137,7 @@ class FauraHelp extends HTMLElement {
         status.append(line);
         if (provenance) status.append(element('blockquote', source.passage));
       }
-      if (provenance) status.append(element('p', demoLabel));
+      if (provenance) status.append(element('p', 'Demo provider · ' + provenance.model));
     }
     function plainSearch() {
       const matches = searchGuide(catalogue, input.value);
@@ -167,7 +166,7 @@ class FauraHelp extends HTMLElement {
       if (choice.state !== 'available') return;
       if (searchGuide(catalogue, input.value).length > 1) return plainSearch();
       request = prepareRequest(catalogue, input.value);
-      get('pre').textContent = [request.question, ...request.passages.map(passage => passage.text)].join('\n\n');
+      get('pre').textContent = JSON.stringify(request, null, 2);
       preview.hidden = false;
       get('.confirm').focus();
     };
@@ -177,7 +176,7 @@ class FauraHelp extends HTMLElement {
         const result = answerDemo(route(), request, catalogue);
         const entry = catalogue.entries.find(item => item.id === result.entryId);
         if (result.status === 'answered' && entry) showAnswer(entry, result);
-        else fallback(unknown + ' ' + demoLabel);
+        else fallback(unknown + ' Demo provider · ' + result.model);
       } catch {
         fallback('Demo could not answer this question.');
       }

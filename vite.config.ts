@@ -14,7 +14,7 @@ function publicMetadata(): Plugin {
     name: 'faura-public-metadata',
     transformIndexHtml: {
       order: 'pre',
-      handler: html => html.replaceAll('%SITE_URL%', origin).replaceAll('%SITE_DESCRIPTION%', copy.footer_tagline),
+      handler: html => html.replaceAll('%SITE_URL%', origin),
     },
     generateBundle() {
       const files = {

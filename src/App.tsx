@@ -37,7 +37,7 @@ function AppContent() {
   useEffect(() => {
     let closed: HTMLDetailsElement[] = [];
     function beforePrint() {
-      const details = document.querySelectorAll<HTMLDetailsElement>('#pricing details:not([open]), #work details:not([open])');
+      const details = document.querySelectorAll<HTMLDetailsElement>('main details:not([open])');
       for (const detail of details) {
         closed.push(detail);
         detail.open = true;

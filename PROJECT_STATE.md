@@ -1,5 +1,11 @@
 # Faura Digital — Current Implementation State
 
+## M8–M10 review — 4 December 2026
+
+Printing opens the two Help answers along with the other main disclosures and restores their prior state afterwards. Both answers are legible in the local A4 PDF. The original footer caption supplies the Organization description and reading guide. The HTML head retains the previous search description. Demo previews the exact JSON request before confirmation, supports cancellation and shows the returned model with the answer.
+
+Local checks passed: npm run check:api, npm run build, git diff --check, offline Chromium at 1440 × 900 and 390 × 664.
+
 This is the technical snapshot for the current repository. When shared with ChatGPT, it serves as Stage 4 context and is intended to stand alone; it describes inspected source code, not live deployment or provider state.
 
 ## 1. Current product
