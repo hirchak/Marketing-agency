@@ -187,3 +187,19 @@
     justify-content: center;
   }
 }
+
+@media (max-width: 900px) {
+  :global(.app:not(.loaded)) .header { position: static; }
+  :global(.app:not(.loaded)) .container { flex-wrap: wrap; gap: .75rem; }
+  :global(.app:not(.loaded)) .mobileToggle { display: none; }
+  :global(.app:not(.loaded)) .nav {
+    position: static;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: .25rem 1rem;
+  }
+  :global(.app:not(.loaded)) .navLink { font-size: 1rem; }
+  :global(.app:not(.loaded)) .mobileActions { margin: 0; }
+}

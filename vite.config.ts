@@ -38,6 +38,7 @@ function publicMetadata(): Plugin {
 }
 
 export default defineConfig(({ isSsrBuild }) => ({
+  appType: 'mpa',
   plugins: [react(), !isSsrBuild && publicMetadata()],
   ssr: { noExternal: ['gsap', '@gsap/react'] },
   build: { outDir: 'dist', sourcemap: false },

@@ -23,6 +23,20 @@ const emptyForm = {
   telegram: '',
 };
 
+const draftKey = 'faura-digital.fit-check.v1';
+type DeliveryError = 'form_offline' | 'form_unavailable' | 'form_error';
+type FieldErrors = Partial<Record<'what_build' | 'friction' | 'email', string>>;
+
+function readDraft() {
+  const saved = JSON.parse(sessionStorage.getItem(draftKey) || 'null');
+  if (!saved || !Object.prototype.hasOwnProperty.call(enquiryPaths, saved.path) || !saved.answers) return;
+  const answers = { ...emptyForm };
+  for (const key of Object.keys(answers) as (keyof typeof answers)[]) {
+    if (typeof saved.answers[key] === 'string') answers[key] = saved.answers[key];
+  }
+  return { path: saved.path as EnquiryPath, answers };
+}
+
 interface LeadFormProps {
   path: EnquiryPath;
   onPathChange: (path: EnquiryPath) => void;
@@ -59,44 +73,114 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
     return () => observer.disconnect();
   }, []);
 
+const [ready, setReady] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [deliveryError, setDeliveryError] = useState<DeliveryError>('form_error');
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'select'>('idle');
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const fallbackRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    try {
+      const draft = readDraft();
+      if (draft) {
+        setFormData(draft.answers);
+        onPathChange(draft.path);
+      }
+    } catch { /* Storage can be unavailable or contain an older draft. */ }
+    setReady(true);
+  }, [onPathChange]);
+
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      if (status === 'success' || (path === 'client' && !Object.values(formData).some(Boolean))) {
+        sessionStorage.removeItem(draftKey);
+      } else {
+        sessionStorage.setItem(draftKey, JSON.stringify({ path, answers: formData }));
+      }
+    } catch { /* The form and copy action also work without storage. */ }
+  }, [ready, formData, path, status]);
+
+  useEffect(() => {
+    if (copyState === 'select') {
+      fallbackRef.current?.focus();
+      fallbackRef.current?.select();
+    }
+  }, [copyState]);
+
+  const answerText = [
+    ['What brings you here?', enquiryPaths[path].label],
+    [t('field_website'), formData.website],
+    [t('field_what_build'), path === 'client' ? formData.what_build : ''],
+    [enquiryPaths[path].prompt, formData.friction],
+    [t('field_stage'), formData.stage], [t('field_budget'), formData.budget],
+    [t('field_email'), formData.email], [t('field_telegram'), formData.telegram],
+  ].filter(([, answer]) => answer).map(([label, answer]) => label + ': ' + answer).join('\n');
+
+  async function copyAnswers() {
+    try {
+      await navigator.clipboard.writeText(answerText);
+      setCopyState('copied');
+    } catch {
+      setCopyState('select');
+      fallbackRef.current?.select();
+    }
+  }
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.currentTarget;
-    e.currentTarget.setCustomValidity('');
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setErrors(previous => ({ ...previous, [name]: undefined }));
+    setCopyState('idle');
+    setFormData(previous => ({ ...previous, [name]: value }));
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (status === 'submitting') return;
-    const task = e.currentTarget.elements.namedItem('friction') as HTMLTextAreaElement;
-    if (!formData.friction.trim()) {
-      task.setCustomValidity('Describe your project or contribution.');
-      task.reportValidity();
+    if (!ready || status === 'submitting') return;
+    const fields = e.currentTarget.elements;
+    const nextErrors: FieldErrors = {};
+    if (path === 'client' && !formData.what_build) nextErrors.what_build = 'Choose a service or ask for a recommendation.';
+    if (!formData.friction.trim()) nextErrors.friction = 'Describe your project or contribution.';
+    if (!(fields.namedItem('email') as HTMLInputElement).validity.valid) nextErrors.email = 'Enter a valid email address.';
+    setErrors(nextErrors);
+    setCopyState('idle');
+    if (Object.keys(nextErrors).length) {
+      setStatus('idle');
+      requestAnimationFrame(() => summaryRef.current?.focus());
       return;
     }
-    setStatus('submitting');
-    const honeypot = (new FormData(e.currentTarget).get('company') as string | null) || '';
 
+    const company = new FormData(e.currentTarget).get('company') || '';
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    setStatus('submitting');
     try {
       const response = await fetch('/api/lead', {
         method: 'POST',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
           what_build: path === 'client' ? formData.what_build : undefined,
           enquiry_type: enquiryPaths[path].label,
-          company: honeypot,
+          company,
         }),
       });
-
       if (response.ok && (await response.json())?.success === true) {
-        setStatus('success');
         setFormData(emptyForm);
+        onPathChange('client');
+        setStatus('success');
       } else {
+        setDeliveryError([404, 503].includes(response.status) ? 'form_unavailable' : 'form_error');
         setStatus('error');
       }
-    } catch {
+    } catch (error) {
+      setDeliveryError(!controller.signal.aborted && (!navigator.onLine || error instanceof TypeError)
+        ? 'form_offline' : 'form_error');
       setStatus('error');
+    } finally {
+      clearTimeout(timeout);
     }
   };
 
@@ -130,8 +214,8 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
             </button>
           </div>
         ) : (
-          <form className={styles.form} onSubmit={handleSubmit} aria-busy={status === 'submitting'}>
-            <fieldset disabled={status === 'submitting'} className={styles.fields}>
+          <form method="post" noValidate={ready} className={styles.form} onSubmit={handleSubmit} aria-busy={status === 'submitting'}>
+            <fieldset disabled={!ready || status === 'submitting'} className={styles.fields}>
               <legend className={styles.legend}>Enquiry details</legend>
               <div className={styles.honeypot} aria-hidden="true">
                 <label htmlFor="lead-company">Company</label>
@@ -141,7 +225,11 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
               <div className={styles.field}>
                 <label className={styles.label} htmlFor="lead-path">What brings you here?</label>
                 <select id="lead-path" className={styles.select} value={path}
-                  onChange={(event) => onPathChange(event.target.value as EnquiryPath)}>
+                  onChange={(event) => {
+                    setErrors({});
+                    setCopyState('idle');
+                    onPathChange(event.target.value as EnquiryPath);
+                  }}>
                   {Object.entries(enquiryPaths).map(([id, option]) => (
                     <option key={id} value={id}>{option.label}</option>
                   ))}
@@ -169,6 +257,8 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
                     <label className={styles.label} htmlFor="lead-service">{t('field_what_build')}</label>
                     <select
                       id="lead-service"
+                      aria-invalid={errors.what_build ? true : undefined}
+                      aria-describedby={errors.what_build ? "error-service" : undefined}
                       name="what_build"
                       value={formData.what_build}
                       onChange={handleChange}
@@ -183,6 +273,7 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
                         <option key={option.value} value={option.value}>{t(option.labelKey)}</option>
                       ))}
                     </select>
+                    {errors.what_build && <p id="error-service" className={styles.fieldError}>{errors.what_build}</p>}
                   </div>
                 )}
               </div>
@@ -191,6 +282,8 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
                 <label className={styles.label} htmlFor="lead-task">{enquiryPaths[path].prompt}</label>
                 <textarea
                   id="lead-task"
+                  aria-invalid={errors.friction ? true : undefined}
+                  aria-describedby={errors.friction ? "error-task" : undefined}
                   name="friction"
                   value={formData.friction}
                   onChange={handleChange}
@@ -199,6 +292,7 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
                   maxLength={2000}
                   required
                 />
+                {errors.friction && <p id="error-task" className={styles.fieldError}>{errors.friction}</p>}
               </div>
 
               <div className={styles.row}>
@@ -235,6 +329,8 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
                   <label className={styles.label} htmlFor="lead-email">{t('field_email')}</label>
                   <input
                     id="lead-email"
+                    aria-invalid={errors.email ? true : undefined}
+                    aria-describedby={errors.email ? "error-email" : undefined}
                     type="email"
                     name="email"
                     autoComplete="email"
@@ -246,6 +342,7 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
                     maxLength={254}
                     required
                   />
+                  {errors.email && <p id="error-email" className={styles.fieldError}>{errors.email}</p>}
                 </div>
                 <div className={styles.field}>
                   <label className={styles.label} htmlFor="lead-telegram">{t('field_telegram')}</label>
@@ -263,7 +360,16 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
               </div>
             </fieldset>
 
-            <button type="submit" className={styles.submit} disabled={status === 'submitting'}>
+            {Object.values(errors).some(Boolean) && (
+              <div ref={summaryRef} tabIndex={-1} role="alert" className={styles.feedback}>
+                <strong>Check your enquiry details</strong>
+                <ul>{Object.entries(errors).filter(([, message]) => message).map(([name, message]) => (
+                  <li key={name}><a href={'#lead-' + ({ what_build: 'service', friction: 'task', email: 'email' }[name])}>{message}</a></li>
+                ))}</ul>
+              </div>
+            )}
+
+            <button type="submit" className={styles.submit} disabled={!ready || status === 'submitting'}>
               {status === 'submitting' ? (
                 <>
                   <span className={styles.spinner} aria-hidden="true" />
@@ -277,7 +383,12 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
             <p className={styles.note}>{t('form_note')}</p>
 
             {status === 'error' && (
-              <p className={styles.error} role="alert">{t('form_error')}</p>
+              <div className={styles.feedback}>
+                <p role="alert">{t(deliveryError)}</p>
+                <button type="button" className={styles.copy} onClick={copyAnswers}>Copy my answers</button>
+                <p role="status">{copyState === 'copied' ? 'Answers copied.' : copyState === 'select' ? 'Select and copy your answers below.' : ''}</p>
+                {copyState === 'select' && <textarea ref={fallbackRef} className={styles.textarea} aria-label="Your answers" readOnly value={answerText} />}
+              </div>
             )}
           </form>
         )}

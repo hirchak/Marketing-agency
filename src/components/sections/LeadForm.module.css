@@ -214,11 +214,17 @@
   line-height: 1.6;
 }
 
-.error {
-  font-size: 0.85rem;
-  color: #ef4444;
-  text-align: center;
+.feedback {
+  padding: 16px;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--surface);
+  overflow-wrap: anywhere;
 }
+.feedback ul { padding-inline-start: 1.25rem; }
+.feedback a, .copy { text-decoration: underline; text-underline-offset: .2em; }
+.copy { color: var(--accent); min-height: 44px; font: inherit; }
+.feedback textarea { width: 100%; }
+.fieldError { color: #ffaaa6; font-size: .875rem; }
 
 @media (max-width: 600px) {
   .section {

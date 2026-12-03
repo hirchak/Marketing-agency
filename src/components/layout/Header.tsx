@@ -28,6 +28,9 @@ export default function Header() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const desktop = window.matchMedia('(min-width: 901px)');
+    const onResize = () => { if (desktop.matches) setMenuOpen(false); };
+    desktop.addEventListener('change', onResize);
     const previousOverflow = document.body.style.overflow;
     const focusableSelector = 'a[href], button:not([disabled])';
     const handleEscape = (event: KeyboardEvent) => {
@@ -58,6 +61,7 @@ export default function Header() {
     navRef.current?.querySelector<HTMLElement>(focusableSelector)?.focus();
 
     return () => {
+      desktop.removeEventListener('change', onResize);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleEscape);
       window.removeEventListener('keydown', handleTab);

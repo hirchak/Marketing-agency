@@ -34,6 +34,27 @@ function AppContent() {
     }
   }, []);
 
+  useEffect(() => {
+    let closed: HTMLDetailsElement[] = [];
+    function beforePrint() {
+      const details = document.querySelectorAll<HTMLDetailsElement>('#pricing details:not([open]), #work details:not([open])');
+      for (const detail of details) {
+        closed.push(detail);
+        detail.open = true;
+      }
+    }
+    function afterPrint() {
+      closed.forEach(detail => { detail.open = false; });
+      closed = [];
+    }
+    window.addEventListener('beforeprint', beforePrint);
+    window.addEventListener('afterprint', afterPrint);
+    return () => {
+      window.removeEventListener('beforeprint', beforePrint);
+      window.removeEventListener('afterprint', afterPrint);
+    };
+  }, []);
+
   useGSAP(() => {
     const mm = gsap.matchMedia();
 

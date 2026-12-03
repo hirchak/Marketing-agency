@@ -210,6 +210,8 @@ export const translations = {
     btn_submit: 'Request a Fit Check',
     form_success: 'Thank you. Your Fit Check request was sent.',
     form_note: 'Share a link, relevant numbers or a short description of the current process.',
+    form_offline: 'You appear to be offline. Your answers are still here.',
+    form_unavailable: "Requests can't be delivered from this copy of the site right now.",
     form_error: 'We could not send your request. Your answers are still in the form, so please try again in a moment.',
 
     footer_tagline: 'Faura Digital brings strong people together to build useful websites, digital products, AI systems, platforms and new digital businesses.',
@@ -338,4 +340,4 @@ export const translations = {
 } as const;
 
 export type Language = keyof typeof translations;
-export type TranslationKey = keyof typeof translations.uk;
+export type TranslationKey = keyof typeof translations.en;
