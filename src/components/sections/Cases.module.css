@@ -147,3 +147,18 @@
     padding: 0 18px;
   }
 }
+
+/* Phone layout fixes: 44 px touch targets in a case card. */
+@media (max-width: 760px) {
+  .details {
+    padding-top: 3px;
+  }
+
+  .details summary {
+    padding-block: 9px;
+  }
+
+  .liveLink {
+    padding-block: 12px;
+  }
+}

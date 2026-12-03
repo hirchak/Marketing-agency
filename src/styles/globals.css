@@ -194,3 +194,8 @@ section {
 .help-topics summary { cursor: pointer; font-weight: 600; min-height: 2rem; }
 .help-topics p { max-width: 70ch; margin: .55rem 0; }
 .help-topics a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+
+/* Phone layout fixes (390 px, touch): touch sizes only. */
+.help-topics details { padding-block: 0; }
+.help-topics details[open] { padding-bottom: .65rem; }
+.help-topics summary { box-sizing: border-box; min-height: 2.75rem; padding-block: .6rem; }

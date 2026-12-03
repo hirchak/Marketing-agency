@@ -446,3 +446,11 @@
     transform: none !important;
   }
 }
+
+/* Phone layout fixes: 44 px touch target for the path link. */
+@media (max-width: 640px) {
+  .pathLink {
+    margin-top: 11px;
+    padding-block: 9px;
+  }
+}
