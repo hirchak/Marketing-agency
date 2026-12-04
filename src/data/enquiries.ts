@@ -9,7 +9,7 @@ export const enquiryPaths = {
   },
   creator: {
     label: 'Creator collaboration',
-    prompt: 'What did you contribute to a recent project, and what kind of work interests you?',
+    prompt: 'What would you like peers to review, or how could you help test a project idea?',
   },
   founder: {
     label: 'Venture idea',

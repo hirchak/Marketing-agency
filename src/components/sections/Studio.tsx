@@ -13,8 +13,8 @@ interface StudioCopy {
   titleAccent: string;
   intro: string;
   principles: Array<{
-    path?: EnquiryPath;
-    action?: string;
+    path: EnquiryPath;
+    action: string;
     label: string;
     title: string;
     body: string;
@@ -24,6 +24,7 @@ interface StudioCopy {
   networkItems: Array<{
     title: string;
     body: string;
+    enquiry?: { path: EnquiryPath; action: string };
   }>;
   ecosystemLabel: string;
   ecosystemTitle: string;
@@ -35,14 +36,14 @@ const copy: Record<Language, StudioCopy> = {
     kicker: 'Studio / Network / Ventures',
     title: 'Build with the studio.',
     titleAccent: 'Bring a skill or a problem.',
-    intro: 'A project can start with a founder, a specialist or a community. We review what exists, agree who owns the next decision and invite people around a specific piece of work.',
+    intro: 'The studio can start a project of its own. A founder, a specialist, another Faura agency or a community can also bring a problem. We start by asking who faces it, what gets in their way and what they can already try.',
     principles: [
       {
         label: 'Creators',
-        title: 'Find a project for your skills',
-        body: 'Show something you built and describe your part in it. A product lead can review the work with you and discuss a role in a temporary team or a joint experiment.',
+        title: 'Contribute to a studio project',
+        body: 'Tell us which skill you could bring to a future first test and what you could do with it, such as interviewing users or building a prototype.',
         path: 'creator',
-        action: 'Introduce your work',
+        action: 'Offer a skill for a project',
       },
       {
         label: 'Founders',
@@ -62,8 +63,12 @@ const copy: Record<Language, StudioCopy> = {
     networkLabel: 'Studio practice',
     networkTitle: 'How people work together',
     networkItems: [
-      { title: 'A team for the task', body: 'The service owner sets priorities. Designers and engineers work with the people who will use the product, from discovery through handover.' },
-      { title: 'Learning through review', body: 'Bring a prototype, a difficult design choice or a tool worth sharing. A small project review or build session can give others something concrete to try and you a next experiment.' },
+      { title: 'A team for the first test', body: 'A founder or someone who knows the field could help a product lead choose one task to test. Designers and developers could then build a prototype and try it with the people who face the problem.' },
+      {
+        title: 'Peer review for a tool or prototype',
+        body: 'If you want feedback on something you are building, describe what someone can try and the question you would like a peer to help you answer.',
+        enquiry: { path: 'creator', action: 'Propose a peer review' },
+      },
       { title: 'A wider creator network', body: 'Linkora profiles could help collaborators discover each other. Platum could host agency groups and tasks, Operum focused team work and Evolara shared learning.' },
       { title: 'AI-native product development', body: 'Prototype with synthetic or permissioned data. Before sending information to a model, agree what can leave the product. Test outputs against examples and failure cases. A person reviews sensitive decisions and signs off before release.' },
     ],
@@ -128,7 +133,7 @@ export default function Studio({ onEnquire }: { onEnquire: (path: EnquiryPath) =
               </div>
               <h3>{title}</h3>
               <p>{body}</p>
-              {path && <a className={styles.pathLink} href="#lead" onClick={() => onEnquire(path)}>{action}</a>}
+              <a className={styles.pathLink} href="#lead" onClick={() => onEnquire(path)}>{action}</a>
             </li>
           ))}
         </ol>
@@ -139,10 +144,11 @@ export default function Studio({ onEnquire }: { onEnquire: (path: EnquiryPath) =
             <h3>{content.networkTitle}</h3>
           </header>
           <div className={styles.networkGrid}>
-            {content.networkItems.map((item) => (
-              <article key={item.title}>
-                <h4>{item.title}</h4>
-                <p>{item.body}</p>
+            {content.networkItems.map(({ title, body, enquiry }) => (
+              <article key={title}>
+                <h4>{title}</h4>
+                <p>{body}</p>
+                {enquiry && <a className={styles.pathLink} href="#lead" onClick={() => onEnquire(enquiry.path)}>{enquiry.action}</a>}
               </article>
             ))}
           </div>

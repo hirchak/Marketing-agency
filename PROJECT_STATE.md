@@ -1,5 +1,14 @@
 # Faura Digital — Current Implementation State
 
+## M14 · Studio participation routes — 4 December 2026
+
+Studio's intro now says a project can start with the studio itself, a founder, a specialist, another Faura agency or a community, and that work starts from who faces the problem, what gets in their way and what they can already try. “A team for the first test” describes, conditionally, how a founder or domain specialist, a product lead and designers or developers could test one task with the people affected. The creator principle is now “Offer a skill for a project”. The former learning item became “Peer review for a tool or prototype” with its own “Propose a peer review” link. Both open the existing creator path, whose prompt now asks what to review or how the visitor could help test an idea, so no finished portfolio is needed. Founder and public-interest links are unchanged. No project, role, session, event or response time is advertised.
+
+- Sources: `../../materials/brief.md` Finding Creators and Projects, Venture & Project Studio, Digital Creator Community, Learning Together, Flexible Team Model and Internal Role (lines 159–256, 298–317, 381–394). F5 and F7 boundaries kept: no cases, platform routes or branch rules.
+- Built HTML: Studio has 4 `#lead` links (skill, venture idea, public need, peer review) and the new copy. The creator prompt renders after hydration. Both Help entries are unchanged and do not depend on Studio text.
+- Chromium against the local preview at 1440 × 900 (reduced motion) and 390 × 664 (motion enabled): each link selected its path and reached `#lead`. Creator, founder and public drafts stayed separate across switches and reload. Keyboard Enter on “Propose a peer review” selected the creator path. Zero horizontal overflow. Switching via Studio during the 3-second wait sent 0 requests (1440 and 390 with reduced motion). The prompt label reads in capitals only because of CSS `text-transform: uppercase`; its text content matches the source.
+- Local checks passed: `npm run check:api`, `npm run build`, `git diff --check`. Safari, Firefox, physical devices and hosted routing remain for final acceptance.
+
 ## M13 · Named services in Fit Check — 4 December 2026
 
 Capability links use the catalogue offer IDs. The footer links each service area to its catalogue section. Each offer has an “Ask about” link that opens the client Fit Check with its published name in the editable `what_build` field. Selecting an offer updates the M12 client draft. Product Build still follows Discovery.
