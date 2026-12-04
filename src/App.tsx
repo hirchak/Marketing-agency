@@ -3,7 +3,6 @@ import guide from "../public/faq-content.json";
 import { useState, useEffect, useRef } from 'react';
 import { I18nProvider } from './lib/i18n';
 import { gsap, ScrollTrigger, useGSAP } from './lib/gsap';
-import type { EnquiryPath } from './data/enquiries';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import Hero from './components/hero/Hero';
@@ -13,13 +12,13 @@ import Capabilities from './components/sections/Capabilities';
 import Method from './components/sections/Method';
 import Studio from './components/sections/Studio';
 import Pricing from './components/sections/Pricing';
-import LeadForm from './components/sections/LeadForm';
+import LeadForm, { type LeadFormHandle } from './components/sections/LeadForm';
 import AuroraVeil from './components/ambient/AuroraVeil';
 import { AmbientProvider, MotionAtmosphere } from './components/ambient/DeferredAmbient';
 
 function AppContent() {
   const [isLoaded, setIsLoaded] = useState(false);
-  const [enquiryPath, setEnquiryPath] = useState<EnquiryPath>('client');
+  const leadForm = useRef<LeadFormHandle>(null);
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -135,9 +134,9 @@ function AppContent() {
           {createElement("faura-help", { "data-site": "digital" })}
         </section>
         {/* TODO(founders): Publish own projects as cases after MGS and VMS. Label any work samples approved after MGS as Example. */}
-        <Studio onEnquire={setEnquiryPath} />
+        <Studio onEnquire={path => leadForm.current?.selectPath(path)} />
         <Pricing />
-        <LeadForm path={enquiryPath} onPathChange={setEnquiryPath} />
+        <LeadForm ref={leadForm} />
       </main>
       <Footer />
     </div>

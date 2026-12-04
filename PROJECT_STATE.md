@@ -1,5 +1,16 @@
 # Faura Digital — Current Implementation State
 
+## M12 · Separate Fit Check drafts — 4 December 2026
+
+Fit Check keeps the selected path and up to four drafts in this tab under `faura-digital.fit-check.v2`. Each draft has its own project and contact fields. Only client projects have a starting option. Studio links and the form selector use the same transition. A valid v1 draft imports into its recorded path. A failed v2 write leaves the v1 source available for the next reload. An accepted response clears the submitted draft and “Start another enquiry” opens the client form with any unfinished client answers.
+
+Local verification used the prerendered build in Chromium with synthetic answers, intercepted clipboard writes and mocked POST responses.
+
+- At 1440 × 900 and 390 × 664, filled all four paths via the selector and three Studio links. Switched back and reloaded. For each of the four HTTP 503 responses at each width, checked the exact POST fields, copy text and selected fallback. Only the client POST included `what_build`. After a public-interest HTTP 200 success, the three unfinished briefs survived restart and reload.
+- Imported a v1 creator introduction. Switching to a public-interest project, revising it after a 503 and submitting it successfully preserved the introduction. Invalid JSON, unknown paths, an unknown starting option and non-string fields recovered. Blocking session storage still allowed editing two drafts, retrying and clearing only the accepted one. With writes blocked by quota, the original v1 client draft survived reload.
+- The keyboard selector retained focus. Switching via Studio cleared validation and delivery feedback. A delayed clipboard completion left the next draft's status clear. Switching during the M11 wait sent zero requests. Switching while a request was in flight preserved both drafts when the mock later returned success. Repeated submission of a restored client draft sent one POST at 3003 ms and cleared the last draft.
+- Local checks passed: `npm run check:api`, `npm run build`, `git diff --check`. Hosted routing and an authorised delivery to the shared inbox remain for final acceptance.
+
 ## M11 · Restored Fit Check draft — 4 December 2026
 
 Fit Check validates before waiting out the remainder of the three-second interval. The wait is announced in the form. Changing the enquiry path or unmounting cancels a queued send. The 15-second request timeout starts at dispatch.

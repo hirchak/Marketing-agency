@@ -1,54 +1,26 @@
-import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, useCallback, useImperativeHandle } from 'react';
 import { useI18n } from '../../lib/i18n';
-import { TranslationKey } from '../../data/translations';
-import { enquiryPaths, type EnquiryPath } from '../../data/enquiries';
+import { enquiryPaths, startingOptions, type EnquiryPath } from '../../data/enquiries';
+import { emptyAnswers, persistDrafts, restoreDrafts, type EnquiryDrafts } from '../../data/enquiryDrafts';
 import styles from './LeadForm.module.css';
 import { AmbientBackground } from '../ambient/DeferredAmbient';
 
-const projectOptions: Array<{ value: string; labelKey: TranslationKey }> = [
-  { value: 'Starter Website', labelKey: 'option_starter_website' },
-  { value: 'Growth Audit', labelKey: 'option_growth_audit' },
-  { value: 'AI Business System Discovery', labelKey: 'option_ai_discovery' },
-  { value: 'Media and Content', labelKey: 'option_media_content' },
-  { value: 'Recommendation needed', labelKey: 'option_not_sure' },
-];
-
-const emptyForm = {
-  website: '',
-  what_build: '',
-  stage: '',
-  friction: '',
-  budget: '',
-  email: '',
-  telegram: '',
-};
-
-const draftKey = 'faura-digital.fit-check.v1';
 // api/lead.ts quietly acknowledges submissions below this interval.
 const minimumFillMs = 3000;
 type DeliveryError = 'form_offline' | 'form_unavailable' | 'form_error';
 type FieldErrors = Partial<Record<'what_build' | 'friction' | 'email', string>>;
 
-function readDraft() {
-  const saved = JSON.parse(sessionStorage.getItem(draftKey) || 'null');
-  if (!saved || !Object.prototype.hasOwnProperty.call(enquiryPaths, saved.path) || !saved.answers) return;
-  const answers = { ...emptyForm };
-  for (const key of Object.keys(answers) as (keyof typeof answers)[]) {
-    if (typeof saved.answers[key] === 'string') answers[key] = saved.answers[key];
-  }
-  return { path: saved.path as EnquiryPath, answers };
+export interface LeadFormHandle {
+  selectPath: (path: EnquiryPath) => void;
 }
 
-interface LeadFormProps {
-  path: EnquiryPath;
-  onPathChange: (path: EnquiryPath) => void;
-}
-
-export default function LeadForm({ path, onPathChange }: LeadFormProps) {
+export default function LeadForm({ ref: formHandle }: { ref: React.Ref<LeadFormHandle> }) {
   const { t } = useI18n();
   const [visible, setVisible] = useState(true);
   const ref = useRef<HTMLElement>(null);
-  const [formData, setFormData] = useState(emptyForm);
+  const [path, setPath] = useState<EnquiryPath>('client');
+  const [drafts, setDrafts] = useState<EnquiryDrafts>({});
+  const formData = drafts[path] ?? emptyAnswers;
   const [status, setStatus] = useState<'idle' | 'waiting' | 'submitting' | 'success' | 'error'>('idle');
   const busy = status === 'waiting' || status === 'submitting';
   const successRef = useRef<HTMLDivElement>(null);
@@ -82,14 +54,14 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
   }, []);
   const activeSubmission = useRef<AbortController | null>(null);
   const waitTimer = useRef<number | undefined>(undefined);
-  useLayoutEffect(() => () => {
+  const copyAttempt = useRef(0);
+  const cancelPending = useCallback(() => {
     window.clearTimeout(waitTimer.current);
-    if (activeSubmission.current) {
-      activeSubmission.current.abort();
-      activeSubmission.current = null;
-      setStatus('idle');
-    }
-  }, [path]);
+    activeSubmission.current?.abort();
+    activeSubmission.current = null;
+    copyAttempt.current++;
+  }, []);
+  useLayoutEffect(() => cancelPending, [cancelPending]);
 
   const [ready, setReady] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -98,27 +70,26 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
   const summaryRef = useRef<HTMLDivElement>(null);
   const fallbackRef = useRef<HTMLTextAreaElement>(null);
 
-  useEffect(() => {
-    try {
-      const draft = readDraft();
-      if (draft) {
-        setFormData(draft.answers);
-        onPathChange(draft.path);
-      }
-    } catch { /* Storage can be unavailable or contain an older draft. */ }
-    setReady(true);
-  }, [onPathChange]);
+  function selectPath(next: EnquiryPath) {
+    if (next === path && status !== 'success') return;
+    cancelPending();
+    setStatus('idle');
+    setErrors({});
+    setCopyState('idle');
+    setPath(next);
+  }
+  useImperativeHandle(formHandle, () => ({ selectPath }));
 
   useEffect(() => {
-    if (!ready) return;
-    try {
-      if (status === 'success' || (path === 'client' && !Object.values(formData).some(Boolean))) {
-        sessionStorage.removeItem(draftKey);
-      } else {
-        sessionStorage.setItem(draftKey, JSON.stringify({ path, answers: formData }));
-      }
-    } catch { /* The form and copy action also work without storage. */ }
-  }, [ready, formData, path, status]);
+    const restored = restoreDrafts();
+    setPath(restored.path);
+    setDrafts(restored.drafts);
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (ready) persistDrafts(path, drafts);
+  }, [ready, path, drafts]);
 
   useEffect(() => {
     if (copyState === 'select') {
@@ -137,12 +108,12 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
   ].filter(([, answer]) => answer).map(([label, answer]) => label + ': ' + answer).join('\n');
 
   async function copyAnswers() {
+    const attempt = ++copyAttempt.current;
     try {
       await navigator.clipboard.writeText(answerText);
-      setCopyState('copied');
+      if (copyAttempt.current === attempt) setCopyState('copied');
     } catch {
-      setCopyState('select');
-      fallbackRef.current?.select();
+      if (copyAttempt.current === attempt) setCopyState('select');
     }
   }
 
@@ -150,12 +121,17 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
     const { name, value } = e.currentTarget;
     setErrors(previous => ({ ...previous, [name]: undefined }));
     setCopyState('idle');
-    setFormData(previous => ({ ...previous, [name]: value }));
+    copyAttempt.current++;
+    setDrafts(previous => ({
+      ...previous,
+      [path]: { ...(previous[path] ?? emptyAnswers), [name]: value },
+    }));
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!ready || activeSubmission.current) return;
+    copyAttempt.current++;
     const fields = e.currentTarget.elements;
     const nextErrors: FieldErrors = {};
     if (path === 'client' && !formData.what_build) nextErrors.what_build = 'Choose a service or ask for a recommendation.';
@@ -208,8 +184,12 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
         const accepted = response.ok && json && (await response.json())?.success === true;
         controller.signal.throwIfAborted();
         if (accepted) {
-          setFormData(emptyForm);
-          onPathChange('client');
+          setDrafts(previous => {
+            const remaining = { ...previous };
+            delete remaining[path];
+            return remaining;
+          });
+          setPath('client');
           setStatus('success');
         } else {
           setDeliveryError((!json || [404, 405, 501, 503].includes(response.status)) ? 'form_unavailable' : 'form_error');
@@ -254,7 +234,7 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
               <path d="M15 24L21 30L33 18" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
             <p>{t('form_success')}</p>
-            <button type="button" className={styles.submit} onClick={() => setStatus('idle')}>
+            <button type="button" className={styles.submit} onClick={() => selectPath('client')}>
               Start another enquiry
             </button>
           </div>
@@ -270,11 +250,7 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
               <div className={styles.field}>
                 <label className={styles.label} htmlFor="lead-path">What brings you here?</label>
                 <select id="lead-path" className={styles.select} value={path}
-                  onChange={(event) => {
-                    setErrors({});
-                    setCopyState('idle');
-                    onPathChange(event.target.value as EnquiryPath);
-                  }}>
+                  onChange={event => selectPath(event.target.value as EnquiryPath)}>
                   {Object.entries(enquiryPaths).map(([id, option]) => (
                     <option key={id} value={id}>{option.label}</option>
                   ))}
@@ -311,11 +287,8 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
                       required
                     >
                       <option value="" disabled>{t('field_what_build')}</option>
-                      {['Discovery', 'Product strategy', 'Design', 'Development', 'Launch', 'Growth'].map((stage) => (
-                        <option key={stage} value={stage}>{stage}</option>
-                      ))}
-                      {projectOptions.map((option) => (
-                        <option key={option.value} value={option.value}>{t(option.labelKey)}</option>
+                      {startingOptions.map(({ value, labelKey }) => (
+                        <option key={value} value={value}>{labelKey ? t(labelKey) : value}</option>
                       ))}
                     </select>
                     {errors.what_build && <p id="error-service" className={styles.fieldError}>{errors.what_build}</p>}
