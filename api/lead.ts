@@ -36,7 +36,7 @@ const FIELD_LABELS: Array<[LeadField, string]> = [
   ['telegram', 'Telegram'],
 ];
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_PATTERN = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
 
 function readBody(req: VercelRequest): Record<string, unknown> {
   const raw = req.body;
@@ -81,17 +81,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const body = readBody(req);
 
-  if (typeof body.company === 'string' && body.company.trim()) {
-    res.status(400).json({ error: 'Invalid enquiry.' });
-    return;
+  const elapsed = body?.fillTimeMs;
+  if ((typeof body?.company === 'string' && body.company.trim()) ||
+      typeof elapsed !== 'number' || !Number.isSafeInteger(elapsed) || elapsed < 3000) {
+    return res.status(200).json({ success: true });
   }
 
   const lead = cleanLead(body);
 
   // A truncated address is longer than the limit, so oversized emails are rejected rather than cut.
   if (!lead.email || lead.email.length > FIELD_LIMITS.email || !EMAIL_PATTERN.test(lead.email)) {
-    res.status(400).json({ error: 'Valid email is required' });
+    res.status(400).json({ field: 'email', error: 'Check your email address' });
     return;
+  }
+
+  if (!lead.friction) {
+    return res.status(400).json({ field: 'friction', error: 'Add your enquiry' });
   }
 
   const email = lead.email;

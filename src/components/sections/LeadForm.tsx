@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useI18n } from '../../lib/i18n';
 import { TranslationKey } from '../../data/translations';
 import { enquiryPaths, type EnquiryPath } from '../../data/enquiries';
@@ -73,7 +73,11 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
     return () => observer.disconnect();
   }, []);
 
-const [ready, setReady] = useState(false);
+  const startedAt = useRef(0);
+  const mountForm = useCallback((element: HTMLFormElement | null) => {
+    if (element) startedAt.current = performance.now();
+  }, []);
+  const [ready, setReady] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [deliveryError, setDeliveryError] = useState<DeliveryError>('form_error');
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'select'>('idle');
@@ -141,8 +145,8 @@ const [ready, setReady] = useState(false);
     const fields = e.currentTarget.elements;
     const nextErrors: FieldErrors = {};
     if (path === 'client' && !formData.what_build) nextErrors.what_build = 'Choose a service or ask for a recommendation.';
-    if (!formData.friction.trim()) nextErrors.friction = 'Describe your project or contribution.';
-    if (!(fields.namedItem('email') as HTMLInputElement).validity.valid) nextErrors.email = 'Enter a valid email address.';
+    if (!formData.friction.trim()) nextErrors.friction = 'Add your enquiry';
+    if (!(fields.namedItem('email') as HTMLInputElement).validity.valid) nextErrors.email = 'Check your email address';
     setErrors(nextErrors);
     setCopyState('idle');
     if (Object.keys(nextErrors).length) {
@@ -165,9 +169,17 @@ const [ready, setReady] = useState(false);
           what_build: path === 'client' ? formData.what_build : undefined,
           enquiry_type: enquiryPaths[path].label,
           company,
+          fillTimeMs: Math.floor(performance.now() - startedAt.current),
         }),
       });
       const json = response.headers.get('content-type')?.includes('application/json');
+      if (response.status === 400) {
+        const error = await response.json().catch(() => null);
+        setErrors(error?.field === 'friction' ? { friction: 'Add your enquiry' } : { email: 'Check your email address' });
+        setStatus('idle');
+        requestAnimationFrame(() => summaryRef.current?.focus());
+        return;
+      }
       if (response.ok && json && (await response.json())?.success === true) {
         setFormData(emptyForm);
         onPathChange('client');
@@ -215,7 +227,7 @@ const [ready, setReady] = useState(false);
             </button>
           </div>
         ) : (
-          <form method="post" noValidate={ready} className={styles.form} onSubmit={handleSubmit} aria-busy={status === 'submitting'}>
+          <form ref={mountForm} method="post" noValidate={ready} className={styles.form} onSubmit={handleSubmit} aria-busy={status === 'submitting'}>
             <fieldset disabled={!ready || status === 'submitting'} className={styles.fields}>
               <legend className={styles.legend}>Enquiry details</legend>
               <div className={styles.honeypot} aria-hidden="true">
@@ -385,7 +397,7 @@ const [ready, setReady] = useState(false);
 
             {status === 'error' && (
               <div className={styles.feedback}>
-                <p role="alert">{t(deliveryError)}</p>
+                <p role="status" aria-live="polite">{t(deliveryError)}</p>
                 <button type="button" className={styles.copy} onClick={copyAnswers}>Copy my answers</button>
                 <p role="status">{copyState === 'copied' ? 'Answers copied.' : copyState === 'select' ? 'Select and copy your answers below.' : ''}</p>
                 {copyState === 'select' && <textarea ref={fallbackRef} className={styles.textarea} aria-label="Your answers" readOnly value={answerText} />}

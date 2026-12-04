@@ -1,6 +1,5 @@
 export const translations = {
   en: {
-    nav_work: 'Work',
     nav_services: 'Services',
     nav_method: 'Method',
     nav_studio: 'Agency',

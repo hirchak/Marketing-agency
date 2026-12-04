@@ -1,10 +1,14 @@
 # Faura Digital — Current Implementation State
 
+## Enquiry review — 4 December 2026
+
+Starting another enquiry restarts the timer. Validation errors stay with their fields. The form and endpoint require a dotted email domain and identify the field to correct on HTTP 400. A filled `company` trap or a missing, invalid or sub-three-second fill time receives a quiet 200 before delivery. The browser reports elapsed time. Resend’s daily quota is shared across projects. Server-side rate limiting and real inbox verification belong to final setup.
+
 ## Founder decisions 4 December 2026
 
 This checkpoint supersedes earlier notes on public cases, launch languages, enquiry routing and current prices.
 
-- **F1 · Enquiries.** On this site, the existing client, founder, creator and public-interest form posts to `/api/lead` (`api/lead.ts`). The server addresses the common inbox and identifies Faura Digital in the subject and body. A Resend acceptance ID is required for success. When requests are closed, the visitor keeps the fields and can copy their answers. Telegram notifications are deferred.
+- **F1 · Enquiries.** On this site, the existing client, founder, creator and public-interest form posts to `/api/lead` (`api/lead.ts`). The server addresses the common inbox and identifies Faura Digital in the subject and body. For a valid human enquiry, delivery success requires a Resend acceptance ID. When requests are closed, the visitor keeps the fields and can copy their answers. Telegram notifications are deferred.
 - **F2 · Services.** Prices and terms stay as published until MGS. All four agencies can offer the full range. See Studio’s cross-agency explanation.
 - **F3–F4 · Identity and language.** Public pages, metadata, structured data and the reading guide use Faura branding. English is the only public language and the language selector is absent. Existing base URL settings remain for the later domain decision.
 - **F5 · Public work.** Removed the portfolio section, its header/footer links and the workshop example. Method and its Help entry describe the six product stages. The screenshot is archived outside the public directory. TODO(founders): Own projects may become cases after MGS and VMS. Work samples approved after MGS must be labelled “Example”.
