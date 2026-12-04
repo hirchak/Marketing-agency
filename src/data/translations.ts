@@ -92,7 +92,7 @@ export const translations = {
     form_success: 'Thank you. Your Fit Check request was sent.',
     form_note: 'Share a link, relevant numbers or a short description of the current process.',
     form_offline: 'You appear to be offline. Your answers are still here.',
-    form_unavailable: "Requests can't be delivered from this copy of the site right now.",
+    form_unavailable: "Requests are not open yet.",
     form_error: 'We could not send your request. Your answers are still in the form, so please try again in a moment.',
 
     footer_tagline: 'A digital product, technology and venture agency that brings strong people together to build useful things.',

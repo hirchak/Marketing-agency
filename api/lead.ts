@@ -2,14 +2,13 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 declare const process: {
   env: {
-    TELEGRAM_BOT_TOKEN?: string;
-    TELEGRAM_CHAT_IDS?: string;
+    RESEND_API_KEY?: string;
+    FAURA_LEADS_TO?: string;
+    FAURA_LEADS_FROM?: string;
   };
 };
 
-const TELEGRAM_API = 'https://api.telegram.org';
-
-// Telegram rejects messages over 4096 characters, so every field is capped before sending.
+// TODO(founders): Telegram is a later notification channel.
 const FIELD_LIMITS = {
   enquiry_type: 60,
   website: 300,
@@ -39,10 +38,6 @@ const FIELD_LABELS: Array<[LeadField, string]> = [
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function escapeHtml(value: string) {
-  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
 function readBody(req: VercelRequest): Record<string, unknown> {
   const raw = req.body;
   if (!raw) return {};
@@ -68,48 +63,6 @@ function cleanLead(body: Record<string, unknown>): Lead {
   return lead;
 }
 
-function formatLeadMessage(lead: Lead, source: string) {
-  const details = FIELD_LABELS
-    .filter(([field]) => lead[field])
-    .map(([field, label]) => `<b>${label}:</b> ${escapeHtml(lead[field] as string)}`)
-    .join('\n');
-
-  return `<b>New Faura Digital lead</b>\n\n${details}\n\n<b>Source:</b> ${escapeHtml(source)}`;
-}
-
-// TODO(founders): switch this delivery step to the shared Faura form and Resend endpoint once the founders configure it.
-async function notifyTelegram(lead: Lead, source: string) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatIds = process.env.TELEGRAM_CHAT_IDS?.split(',').map((id) => id.trim()).filter(Boolean) || [];
-
-  if (!token || chatIds.length === 0) {
-    return { configured: false, delivered: false };
-  }
-
-  const message = formatLeadMessage(lead, source);
-  const results = await Promise.allSettled(
-    chatIds.map(async (chatId) => {
-      const response = await fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
-        method: 'POST',
-        signal: AbortSignal.timeout(8000),
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: message,
-          parse_mode: 'HTML',
-          disable_web_page_preview: true,
-        }),
-      });
-      return response.ok && (await response.json())?.ok === true;
-    })
-  );
-
-  return {
-    configured: true,
-    delivered: results.some((result) => result.status === 'fulfilled' && result.value === true),
-  };
-}
-
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store');
@@ -128,9 +81,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const body = readBody(req);
 
-  // Honeypot: real visitors never see this field. Answer as if accepted so bots do not retry.
   if (typeof body.company === 'string' && body.company.trim()) {
-    res.status(200).json({ success: true });
+    res.status(400).json({ error: 'Invalid enquiry.' });
     return;
   }
 
@@ -142,18 +94,33 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return;
   }
 
-  const host = typeof req.headers.host === 'string' ? req.headers.host.slice(0, 253) : 'faura-digital-products-agency.vercel.app';
-  const telegram = await notifyTelegram(lead, host);
-
-  if (!telegram.configured) {
-    res.status(503).json({ error: 'Unable to send the request. Please try again later.' });
-    return;
+  const email = lead.email;
+  const message = FIELD_LABELS.filter(([field]) => lead[field])
+    .map(([field, label]) => `${label}: ${lead[field]}`).join('\n');
+  const key = process.env.RESEND_API_KEY?.trim();
+  const to = process.env.FAURA_LEADS_TO?.trim();
+  if (!key || !to) {
+    return res.status(503).json({ error: 'Requests are not open yet.' });
   }
 
-  if (!telegram.delivered) {
-    res.status(502).json({ error: 'Unable to send the request. Please try again later.' });
-    return;
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      signal: AbortSignal.timeout(8000),
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: process.env.FAURA_LEADS_FROM?.trim() || 'Faura <leads@send.motn.systems>',
+        to: [to],
+        reply_to: email,
+        subject: '[Faura Digital] Fit Check enquiry',
+        text: `Faura Digital\n\n${message}`,
+      }),
+    });
+    if (response.ok && (await response.json())?.id) {
+      return res.status(200).json({ success: true });
+    }
+  } catch {
+    // Network failures and timeouts must leave the visitor's answers available.
   }
-
-  res.status(200).json({ success: true });
+  return res.status(502).json({ error: 'We could not confirm submission. Please keep your answers.' });
 }

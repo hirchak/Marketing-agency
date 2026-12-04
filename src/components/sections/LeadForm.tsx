@@ -167,12 +167,13 @@ const [ready, setReady] = useState(false);
           company,
         }),
       });
-      if (response.ok && (await response.json())?.success === true) {
+      const json = response.headers.get('content-type')?.includes('application/json');
+      if (response.ok && json && (await response.json())?.success === true) {
         setFormData(emptyForm);
         onPathChange('client');
         setStatus('success');
       } else {
-        setDeliveryError([404, 503].includes(response.status) ? 'form_unavailable' : 'form_error');
+        setDeliveryError((!json || [404, 405, 501, 503].includes(response.status)) ? 'form_unavailable' : 'form_error');
         setStatus('error');
       }
     } catch (error) {
