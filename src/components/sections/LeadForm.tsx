@@ -253,7 +253,14 @@ export default function LeadForm({ ref: formHandle }: { ref: React.Ref<LeadFormH
           </div>
         ) : (
           <form ref={mountForm} method="post" noValidate={ready} className={styles.form} onSubmit={handleSubmit} aria-busy={status === 'submitting'}>
-            <fieldset disabled={!ready || busy} className={styles.fields}>
+            {/* Server HTML and the first client render keep this until the form is usable, so it also covers a bundle that fails to load. */}
+            {!ready && (
+              <div id="lead-script-notice" className={styles.feedback}>
+                <p>Completing this form needs JavaScript. Enable it in your browser or reload the page, then fill in your answers.</p>
+                <p><a href="#capabilities">Keep reading about our services</a></p>
+              </div>
+            )}
+            <fieldset disabled={!ready || busy} className={styles.fields} aria-describedby={ready ? undefined : 'lead-script-notice'}>
               <legend className={styles.legend}>Enquiry details</legend>
               <div className={styles.honeypot} aria-hidden="true">
                 <label htmlFor="lead-company">Company</label>

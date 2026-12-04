@@ -1,5 +1,14 @@
 # Faura Digital — Current Implementation State
 
+## M15 · Fit Check before the app loads — 4 December 2026
+
+While the form is not ready, Fit Check shows a short notice at the top of the form: completing it needs JavaScript, so enable it or reload, plus an ordinary “Keep reading about our services” link to `#capabilities`. The notice is part of the React tree and is tied to the existing `ready` flag, so it is in the server HTML and the first client render and disappears once drafts are restored (or storage turns out to be unavailable). While it shows, the disabled fieldset refers to it with `aria-describedby`. The form stays non-submittable before hydration. Nothing in the notice describes whether requests are open.
+
+- Built HTML (`dist/index.html`): `#lead` contains the notice, a link whose target `id="capabilities"` exists once, a disabled fieldset and a disabled submit button.
+- Chromium against the local preview, 1440 × 900 and 390 × 664: with JavaScript disabled and with JavaScript enabled but every `/assets/*.js` request aborted, the notice was visible, controls stayed disabled, there was one form and no horizontal overflow; the link moved to `#capabilities`. With session storage throwing on access, the app hydrated, the notice was gone and the controls were enabled.
+- Hydrated (reduced motion, both widths): one form, no notice, no hydration warnings. Validation focused the summary. A founder draft survived reload, a mocked 503 showed “Requests are not open yet.” and kept the answers, and a retry with a mocked 200 showed the focused success message.
+- Local checks passed: `npm run check:api`, `npm run build`, `git diff --check`. Hosted acceptance, Safari, Firefox and physical devices remain with Andrij.
+
 ## M14 · Studio participation routes — 4 December 2026
 
 Studio's intro now says a project can start with the studio itself, a founder, a specialist, another Faura agency or a community, and that work starts from who faces the problem, what gets in their way and what they can already try. “A team for the first test” describes, conditionally, how a founder or domain specialist, a product lead and designers or developers could test one task with the people affected. The creator principle is now “Offer a skill for a project”. The former learning item became “Peer review for a tool or prototype” with its own “Propose a peer review” link. Both open the existing creator path, whose prompt now asks what to review or how the visitor could help test an idea, so no finished portfolio is needed. Founder and public-interest links are unchanged. No project, role, session, event or response time is advertised.
