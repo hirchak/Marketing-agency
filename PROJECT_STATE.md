@@ -1,5 +1,21 @@
 # Faura Digital — Current Implementation State
 
+## Founder decisions 4 December 2026
+
+This checkpoint supersedes earlier notes on public cases, launch languages, enquiry routing and current prices.
+
+- **F1 · Enquiries.** On this site, the existing client, founder, creator and public-interest form posts to `/api/lead` (`api/lead.ts`). The server addresses the common inbox and identifies Faura Digital in the subject and body. A Resend acceptance ID is required for success. When requests are closed, the visitor keeps the fields and can copy their answers. Telegram notifications are deferred.
+- **F2 · Services.** Prices and terms stay as published until MGS. All four agencies can offer the full range. See Studio’s cross-agency explanation.
+- **F3–F4 · Identity and language.** Public pages, metadata, structured data and the reading guide use Faura branding. English is the only public language and the language selector is absent. Existing base URL settings remain for the later domain decision.
+- **F5 · Public work.** Removed the portfolio section, its header/footer links and the workshop example. Method and its Help entry describe the six product stages. The screenshot is archived outside the public directory. TODO(founders): Own projects may become cases after MGS and VMS. Work samples approved after MGS must be labelled “Example”.
+- **F6–F7 · Decisions recorded.** Faura is a Linkora project and contributes alongside other projects to a common fund supporting projects through Linkora. The legal form is deferred. Platform routes, certification criteria and community branches wait until the projects have been described on the platform. No integration or migration accompanies these decisions.
+
+### For Andrij
+
+Name one shared working inbox (`FAURA_LEADS_TO`) and configure the server-only `RESEND_API_KEY` on all five sites at the final integration stage. `FAURA_LEADS_FROM` overrides the default `Faura <leads@send.motn.systems>`. Verify the sender and one authorised delivery from each site to the same inbox, including the subject tag and reply address. Review prices after MGS, domains and translations at launch. AI remains off by default.
+
+Local checks covered the closed form, retained input and clipboard, public text, metadata and `llms.txt` at 1440 × 900 and 390 × 664 in Chromium. The handler was also exercised without credentials and with a simulated Resend response. Actual inbox delivery and hosted routing still require acceptance.
+
 ## M8–M10 review — 4 December 2026
 
 Printing opens the two Help answers along with the other main disclosures and restores their prior state afterwards. Both answers are legible in the local A4 PDF. The original footer caption supplies the Organization description and reading guide. The HTML head retains the previous search description. Demo previews the exact JSON request before confirmation, supports cancellation and shows the returned model with the answer.

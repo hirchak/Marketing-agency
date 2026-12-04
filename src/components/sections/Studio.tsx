@@ -22,7 +22,6 @@ interface StudioCopy {
   networkLabel: string;
   networkTitle: string;
   networkItems: Array<{
-    example?: boolean;
     title: string;
     body: string;
   }>;
@@ -63,7 +62,7 @@ const copy: Record<Language, StudioCopy> = {
     networkLabel: 'Studio practice',
     networkTitle: 'How people work together',
     networkItems: [
-      { example: true, title: 'A team for the task', body: 'For a public booking tool, the service owner could set priorities, a designer observe the desk and an engineer build the reservation flow. The desk volunteer would try it before the team hands it over.' },
+      { title: 'A team for the task', body: 'The service owner sets priorities. Designers and engineers work with the people who will use the product, from discovery through handover.' },
       { title: 'Learning through review', body: 'Bring a prototype, a difficult design choice or a tool worth sharing. A small project review or build session can give others something concrete to try and you a next experiment.' },
       { title: 'A wider creator network', body: 'Linkora profiles could help collaborators discover each other. Platum could host agency groups and tasks, Operum focused team work and Evolara shared learning.' },
       { title: 'AI-native product development', body: 'Prototype with synthetic or permissioned data. Before sending information to a model, agree what can leave the product. Test outputs against examples and failure cases. A person reviews sensitive decisions and signs off before release.' },
@@ -142,7 +141,6 @@ export default function Studio({ onEnquire }: { onEnquire: (path: EnquiryPath) =
           <div className={styles.networkGrid}>
             {content.networkItems.map((item) => (
               <article key={item.title}>
-                {item.example && <span className={styles.ecosystemLabel}>Example</span>}
                 <h4>{item.title}</h4>
                 <p>{item.body}</p>
               </article>

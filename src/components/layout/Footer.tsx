@@ -23,7 +23,6 @@ export default function Footer() {
             <h2>{t('footer_nav')}</h2>
             <ul>
               <li><a href="#agency">{t('nav_studio')}</a></li>
-              <li><a href="#work">{t('nav_work')}</a></li>
               <li><a href="#capabilities">{t('nav_services')}</a></li>
               <li><a href="#help">Help</a></li>
               <li><a href="#method">{t('nav_method')}</a></li>

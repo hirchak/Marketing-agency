@@ -45,19 +45,18 @@
         "how is a product developed",
         "product development",
         "method",
-        "product",
-        "workshop example"
+        "product"
       ],
-      "answer": "In Method, follow a workshop booking tool through discovery, product strategy, design, development, launch and growth.",
+      "answer": "In Method, follow the six stages from discovery to growth.",
       "sources": [
         {
           "id": "method",
-          "heading": "A booking tool for a shared workshop",
+          "heading": "How we develop a product",
           "anchor": "#method",
-          "passage": "Follow the workshop booking tool through discovery, product strategy, design, development, launch and growth."
+          "passage": "We work through discovery, product strategy, design, development, launch and growth."
         }
       ],
-      "revision": "2026-12-03"
+      "revision": "2026-12-04"
     }
   ]
 }

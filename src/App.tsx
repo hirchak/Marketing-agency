@@ -11,7 +11,6 @@ import ProofStrip from './components/sections/ProofStrip';
 import AgencyStory from './components/sections/AgencyStory';
 import Capabilities from './components/sections/Capabilities';
 import Method from './components/sections/Method';
-import Cases from './components/sections/Cases';
 import Studio from './components/sections/Studio';
 import Pricing from './components/sections/Pricing';
 import LeadForm from './components/sections/LeadForm';
@@ -135,7 +134,7 @@ function AppContent() {
           </div>
           {createElement("faura-help", { "data-site": "digital" })}
         </section>
-        <Cases />
+        {/* TODO(founders): Publish own projects as cases after MGS and VMS. Label any work samples approved after MGS as Example. */}
         <Studio onEnquire={setEnquiryPath} />
         <Pricing />
         <LeadForm path={enquiryPath} onPathChange={setEnquiryPath} />

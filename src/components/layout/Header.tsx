@@ -72,7 +72,6 @@ export default function Header() {
     { href: '#agency', label: t('nav_studio') },
     { href: '#capabilities', label: t('nav_services') },
     { href: '#method', label: t('nav_method') },
-    { href: '#work', label: t('nav_work') },
     { href: '#studio', label: 'Collaborate' },
     { href: '#pricing', label: t('nav_pricing') },
   ];
