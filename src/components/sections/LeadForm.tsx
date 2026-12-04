@@ -25,9 +25,12 @@ export default function LeadForm({ ref: formHandle }: { ref: React.Ref<LeadFormH
   const [status, setStatus] = useState<'idle' | 'waiting' | 'submitting' | 'success' | 'error'>('idle');
   const busy = status === 'waiting' || status === 'submitting';
   const successRef = useRef<HTMLDivElement>(null);
+  const deliveryRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (status === 'success') successRef.current?.focus();
+    // The disabled Send button drops focus; the failed-delivery message takes it so it is read out.
+    if (status === 'error') deliveryRef.current?.focus();
   }, [status]);
 
   useEffect(() => {
@@ -78,11 +81,14 @@ export default function LeadForm({ ref: formHandle }: { ref: React.Ref<LeadFormH
     setCopyState('idle');
     setPath(next);
   }
+  // While a request is on its way, links only scroll to the form: aborting it could hide a delivered enquiry.
   function selectPath(next: EnquiryPath) {
+    if (status === 'submitting') return;
     if (next !== path || status === 'success') openDraft(next);
   }
 
   function selectOffer(offerName: string) {
+    if (status === 'submitting') return;
     openDraft('client');
     setDrafts(previous => ({
       ...previous,
@@ -157,7 +163,7 @@ export default function LeadForm({ ref: formHandle }: { ref: React.Ref<LeadFormH
       return;
     }
 
-    const company = new FormData(e.currentTarget).get('company') || '';
+    const hpExtra = new FormData(e.currentTarget).get('hp_extra') || '';
     const controller = new AbortController();
     activeSubmission.current = controller;
 
@@ -180,7 +186,7 @@ export default function LeadForm({ ref: formHandle }: { ref: React.Ref<LeadFormH
             ...formData,
             what_build: path === 'client' ? formData.what_build : undefined,
             enquiry_type: enquiryPaths[path].label,
-            company,
+            hp_extra: hpExtra,
             fillTimeMs: Math.floor(performance.now() - startedAt.current),
           }),
         });
@@ -263,8 +269,8 @@ export default function LeadForm({ ref: formHandle }: { ref: React.Ref<LeadFormH
             <fieldset disabled={!ready || busy} className={styles.fields} aria-describedby={ready ? undefined : 'lead-script-notice'}>
               <legend className={styles.legend}>Enquiry details</legend>
               <div className={styles.honeypot} aria-hidden="true">
-                <label htmlFor="lead-company">Company</label>
-                <input id="lead-company" type="text" name="company" tabIndex={-1} autoComplete="off" />
+                <label htmlFor="lead-hp-extra">Leave this field empty</label>
+                <input id="lead-hp-extra" type="text" name="hp_extra" tabIndex={-1} autoComplete="off" />
               </div>
 
               <div className={styles.field}>
@@ -423,7 +429,7 @@ export default function LeadForm({ ref: formHandle }: { ref: React.Ref<LeadFormH
             </p>
 
             {status === 'error' && (
-              <div className={styles.feedback}>
+              <div className={styles.feedback} ref={deliveryRef} tabIndex={-1}>
                 <p role="status" aria-live="polite">{t(deliveryError)}</p>
                 <button type="button" className={styles.copy} onClick={copyAnswers}>Copy my answers</button>
                 <p role="status">{copyState === 'copied' ? 'Answers copied.' : copyState === 'select' ? 'Select and copy your answers below.' : ''}</p>

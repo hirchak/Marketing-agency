@@ -1,5 +1,9 @@
 # Faura Digital — Current Implementation State
 
+## M11–M15 review fixes — 4 December 2026
+
+The hidden spam field is now `hp_extra` (it was `company`, a name Chrome fills from saved address profiles), and the endpoint refuses a filled one with 422, so the visitor sees «not confirmed» with the answers kept instead of a false «sent» that also deleted the draft. While a request is on its way, Studio and «Ask about …» links only scroll to the form instead of aborting a request the server may already have delivered; switching during the 3-second wait still cancels as M11 requires. After a failed send, focus moves to the delivery message so it is read out. Checked: `npm run check:api`, `npm run build`, `git diff --check`, and Chrome against the local preview with a mocked endpoint at 1440 and 390 px. Not checked: real browser autofill, Resend delivery, Safari, Firefox, phones.
+
 ## M15 · Fit Check before the app loads — 4 December 2026
 
 While the form is not ready, Fit Check shows a short notice at the top of the form: completing it needs JavaScript, so enable it or reload, plus an ordinary “Keep reading about our services” link to `#capabilities`. The notice is part of the React tree and is tied to the existing `ready` flag, so it is in the server HTML and the first client render and disappears once drafts are restored (or storage turns out to be unavailable). While it shows, the disabled fieldset refers to it with `aria-describedby`. The form stays non-submittable before hydration. Nothing in the notice describes whether requests are open.
@@ -46,7 +50,7 @@ Offline Chromium, 1440 and 390 px, synthetic drafts and mocked responses. An imm
 
 ## Enquiry review — 4 December 2026
 
-Starting another enquiry restarts the timer. Validation errors stay with their fields. The form and endpoint require a dotted email domain and identify the field to correct on HTTP 400. A filled `company` trap or a missing, invalid or sub-three-second fill time receives a quiet 200 before delivery. The browser reports elapsed time. Resend’s daily quota is shared across projects. Server-side rate limiting and real inbox verification belong to final setup.
+Starting another enquiry restarts the timer. Validation errors stay with their fields. The form and endpoint require a dotted email domain and identify the field to correct on HTTP 400. A filled `hp_extra` trap receives an honest 422 (the form shows «not confirmed» and keeps the answers; until 4 December the trap was named `company`, which browsers autofill); a missing, invalid or sub-three-second fill time receives a quiet 200 before delivery. The browser reports elapsed time. Resend’s daily quota is shared across projects. Server-side rate limiting and real inbox verification belong to final setup.
 
 ## Founder decisions 4 December 2026
 

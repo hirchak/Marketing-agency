@@ -81,9 +81,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const body = readBody(req);
 
+  // A filled hidden field gets an honest refusal, so a browser that autofills it never shows a false «sent».
+  if (typeof body?.hp_extra === 'string' && body.hp_extra.trim()) {
+    res.status(422).json({ error: 'We could not confirm submission. Please keep your answers.' });
+    return;
+  }
+
   const elapsed = body?.fillTimeMs;
-  if ((typeof body?.company === 'string' && body.company.trim()) ||
-      typeof elapsed !== 'number' || !Number.isSafeInteger(elapsed) || elapsed < 3000) {
+  if (typeof elapsed !== 'number' || !Number.isSafeInteger(elapsed) || elapsed < 3000) {
     return res.status(200).json({ success: true });
   }
 
