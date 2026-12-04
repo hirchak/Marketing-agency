@@ -70,7 +70,7 @@ const copy: Record<Language, StudioCopy> = {
     ],
     ecosystemLabel: 'Wider ecosystem',
     ecosystemTitle: 'One project, a team across agencies',
-    ecosystemBody: 'Start with the agency closest to your task and agree who will coordinate the work. When a partner identifies a technology need, Faura Digital takes the product brief, brings in specialists and tests the solution with the people who will use it. A useful tool can then be adapted for other projects.',
+    ecosystemBody: 'If your request falls outside digital product work, we introduce you to the Faura agency that specialises in it. When a partner identifies a technology need, Faura Digital takes the product brief, brings in specialists and tests the solution with the people who will use it. A useful tool can then be adapted for other projects.',
   },
 };
 
