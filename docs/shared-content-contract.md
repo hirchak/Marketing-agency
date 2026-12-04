@@ -20,7 +20,7 @@ Hub: `hub` / **Faura Agency** · shared profile of the four agencies, not a fift
 | human | https://faura-personal-growth-agency.vercel.app/ | `#fit-check` | Personal Growth & Brand Agency | en | informational — no confirmed intake |
 | business | https://faura-business-growth-agency.vercel.app/ | `#fit-check` | Straightforward Agency | en | unverified — legacy email |
 | digital | https://faura-digital-products-agency.vercel.app/ | `#lead` | SAV.AGENCY | en | unverified — server configuration needed |
-| impact | https://faura-impact-projects-agency.vercel.app/ | `#contact` | Prosvit Agency | en | unverified — legacy email |
+| impact | https://faura-impact-projects-agency.vercel.app/ | `#contact` | Faura Impact | en | enquiry form — shared Faura inbox from `FAURA_LEADS_TO` |
 
 Public names follow the brief, never former identities as primary names. Former names are internal historical context only; no technical identifier/domain rename by implication. TODO(founders): confirm final domains, language policy and enquiry destinations. Local locale is not a claim about the deployed site's language.
 
