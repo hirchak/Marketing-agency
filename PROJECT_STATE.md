@@ -1,5 +1,11 @@
 # Faura Digital — Current Implementation State
 
+## M11 · Restored Fit Check draft — 4 December 2026
+
+Fit Check validates before waiting out the remainder of the three-second interval. The wait is announced in the form. Changing the enquiry path or unmounting cancels a queued send. The 15-second request timeout starts at dispatch.
+
+Offline Chromium, 1440 and 390 px, synthetic drafts and mocked responses. An immediate double submit plus Enter sent one request at 3002 ms. HTTP 503 showed “Requests are not open yet.” All seven answers stayed in the form and session storage and could be copied. A retry after the interval dispatched in under 1 ms. An immediate accepted submit after reload sent once at 3004 ms, cleared storage and focused the success status once. Starting another enquiry reset the clock (3002 ms at dispatch). Invalid input focused the summary, linked to the email field and sent nothing. Switching via Studio and unmounting during the wait each sent zero requests. A stalled request aborted 15005 ms after dispatch and retained the draft. On the prerendered build, a submit after a 1250 ms pause waited another 1716 ms and a normally paced enquiry dispatched in 43 ms. Hosted routing and actual inbox delivery still await authorised acceptance.
+
 ## Enquiry review — 4 December 2026
 
 Starting another enquiry restarts the timer. Validation errors stay with their fields. The form and endpoint require a dotted email domain and identify the field to correct on HTTP 400. A filled `company` trap or a missing, invalid or sub-three-second fill time receives a quiet 200 before delivery. The browser reports elapsed time. Resend’s daily quota is shared across projects. Server-side rate limiting and real inbox verification belong to final setup.

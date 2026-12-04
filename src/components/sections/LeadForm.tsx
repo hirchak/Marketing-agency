@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { useI18n } from '../../lib/i18n';
 import { TranslationKey } from '../../data/translations';
 import { enquiryPaths, type EnquiryPath } from '../../data/enquiries';
@@ -24,6 +24,8 @@ const emptyForm = {
 };
 
 const draftKey = 'faura-digital.fit-check.v1';
+// api/lead.ts quietly acknowledges submissions below this interval.
+const minimumFillMs = 3000;
 type DeliveryError = 'form_offline' | 'form_unavailable' | 'form_error';
 type FieldErrors = Partial<Record<'what_build' | 'friction' | 'email', string>>;
 
@@ -47,7 +49,8 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
   const [visible, setVisible] = useState(true);
   const ref = useRef<HTMLElement>(null);
   const [formData, setFormData] = useState(emptyForm);
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'waiting' | 'submitting' | 'success' | 'error'>('idle');
+  const busy = status === 'waiting' || status === 'submitting';
   const successRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -77,6 +80,17 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
   const mountForm = useCallback((element: HTMLFormElement | null) => {
     if (element) startedAt.current = performance.now();
   }, []);
+  const activeSubmission = useRef<AbortController | null>(null);
+  const waitTimer = useRef<number | undefined>(undefined);
+  useLayoutEffect(() => () => {
+    window.clearTimeout(waitTimer.current);
+    if (activeSubmission.current) {
+      activeSubmission.current.abort();
+      activeSubmission.current = null;
+      setStatus('idle');
+    }
+  }, [path]);
+
   const [ready, setReady] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [deliveryError, setDeliveryError] = useState<DeliveryError>('form_error');
@@ -139,9 +153,9 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
     setFormData(previous => ({ ...previous, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!ready || status === 'submitting') return;
+    if (!ready || activeSubmission.current) return;
     const fields = e.currentTarget.elements;
     const nextErrors: FieldErrors = {};
     if (path === 'client' && !formData.what_build) nextErrors.what_build = 'Choose a service or ask for a recommendation.';
@@ -157,44 +171,62 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
 
     const company = new FormData(e.currentTarget).get('company') || '';
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 15000);
-    setStatus('submitting');
-    try {
-      const response = await fetch('/api/lead', {
-        method: 'POST',
-        signal: controller.signal,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...formData,
-          what_build: path === 'client' ? formData.what_build : undefined,
-          enquiry_type: enquiryPaths[path].label,
-          company,
-          fillTimeMs: Math.floor(performance.now() - startedAt.current),
-        }),
-      });
-      const json = response.headers.get('content-type')?.includes('application/json');
-      if (response.status === 400) {
-        const error = await response.json().catch(() => null);
-        setErrors(error?.field === 'friction' ? { friction: 'Add your enquiry' } : { email: 'Check your email address' });
-        setStatus('idle');
-        requestAnimationFrame(() => summaryRef.current?.focus());
+    activeSubmission.current = controller;
+
+    async function sendWhenReady() {
+      const remaining = minimumFillMs - (performance.now() - startedAt.current);
+      if (remaining > 0) {
+        setStatus('waiting');
+        waitTimer.current = window.setTimeout(sendWhenReady, Math.ceil(remaining));
         return;
       }
-      if (response.ok && json && (await response.json())?.success === true) {
-        setFormData(emptyForm);
-        onPathChange('client');
-        setStatus('success');
-      } else {
-        setDeliveryError((!json || [404, 405, 501, 503].includes(response.status)) ? 'form_unavailable' : 'form_error');
+
+      const timeout = window.setTimeout(() => controller.abort(), 15000);
+      setStatus('submitting');
+      try {
+        const response = await fetch('/api/lead', {
+          method: 'POST',
+          signal: controller.signal,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...formData,
+            what_build: path === 'client' ? formData.what_build : undefined,
+            enquiry_type: enquiryPaths[path].label,
+            company,
+            fillTimeMs: Math.floor(performance.now() - startedAt.current),
+          }),
+        });
+        const json = response.headers.get('content-type')?.includes('application/json');
+        if (response.status === 400) {
+          const error = await response.json().catch(() => null);
+          controller.signal.throwIfAborted();
+          setErrors(error?.field === 'friction' ? { friction: 'Add your enquiry' } : { email: 'Check your email address' });
+          setStatus('idle');
+          requestAnimationFrame(() => summaryRef.current?.focus());
+          return;
+        }
+        const accepted = response.ok && json && (await response.json())?.success === true;
+        controller.signal.throwIfAborted();
+        if (accepted) {
+          setFormData(emptyForm);
+          onPathChange('client');
+          setStatus('success');
+        } else {
+          setDeliveryError((!json || [404, 405, 501, 503].includes(response.status)) ? 'form_unavailable' : 'form_error');
+          setStatus('error');
+        }
+      } catch (error) {
+        if (activeSubmission.current !== controller) return;
+        setDeliveryError(!controller.signal.aborted && (!navigator.onLine || error instanceof TypeError)
+          ? 'form_offline' : 'form_error');
         setStatus('error');
+      } finally {
+        clearTimeout(timeout);
+        if (activeSubmission.current === controller) activeSubmission.current = null;
       }
-    } catch (error) {
-      setDeliveryError(!controller.signal.aborted && (!navigator.onLine || error instanceof TypeError)
-        ? 'form_offline' : 'form_error');
-      setStatus('error');
-    } finally {
-      clearTimeout(timeout);
     }
+
+    void sendWhenReady();
   };
 
   return (
@@ -228,7 +260,7 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
           </div>
         ) : (
           <form ref={mountForm} method="post" noValidate={ready} className={styles.form} onSubmit={handleSubmit} aria-busy={status === 'submitting'}>
-            <fieldset disabled={!ready || status === 'submitting'} className={styles.fields}>
+            <fieldset disabled={!ready || busy} className={styles.fields}>
               <legend className={styles.legend}>Enquiry details</legend>
               <div className={styles.honeypot} aria-hidden="true">
                 <label htmlFor="lead-company">Company</label>
@@ -382,7 +414,7 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
               </div>
             )}
 
-            <button type="submit" className={styles.submit} disabled={!ready || status === 'submitting'}>
+            <button type="submit" className={styles.submit} disabled={!ready || busy}>
               {status === 'submitting' ? (
                 <>
                   <span className={styles.spinner} aria-hidden="true" />
@@ -393,7 +425,9 @@ export default function LeadForm({ path, onPathChange }: LeadFormProps) {
               )}
             </button>
 
-            <p className={styles.note}>{t('form_note')}</p>
+            <p className={styles.note} role="status">
+              {status === 'waiting' ? 'Your enquiry will be sent in a moment.' : t('form_note')}
+            </p>
 
             {status === 'error' && (
               <div className={styles.feedback}>
