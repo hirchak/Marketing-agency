@@ -1,3 +1,4 @@
+import { offers } from './offers';
 import type { TranslationKey } from './translations';
 
 // Digital brief: Finding Creators and Projects, Venture Studio, Useful Public Projects.
@@ -24,9 +25,7 @@ export type EnquiryPath = keyof typeof enquiryPaths;
 
 export const startingOptions: Array<{ value: string; labelKey?: TranslationKey }> = [
   ...['Discovery', 'Product strategy', 'Design', 'Development', 'Launch', 'Growth'].map(value => ({ value })),
-  { value: 'Starter Website', labelKey: 'option_starter_website' },
-  { value: 'Growth Audit', labelKey: 'option_growth_audit' },
-  { value: 'AI Business System Discovery', labelKey: 'option_ai_discovery' },
+  ...offers.map(offer => ({ value: offer.title.en })),
   { value: 'Media and Content', labelKey: 'option_media_content' },
   { value: 'Recommendation needed', labelKey: 'option_not_sure' },
 ];

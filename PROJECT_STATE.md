@@ -1,5 +1,14 @@
 # Faura Digital — Current Implementation State
 
+## M13 · Named services in Fit Check — 4 December 2026
+
+Capability links use the catalogue offer IDs. The footer links each service area to its catalogue section. Each offer has an “Ask about” link that opens the client Fit Check with its published name in the editable `what_build` field. Selecting an offer updates the M12 client draft. Product Build still follows Discovery.
+
+- In the built HTML with JavaScript disabled, all 10 capability links and all 4 footer links had exactly one matching target. All 3 sources across both Help answers resolved to their original passages. The 10 entries matched the catalogue in order, scope, price and timeline. All 4 published starting options matched. The form offered 18 distinct choices.
+- In offline Chromium, followed Product Build at 1440 × 900 with reduced motion and Video Production Sprint at 390 × 844 with motion enabled. Enter focused the named card below the header. Tab and Enter opened its full scope, followed the enquiry link and reached the form selector. Both widths fit the viewport. The selection was editable, survived reload and appeared verbatim in the copied text and intercepted client POST. All three other enquiry types omitted `what_build` at each width.
+- All 10 offer links selected the corresponding client option without submitting. Following a link after a simulated creator success preserved the client answers and the two other unfinished drafts. Changing offers during the waiting interval sent zero requests. Two delayed mock successes after changing offers (one client and one founder request) kept the original payloads and preserved the newly selected draft.
+- Local checks passed with the installed dependencies: `npm run check:api`, `npm run build` and `git diff --check`. The browser checks used synthetic answers and mocked transport. Safari, Firefox, physical-device behaviour and hosted inbox delivery remain unverified for M13.
+
 ## M12 · Separate Fit Check drafts — 4 December 2026
 
 Fit Check keeps the selected path and up to four drafts in this tab under `faura-digital.fit-check.v2`. Each draft has its own project and contact fields. Only client projects have a starting option. Studio links and the form selector use the same transition. A valid v1 draft imports into its recorded path. A failed v2 write leaves the v1 source available for the next reload. An accepted response clears the submitted draft and “Start another enquiry” opens the client form with any unfinished client answers.

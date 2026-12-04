@@ -135,7 +135,7 @@ function AppContent() {
         </section>
         {/* TODO(founders): Publish own projects as cases after MGS and VMS. Label any work samples approved after MGS as Example. */}
         <Studio onEnquire={path => leadForm.current?.selectPath(path)} />
-        <Pricing />
+        <Pricing onEnquire={offerName => leadForm.current?.selectOffer(offerName)} />
         <LeadForm ref={leadForm} />
       </main>
       <Footer />

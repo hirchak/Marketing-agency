@@ -12,6 +12,7 @@ type FieldErrors = Partial<Record<'what_build' | 'friction' | 'email', string>>;
 
 export interface LeadFormHandle {
   selectPath: (path: EnquiryPath) => void;
+  selectOffer: (offerName: string) => void;
 }
 
 export default function LeadForm({ ref: formHandle }: { ref: React.Ref<LeadFormHandle> }) {
@@ -70,15 +71,26 @@ export default function LeadForm({ ref: formHandle }: { ref: React.Ref<LeadFormH
   const summaryRef = useRef<HTMLDivElement>(null);
   const fallbackRef = useRef<HTMLTextAreaElement>(null);
 
-  function selectPath(next: EnquiryPath) {
-    if (next === path && status !== 'success') return;
+  function openDraft(next: EnquiryPath) {
     cancelPending();
     setStatus('idle');
     setErrors({});
     setCopyState('idle');
     setPath(next);
   }
-  useImperativeHandle(formHandle, () => ({ selectPath }));
+  function selectPath(next: EnquiryPath) {
+    if (next !== path || status === 'success') openDraft(next);
+  }
+
+  function selectOffer(offerName: string) {
+    openDraft('client');
+    setDrafts(previous => ({
+      ...previous,
+      client: { ...(previous.client ?? emptyAnswers), what_build: offerName },
+    }));
+  }
+
+  useImperativeHandle(formHandle, () => ({ selectPath, selectOffer }));
 
   useEffect(() => {
     const restored = restoreDrafts();
@@ -213,6 +225,7 @@ export default function LeadForm({ ref: formHandle }: { ref: React.Ref<LeadFormH
     <section
       className={styles.section}
       id="lead"
+      tabIndex={-1}
       ref={ref}
       style={{
         opacity: visible ? 1 : 0,

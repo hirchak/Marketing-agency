@@ -1,9 +1,7 @@
 import { useI18n } from '../../lib/i18n';
-import type { Language } from '../../data/translations';
+import { offerCategories } from '../../data/offers';
 import { hubUrl, linkoraUrl } from '../../data/network';
 import styles from './Footer.module.css';
-
-const serviceNames: Record<Language, string[]> = { en: ['Digital Products and AI', 'Websites', 'Marketing and Growth', 'Media and Content'] };
 
 export default function Footer() {
   const { t, lang } = useI18n();
@@ -33,8 +31,8 @@ export default function Footer() {
           <div className={styles.section}>
             <h2>{t('footer_services')}</h2>
             <ul>
-              {serviceNames[lang].map((service) => (
-                <li key={service}><a href="#pricing">{service}</a></li>
+              {offerCategories.map((category) => (
+                <li key={category.id}><a href={`#${category.id}`}>{category.title[lang]}</a></li>
               ))}
             </ul>
           </div>

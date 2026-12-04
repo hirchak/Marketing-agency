@@ -5,7 +5,7 @@ import { gsap, useGSAP } from '../../lib/gsap';
 import styles from './Pricing.module.css';
 import { AmbientBackground } from '../ambient/DeferredAmbient';
 
-export default function Pricing() {
+export default function Pricing({ onEnquire }: { onEnquire: (offerName: string) => void }) {
   const { lang } = useI18n();
   const ref = useRef<HTMLElement>(null);
   const copy = pricingCopy[lang];
@@ -73,6 +73,8 @@ export default function Pricing() {
             return (
               <section
                 key={category.id}
+                id={category.id}
+                tabIndex={-1}
                 className={styles.category}
                 aria-labelledby={categoryTitleId}
                 data-pricing-category
@@ -109,6 +111,8 @@ export default function Pricing() {
                     return (
                       <article
                         key={offer.id}
+                        id={offer.id}
+                        tabIndex={-1}
                         className={styles.card}
                         aria-labelledby={offerTitleId}
                         data-pricing-card
@@ -178,6 +182,13 @@ export default function Pricing() {
                             )}
                           </div>
                         </details>
+                        <a
+                          className={styles.offerLink}
+                          href="#lead"
+                          onClick={() => onEnquire(offer.title[lang])}
+                        >
+                          Ask about {offer.title[lang]}
+                        </a>
                       </article>
                     );
                   })}

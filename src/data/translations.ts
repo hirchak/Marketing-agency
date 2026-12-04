@@ -19,18 +19,10 @@ export const translations = {
 
     build_title: 'Four ways we help',
     build_subtitle: 'From one clear business task to a complete product cycle: we research, design, build, launch and improve.',
-    cap_marketing_title: 'Marketing and Growth',
     cap_marketing_desc: 'We research the market and buyer, sharpen positioning and the offer, find the main growth bottleneck and prepare a practical implementation plan.',
-    cap_marketing_offers: 'Growth Audit · Strategy Sprint · Optimization Partner',
-    cap_websites_title: 'Websites',
     cap_websites_desc: 'We build responsive websites around one clear customer action — from structure and copy through development, analytics, launch and handoff.',
-    cap_websites_offers: 'Starter Website · Conversion Website',
-    cap_media_title: 'Media and Content',
     cap_media_desc: 'We create a consistent system from strategy and ideas to production, publication, measurement and the next customer action.',
-    cap_media_offers: 'Content and Channel System · Video Production Sprint · Full-Cycle Media Partner',
-    cap_products_title: 'Digital Products and AI',
     cap_products_desc: 'We design roles, journeys, data, automation and operational logic, then build AI assistants, portals, platforms, internal systems and MVPs.',
-    cap_products_offers: 'AI Business System Discovery · Product Build',
     cap_offers_label: 'Ways to work',
 
     method_title: 'How we develop a product',
@@ -90,9 +82,6 @@ export const translations = {
     footer_email: 'Email',
     footer_copyright: '© 2026 Faura Digital',
 
-    option_starter_website: 'Starter Website',
-    option_growth_audit: 'Growth Audit',
-    option_ai_discovery: 'AI Business System Discovery',
     option_media_content: 'Media and Content',
     option_not_sure: 'I need a recommendation',
   },

@@ -1,54 +1,21 @@
 import { useRef } from 'react';
 import { useI18n } from '../../lib/i18n';
-import type { TranslationKey } from '../../data/translations';
+import { offerCategories, type OfferCategory } from '../../data/offers';
 import { gsap, useGSAP } from '../../lib/gsap';
 import styles from './Capabilities.module.css';
 import { AmbientBackground } from '../ambient/DeferredAmbient';
 
-interface Capability {
-  titleKey: TranslationKey;
-  descKey: TranslationKey;
-  offersKey: TranslationKey;
-  accent: boolean;
-}
+// Keep the published capability fragments, including the sources used by Help.
+const capabilityPresentation = {
+  'digital-products-ai': { id: 'cap-products', descKey: 'cap_products_desc', accent: true },
+  websites: { id: 'cap-websites', descKey: 'cap_websites_desc', accent: false },
+  'marketing-growth': { id: 'cap-marketing', descKey: 'cap_marketing_desc', accent: false },
+  'media-content': { id: 'cap-media', descKey: 'cap_media_desc', accent: true },
+} as const;
 
-// Order follows the agency positioning: digital products first, then websites, growth and media.
-const capabilities: Capability[] = [
-  {
-    titleKey: 'cap_products_title',
-    descKey: 'cap_products_desc',
-    offersKey: 'cap_products_offers',
-    accent: true,
-  },
-  {
-    titleKey: 'cap_websites_title',
-    descKey: 'cap_websites_desc',
-    offersKey: 'cap_websites_offers',
-    accent: false,
-  },
-  {
-    titleKey: 'cap_marketing_title',
-    descKey: 'cap_marketing_desc',
-    offersKey: 'cap_marketing_offers',
-    accent: false,
-  },
-  {
-    titleKey: 'cap_media_title',
-    descKey: 'cap_media_desc',
-    offersKey: 'cap_media_offers',
-    accent: true,
-  },
-];
-
-function CapabilityCard({
-  capability,
-  index,
-  t,
-}: {
-  capability: Capability;
-  index: number;
-  t: (key: TranslationKey) => string;
-}) {
+function CapabilityCard({ category, index }: { category: OfferCategory; index: number }) {
+  const { t, lang } = useI18n();
+  const capability = capabilityPresentation[category.id];
   const cardRef = useRef<HTMLElement>(null);
   const titleId = `capability-${index + 1}`;
 
@@ -68,7 +35,7 @@ function CapabilityCard({
   return (
     <article
       ref={cardRef}
-      id={capability.titleKey.replace("cap_", "cap-").replace("_title", "")}
+      id={capability.id}
       data-capability-card
       className={`${styles.card} ${capability.accent ? styles.accent : ''}`}
       aria-labelledby={titleId}
@@ -76,13 +43,13 @@ function CapabilityCard({
       onPointerLeave={resetSpotlight}
     >
       <span className={styles.cardNumber}>{String(index + 1).padStart(2, '0')}</span>
-      <h3 className={styles.cardTitle} id={titleId}>{t(capability.titleKey)}</h3>
+      <h3 className={styles.cardTitle} id={titleId}>{category.title[lang]}</h3>
       <p className={styles.cardDesc}>{t(capability.descKey)}</p>
       <div className={styles.offerList}>
         <span className={styles.offerLabel}>{t('cap_offers_label')}</span>
         <div className={styles.offerChips}>
-          {t(capability.offersKey).split(' · ').map((offer) => (
-            <span className={styles.offerChip} key={offer}>{offer}</span>
+          {category.offers.map((offer) => (
+            <a className={styles.offerChip} key={offer.id} href={`#${offer.id}`}>{offer.title[lang]}</a>
           ))}
         </div>
       </div>
@@ -121,13 +88,8 @@ export default function Capabilities() {
         </div>
 
         <div className={styles.grid}>
-          {capabilities.map((capability, index) => (
-            <CapabilityCard
-              key={capability.titleKey}
-              capability={capability}
-              index={index}
-              t={t}
-            />
+          {offerCategories.map((category, index) => (
+            <CapabilityCard key={category.id} category={category} index={index} />
           ))}
         </div>
       </div>
