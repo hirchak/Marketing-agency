@@ -1,0 +1,31 @@
+import { offers } from './offers';
+import type { TranslationKey } from './translations';
+
+// Digital brief: Finding Creators and Projects, Venture Studio, Useful Public Projects.
+export const enquiryPaths = {
+  client: {
+    label: 'Client project',
+    prompt: 'What should the product let someone do?',
+  },
+  creator: {
+    label: 'Creator collaboration',
+    prompt: 'What would you like peers to review, or how could you help test a project idea?',
+  },
+  founder: {
+    label: 'Venture idea',
+    prompt: 'Who has the problem? What have you tried, and where would a collaborator help?',
+  },
+  public: {
+    label: 'Public-interest partnership',
+    prompt: 'Who would use the service, and who could help test and maintain it?',
+  },
+} as const;
+
+export type EnquiryPath = keyof typeof enquiryPaths;
+
+export const startingOptions: Array<{ value: string; labelKey?: TranslationKey }> = [
+  ...['Discovery', 'Product strategy', 'Design', 'Development', 'Launch', 'Growth'].map(value => ({ value })),
+  ...offers.map(offer => ({ value: offer.title.en })),
+  { value: 'Media and Content', labelKey: 'option_media_content' },
+  { value: 'Recommendation needed', labelKey: 'option_not_sure' },
+];

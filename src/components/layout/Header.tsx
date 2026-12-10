@@ -28,6 +28,9 @@ export default function Header() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const desktop = window.matchMedia('(min-width: 901px)');
+    const onResize = () => { if (desktop.matches) setMenuOpen(false); };
+    desktop.addEventListener('change', onResize);
     const previousOverflow = document.body.style.overflow;
     const focusableSelector = 'a[href], button:not([disabled])';
     const handleEscape = (event: KeyboardEvent) => {
@@ -58,6 +61,7 @@ export default function Header() {
     navRef.current?.querySelector<HTMLElement>(focusableSelector)?.focus();
 
     return () => {
+      desktop.removeEventListener('change', onResize);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleEscape);
       window.removeEventListener('keydown', handleTab);
@@ -68,9 +72,8 @@ export default function Header() {
     { href: '#agency', label: t('nav_studio') },
     { href: '#capabilities', label: t('nav_services') },
     { href: '#method', label: t('nav_method') },
-    { href: '#work', label: t('nav_work') },
+    { href: '#studio', label: 'Collaborate' },
     { href: '#pricing', label: t('nav_pricing') },
-    { href: '#lead', label: t('nav_audit') },
   ];
 
   const closeMenu = () => setMenuOpen(false);
@@ -78,8 +81,8 @@ export default function Header() {
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.container}>
-        <a href="#main" className={styles.logo} onClick={closeMenu} aria-label="SAV.AGENCY home">
-          SAV<span className={styles.logoAccent}>.</span>AGENCY
+        <a href="#main" className={styles.logo} onClick={closeMenu} aria-label="Faura Digital home">
+          Faura <span className={styles.logoAccent}>Digital</span>
         </a>
 
         <nav

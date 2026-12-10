@@ -19,7 +19,8 @@ export default function AmbientBackground({ variant }: AmbientBackgroundProps) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (window.innerWidth < 768) return;
 
-    let active = false;
+    let inView = false;
+    let time = 0;
 
     const resize = () => {
       canvas.width = canvas.offsetWidth;
@@ -47,19 +48,19 @@ export default function AmbientBackground({ variant }: AmbientBackgroundProps) {
 
     const drawDataPoints = (count: number, opacity: number) => {
       for (let i = 0; i < count; i++) {
-        const x = (Math.sin(i * 0.7 + animationRef.current * 0.0003) + 1) / 2 * canvas.width;
-        const y = (Math.cos(i * 0.5 + animationRef.current * 0.0002) + 1) / 2 * canvas.height;
+        const x = (Math.sin(i * 0.7 + time * 0.0003) + 1) / 2 * canvas.width;
+        const y = (Math.cos(i * 0.5 + time * 0.0002) + 1) / 2 * canvas.height;
         ctx.beginPath();
         ctx.arc(x, y, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 69, 0, ${opacity})`;
+        ctx.fillStyle = `rgba(153, 146, 255, ${opacity})`;
         ctx.fill();
       }
     };
 
     const drawRadialGlow = (x: number, y: number, size: number, opacity: number) => {
       const gradient = ctx.createRadialGradient(x, y, 0, x, y, size);
-      gradient.addColorStop(0, `rgba(255, 69, 0, ${opacity})`);
-      gradient.addColorStop(1, 'rgba(255, 69, 0, 0)');
+      gradient.addColorStop(0, `rgba(153, 146, 255, ${opacity})`);
+      gradient.addColorStop(1, 'rgba(153, 146, 255, 0)');
       ctx.beginPath();
       ctx.arc(x, y, size, 0, Math.PI * 2);
       ctx.fillStyle = gradient;
@@ -72,7 +73,7 @@ export default function AmbientBackground({ variant }: AmbientBackgroundProps) {
       const bottomY = canvas.height - 40;
 
       // Vertical beam
-      ctx.strokeStyle = 'rgba(255, 69, 0, 0.08)';
+      ctx.strokeStyle = 'rgba(153, 146, 255, 0.08)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(x, topY);
@@ -82,8 +83,8 @@ export default function AmbientBackground({ variant }: AmbientBackgroundProps) {
       // Progress fill
       const fillHeight = (bottomY - topY) * progress;
       const gradient = ctx.createLinearGradient(x, topY, x, topY + fillHeight);
-      gradient.addColorStop(0, 'rgba(255, 69, 0, 0.4)');
-      gradient.addColorStop(1, 'rgba(255, 69, 0, 0.1)');
+      gradient.addColorStop(0, 'rgba(153, 146, 255, 0.4)');
+      gradient.addColorStop(1, 'rgba(153, 146, 255, 0.1)');
       ctx.strokeStyle = gradient;
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -92,7 +93,7 @@ export default function AmbientBackground({ variant }: AmbientBackgroundProps) {
       ctx.stroke();
 
       // Horizontal scan lines
-      ctx.strokeStyle = 'rgba(255, 69, 0, 0.03)';
+      ctx.strokeStyle = 'rgba(153, 146, 255, 0.03)';
       ctx.lineWidth = 1;
       for (let y = topY; y < bottomY; y += 20) {
         ctx.beginPath();
@@ -121,17 +122,17 @@ export default function AmbientBackground({ variant }: AmbientBackgroundProps) {
         const seed = i * 137.5;
         const x = ((seed * 7) % canvas.width);
         const y = ((seed * 13) % canvas.height);
-        const offset = Math.sin(animationRef.current * 0.001 + seed) * 10;
+        const offset = Math.sin(time * 0.001 + seed) * 10;
 
         ctx.beginPath();
         ctx.arc(x + offset, y + offset * 0.5, 1, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 69, 0, ${opacity * (0.5 + Math.sin(seed) * 0.5)})`;
+        ctx.fillStyle = `rgba(153, 146, 255, ${opacity * (0.5 + Math.sin(seed) * 0.5)})`;
         ctx.fill();
       }
     };
 
     const animate = () => {
-      if (!active) return;
+      if (!inView || document.hidden) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       switch (variant) {
@@ -160,33 +161,36 @@ export default function AmbientBackground({ variant }: AmbientBackgroundProps) {
           break;
       }
 
-      animationRef.current += 16;
+      time += 16;
       animationRef.current = requestAnimationFrame(animate);
     };
 
     resize();
     window.addEventListener('resize', resize);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        active = entry.isIntersecting;
-        if (active) {
-          cancelAnimationFrame(animationRef.current);
-          animationRef.current = requestAnimationFrame(animate);
-        }
-      },
-      { rootMargin: '320px 0px' }
-    );
+    function syncAnimation() {
+      cancelAnimationFrame(animationRef.current);
+      if (inView && !document.hidden) {
+        resize();
+        animationRef.current = requestAnimationFrame(animate);
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncAnimation();
+    });
     observer.observe(canvas);
+    document.addEventListener('visibilitychange', syncAnimation);
 
     return () => {
       window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', syncAnimation);
       observer.disconnect();
       cancelAnimationFrame(animationRef.current);
     };
   }, [variant]);
 
   return (
-    <div className={`${styles.container} ${styles[variant]}`}>
+    <div aria-hidden="true" className={`${styles.container} ${styles[variant]}`}>
       <canvas ref={canvasRef} className={styles.canvas} />
     </div>
   );

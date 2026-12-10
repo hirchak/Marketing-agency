@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import type { Language } from '../../data/translations';
 import { useI18n } from '../../lib/i18n';
 import { gsap, useGSAP } from '../../lib/gsap';
-import AmbientBackground from '../ambient/AmbientBackground';
+import { AmbientBackground } from '../ambient/DeferredAmbient';
 import styles from './AgencyStory.module.css';
 
 interface AgencyStoryCopy {
@@ -26,48 +26,11 @@ interface AgencyStoryCopy {
 }
 
 const copy: Record<Language, AgencyStoryCopy> = {
-  uk: {
-    kicker: 'Digital Products Agency',
-    title: 'Люди, ідеї та технології.',
-    titleAccent: 'Зібрані, щоб створювати корисне.',
-    positioning: 'SAV.AGENCY — агенція цифрових продуктів, технологій і венчурних проєктів, яка об’єднує сильних людей для створення корисних продуктів, платформ, стартапів і нових цифрових бізнесів.',
-    missionLabel: 'Місія',
-    mission: 'Знаходити здібних людей і змістовні цифрові ідеї, формувати сильні команди та допомагати перетворювати їхній потенціал на продукти, що створюють реальну цінність.',
-    audiencesLabel: 'Для кого',
-    audiencesTitle: 'Для тих, хто створює щось корисне',
-    audiences: [
-      'Засновники та підприємці',
-      'Розробники, AI-білдери й дизайнери',
-      'Продуктові команди та компанії',
-      'Спільноти, NGO та державні інституції',
-    ],
-    buildsLabel: 'Що ми створюємо',
-    buildsTitle: 'Від першого MVP до цифрової інфраструктури',
-    builds: [
-      'Вебсайти', 'SaaS-продукти', 'AI-продукти', 'Застосунки',
-      'Платформи й маркетплейси', 'Внутрішні бізнес-інструменти',
-      'Платформи для спільнот', 'Системи автоматизації',
-      'Цифрові сервіси та MVP', 'Експериментальні продукти',
-      'Технології суспільної користі', 'Нові цифрові бізнеси',
-    ],
-    journeyLabel: 'Повний продуктовий шлях',
-    journeyTitle: 'Від ранньої ідеї до робочого продукту — і далі.',
-    stages: [
-      { title: 'Discovery', body: 'Проблема, користувачі, ринок, бачення, технології та можливість.' },
-      { title: 'Продуктова стратегія', body: 'Цінність, функції, бізнес-модель, пріоритети, roadmap і валідація.' },
-      { title: 'Дизайн', body: 'UX, сценарії, інформаційна архітектура, інтерфейси та прототипи.' },
-      { title: 'Розробка', body: 'Frontend, backend, дані, AI, автоматизація, інфраструктура та інтеграції.' },
-      { title: 'Запуск', body: 'Тестування, onboarding, аналітика, перші користувачі й комунікація.' },
-      { title: 'Зростання', body: 'Покращення, конверсія, утримання, нові функції, партнерства й масштабування.' },
-    ],
-    principleLabel: 'Основний принцип',
-    principle: 'Знаходити хороших людей. Знаходити змістовні проблеми. Об’єднувати правильних людей. Створювати корисні речі.',
-  },
   en: {
-    kicker: 'Digital Products Agency',
+    kicker: 'Faura Digital',
     title: 'People, ideas and technology.',
     titleAccent: 'Assembled to build useful things.',
-    positioning: 'SAV.AGENCY is a digital product, technology and venture agency that brings strong people together to build useful products, platforms, startups and new digital businesses.',
+    positioning: 'Faura Digital is a digital product, technology and venture agency that brings strong people together to build useful products, platforms, startups and new digital businesses.',
     missionLabel: 'Mission',
     mission: 'Find capable people and meaningful digital ideas, connect them into strong teams and help transform their potential into products that create real value.',
     audiencesLabel: 'Who it serves',
@@ -88,54 +51,17 @@ const copy: Record<Language, AgencyStoryCopy> = {
       'Public-interest technology', 'New digital businesses',
     ],
     journeyLabel: 'Complete product journey',
-    journeyTitle: 'From an early idea to a working product—and what comes next.',
+    journeyTitle: 'Where does your product need help?',
     stages: [
-      { title: 'Discovery', body: 'The problem, users, market, founder vision, technology and opportunity.' },
-      { title: 'Product strategy', body: 'Core value, features, business model, priorities, roadmap and validation.' },
-      { title: 'Design', body: 'UX, user journeys, information architecture, interfaces and prototypes.' },
-      { title: 'Development', body: 'Frontend, backend, data, AI, automation, infrastructure and integrations.' },
-      { title: 'Launch', body: 'Testing, onboarding, analytics, initial users and communication.' },
-      { title: 'Growth', body: 'Improvements, conversion, retention, new features, partnerships and scaling.' },
+      { title: 'Discovery', body: 'An interview guide and a problem brief: who needs the product, what they do today and which assumptions need testing.' },
+      { title: 'Product strategy', body: 'A first-release scope: the user, the core promise, what to leave out and how to decide whether to build.' },
+      { title: 'Design', body: 'A clickable prototype of the main journey, with interface states and a visual system the team can reuse.' },
+      { title: 'Development', body: 'A working slice across the interface, API and data store, with permissions and failure recovery built into the flow.' },
+      { title: 'Launch', body: 'A pilot checklist for onboarding, analytics and support, plus an owner for issues raised by early users.' },
+      { title: 'Growth', body: 'A prioritized list of experiments based on where people get stuck, what brings them back and what they ask for next.' },
     ],
     principleLabel: 'Core principle',
     principle: 'Find good people. Find meaningful problems. Bring the right people together. Build useful things.',
-  },
-  cs: {
-    kicker: 'Digital Products Agency',
-    title: 'Lidé, nápady a technologie.',
-    titleAccent: 'Spojené pro tvorbu užitečných věcí.',
-    positioning: 'SAV.AGENCY je agentura pro digitální produkty, technologie a nové projekty, která spojuje schopné lidi a tvoří užitečné produkty, platformy, startupy a nové digitální firmy.',
-    missionLabel: 'Poslání',
-    mission: 'Nacházet schopné lidi a smysluplné digitální nápady, spojovat je do silných týmů a pomáhat měnit jejich potenciál v produkty se skutečnou hodnotou.',
-    audiencesLabel: 'Pro koho',
-    audiencesTitle: 'Pro lidi, kteří tvoří něco užitečného',
-    audiences: [
-      'Zakladatelé a podnikatelé',
-      'Vývojáři, AI tvůrci a designéři',
-      'Produktové týmy a firmy',
-      'Komunity, neziskové a veřejné instituce',
-    ],
-    buildsLabel: 'Co tvoříme',
-    buildsTitle: 'Od prvního MVP po digitální infrastrukturu',
-    builds: [
-      'Webové stránky', 'SaaS produkty', 'AI produkty', 'Aplikace',
-      'Platformy a online tržiště', 'Interní firemní nástroje',
-      'Komunitní platformy', 'Automatizační systémy',
-      'Digitální služby a MVP', 'Experimentální produkty',
-      'Technologie ve veřejném zájmu', 'Nové digitální firmy',
-    ],
-    journeyLabel: 'Celá produktová cesta',
-    journeyTitle: 'Od prvního nápadu k fungujícímu produktu — a dál.',
-    stages: [
-      { title: 'Discovery', body: 'Problém, uživatelé, trh, vize zakladatele, technologie a příležitost.' },
-      { title: 'Produktová strategie', body: 'Hodnota, funkce, obchodní model, priority, roadmapa a validace.' },
-      { title: 'Design', body: 'UX, uživatelské cesty, informační architektura, rozhraní a prototypy.' },
-      { title: 'Vývoj', body: 'Frontend, backend, data, AI, automatizace, infrastruktura a integrace.' },
-      { title: 'Spuštění', body: 'Testování, onboarding, analytika, první uživatelé a komunikace.' },
-      { title: 'Růst', body: 'Zlepšování, konverze, retence, nové funkce, partnerství a škálování.' },
-    ],
-    principleLabel: 'Základní princip',
-    principle: 'Nacházet dobré lidi. Nacházet smysluplné problémy. Spojovat správné lidi. Tvořit užitečné věci.',
   },
 };
 

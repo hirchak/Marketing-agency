@@ -3,7 +3,7 @@ import { useI18n } from '../../lib/i18n';
 import { TranslationKey } from '../../data/translations';
 import { gsap, ScrollTrigger, useGSAP } from '../../lib/gsap';
 import styles from './Method.module.css';
-import AmbientBackground from '../ambient/AmbientBackground';
+import { AmbientBackground } from '../ambient/DeferredAmbient';
 
 interface Step {
   key: TranslationKey;
@@ -30,37 +30,37 @@ export default function Method() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: reduce)', () => {
       setProgressHeight(100);
       setActiveStep(steps.length - 1);
-      gsap.set(stepsRef.current, { y: 0 });
-      return;
-    }
+    });
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from(stepsRef.current, {
+        y: 36,
+        stagger: 0.12,
+        duration: 0.72,
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 72%',
+          once: true,
+        },
+      });
 
-    gsap.from(stepsRef.current, {
-      y: 36,
-      stagger: 0.12,
-      duration: 0.72,
-      scrollTrigger: {
+      ScrollTrigger.create({
         trigger: section,
-        start: 'top 72%',
-        once: true,
-      },
+        start: 'top center',
+        end: 'bottom center',
+        scrub: 0.8,
+        onUpdate: (self) => {
+          const progress = Math.round(self.progress * 100);
+          const nextStep = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
+          setProgressHeight(progress);
+          setActiveStep(nextStep);
+        },
+      });
     });
-
-    ScrollTrigger.create({
-      trigger: section,
-      start: 'top center',
-      end: 'bottom center',
-      scrub: 0.8,
-      onUpdate: (self) => {
-        const progress = Math.round(self.progress * 100);
-        const nextStep = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
-        setProgressHeight(progress);
-        setActiveStep(nextStep);
-      },
-    });
+    return () => media.revert();
   }, { scope: sectionRef });
 
   return (

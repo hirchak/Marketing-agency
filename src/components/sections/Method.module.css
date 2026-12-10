@@ -16,6 +16,13 @@
   margin-bottom: 64px;
 }
 
+.example {
+  display: inline-block;
+  margin-bottom: 12px;
+  font: 600 0.8rem var(--font-mono);
+  color: var(--accent);
+}
+
 .title {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3rem);
@@ -63,8 +70,7 @@
   position: relative;
   padding: 26px 0;
   padding-left: 26px;
-  opacity: 0.4;
-  transition: opacity 0.4s ease;
+
 }
 
 .step.active {
@@ -72,8 +78,8 @@
 }
 
 .step.active .stepContent {
-  background: linear-gradient(135deg, rgba(255, 69, 0, 0.08), rgba(255, 255, 255, 0.02));
-  border-color: rgba(255, 69, 0, 0.24);
+  background: linear-gradient(135deg, rgba(153, 146, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border-color: rgba(153, 146, 255, 0.24);
 }
 
 .stepIndicator {
@@ -101,13 +107,13 @@
 .stepDot.completed {
   background: var(--accent);
   border-color: var(--accent);
-  color: white;
+  color: var(--bg-primary);
 }
 
 .stepDot.current {
   border-color: var(--accent);
   color: var(--accent);
-  box-shadow: 0 0 20px rgba(255, 69, 0, 0.3);
+  box-shadow: 0 0 20px rgba(153, 146, 255, 0.3);
 }
 
 .stepContent {

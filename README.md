@@ -2,13 +2,15 @@
 
 Faura Digital, previously developed as Dig A and Digital Products Agency, is the digital-product, technology, AI, and development agency within the Faura ecosystem.
 
-The project is in a rebranding and reconstruction phase. The canonical vision is maintained in `../Projects/Agencies/Faura Digital.md`. SAV.AGENCY and other legacy names may remain in code and historical implementation notes until a separate technical rebranding task changes them.
+The public site follows the [Faura network contract](docs/shared-content-contract.md). The owner-reviewed Digital brief lives in `../../materials/brief.md` within the agency workspace.
 
 ## Current implementation
 
 [`PROJECT_STATE.md`](PROJECT_STATE.md) is the canonical technical snapshot, including the current code map, implementation boundaries and review checkpoint. See [`AGENTS.md`](AGENTS.md) for project working instructions.
 
 ## Development
+
+Use Node 22.12+ on the Node 22 line. In a clean checkout, run `npm ci` with the tracked npm lockfile, then `npm run build` and `npm run check:api`. The latter checks the server function separately from the Vite frontend. Only `dist/` contains the public static build.
 
 The existing scripts are declared in `package.json`:
 
