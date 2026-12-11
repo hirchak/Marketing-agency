@@ -5,7 +5,7 @@ import { gsap, useGSAP } from '../../lib/gsap';
 import styles from './Pricing.module.css';
 import { AmbientBackground } from '../ambient/DeferredAmbient';
 
-export default function Pricing({ onEnquire }: { onEnquire: (offerName: string) => void }) {
+export default function Pricing() {
   const { lang } = useI18n();
   const ref = useRef<HTMLElement>(null);
   const copy = pricingCopy[lang];
@@ -125,10 +125,6 @@ export default function Pricing({ onEnquire }: { onEnquire: (offerName: string) 
 
                           <dl className={styles.commercialMeta}>
                             <div>
-                              <dt>{copy.priceLabel}</dt>
-                              <dd className={styles.price}>{offer.price[lang]}</dd>
-                            </div>
-                            <div>
                               <dt>{copy.timelineLabel}</dt>
                               <dd>{offer.timeline[lang]}</dd>
                             </div>
@@ -182,13 +178,6 @@ export default function Pricing({ onEnquire }: { onEnquire: (offerName: string) 
                             )}
                           </div>
                         </details>
-                        <a
-                          className={styles.offerLink}
-                          href="#lead"
-                          onClick={() => onEnquire(offer.title[lang])}
-                        >
-                          Ask about {offer.title[lang]}
-                        </a>
                       </article>
                     );
                   })}
@@ -203,10 +192,6 @@ export default function Pricing({ onEnquire }: { onEnquire: (offerName: string) 
             <span className={styles.supportEyebrow}>{copy.fitCheck.eyebrow}</span>
             <h3 id="fit-check-title">{copy.fitCheck.title}</h3>
             <p>{copy.fitCheck.description}</p>
-            <p className={styles.preparation}>{copy.fitCheck.preparation}</p>
-            <a href="#lead" className={styles.fitCheckCta}>
-              {copy.fitCheck.cta}
-            </a>
           </div>
 
           <div className={styles.fitCheckDetails}>

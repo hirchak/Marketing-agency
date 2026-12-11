@@ -1,0 +1,34 @@
+// Checks the built site (run `npm run build` first): final-build rules of 11 December 2026.
+import { readFile, readdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+const dist = resolve('dist');
+const html = await readFile(resolve(dist, 'index.html'), 'utf8');
+const llms = await readFile(resolve(dist, 'llms.txt'), 'utf8');
+const assets = await readdir(resolve(dist, 'assets'));
+const scripts = await Promise.all(assets.filter(f => f.endsWith('.js')).map(f => readFile(resolve(dist, 'assets', f), 'utf8')));
+const failures = [];
+const check = (ok, message) => { if (!ok) failures.push(message); };
+
+const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? 'null');
+check(ld, 'JSON-LD is missing');
+const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+// Forms and contact collection are hidden until the final version.
+check(!/<(form|input|textarea|select)\b/i.test(html), 'the page must have no form or input field');
+check(!html.includes('api/lead') && !scripts.some(s => s.includes('/api/lead')), 'nothing on the page may call /api/lead');
+check(!/mailto:/i.test(html + llms), 'no mailto link');
+check(text.includes('Enquiries are not open yet'), 'the enquiries-not-open line is missing');
+
+// Prices are hidden until the final version.
+const priced = /\bEUR\b|€|\$\s?\d|\bUSD\b/i;
+check(!priced.test(text), 'no price on the page');
+check(!priced.test(llms), 'no price in llms.txt');
+check(!/"offers"|"price"|priceCurrency/i.test(JSON.stringify(ld)), 'no price in JSON-LD');
+check(text.includes('Scope and terms'), 'the scope-and-terms line is missing');
+
+if (failures.length) {
+  console.error(failures.map(f => '✗ ' + f).join('\n'));
+  process.exit(1);
+}
+console.log('verify-site: all checks passed');

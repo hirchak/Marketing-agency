@@ -3,7 +3,6 @@ import type { Language } from '../../data/translations';
 import { useI18n } from '../../lib/i18n';
 import { gsap, useGSAP } from '../../lib/gsap';
 import { AmbientBackground } from '../ambient/DeferredAmbient';
-import type { EnquiryPath } from '../../data/enquiries';
 import { agencies, hubUrl } from '../../data/network';
 import styles from './Studio.module.css';
 
@@ -13,8 +12,6 @@ interface StudioCopy {
   titleAccent: string;
   intro: string;
   principles: Array<{
-    path: EnquiryPath;
-    action: string;
     label: string;
     title: string;
     body: string;
@@ -24,7 +21,6 @@ interface StudioCopy {
   networkItems: Array<{
     title: string;
     body: string;
-    enquiry?: { path: EnquiryPath; action: string };
   }>;
   ecosystemLabel: string;
   ecosystemTitle: string;
@@ -41,23 +37,17 @@ const copy: Record<Language, StudioCopy> = {
       {
         label: 'Creators',
         title: 'Contribute to a studio project',
-        body: 'Tell us which skill you could bring to a future first test and what you could do with it, such as interviewing users or building a prototype.',
-        path: 'creator',
-        action: 'Offer a skill for a project',
+        body: 'A skill you could bring to a future first test, and what you could do with it, such as interviewing users or building a prototype.',
       },
       {
         label: 'Founders',
         title: 'Develop a venture idea',
         body: 'Bring a prototype or an observation from users. Together we can assess the need, identify the riskiest assumption and decide whether to test it as a client project or explore a shared venture.',
-        path: 'founder',
-        action: 'Share a venture idea',
       },
       {
         label: 'Public-interest partners',
         title: 'Shape a community tool',
         body: 'Describe a service that is hard for residents, staff or volunteers to use. Faura Impact can help identify a local partner while Digital scopes a prototype with the people affected.',
-        path: 'public',
-        action: 'Describe a public need',
       },
     ],
     networkLabel: 'Studio practice',
@@ -67,7 +57,6 @@ const copy: Record<Language, StudioCopy> = {
       {
         title: 'Peer review for a tool or prototype',
         body: 'If you want feedback on something you are building, describe what someone can try and the question you would like a peer to help you answer.',
-        enquiry: { path: 'creator', action: 'Propose a peer review' },
       },
       { title: 'A wider creator network', body: 'Linkora profiles could help collaborators discover each other. Platum could host agency groups and tasks, Operum focused team work and Evolara shared learning.' },
       { title: 'AI-native product development', body: 'Prototype with synthetic or permissioned data. Before sending information to a model, agree what can leave the product. Test outputs against examples and failure cases. A person reviews sensitive decisions and signs off before release.' },
@@ -78,7 +67,7 @@ const copy: Record<Language, StudioCopy> = {
   },
 };
 
-export default function Studio({ onEnquire }: { onEnquire: (path: EnquiryPath) => void }) {
+export default function Studio() {
   const { lang } = useI18n();
   const sectionRef = useRef<HTMLElement>(null);
   const content = copy[lang];
@@ -125,7 +114,7 @@ export default function Studio({ onEnquire }: { onEnquire: (path: EnquiryPath) =
         </header>
 
         <ol className={styles.principles}>
-          {content.principles.map(({ title, label, body, path, action }, index) => (
+          {content.principles.map(({ title, label, body }, index) => (
             <li className={styles.principle} data-studio-reveal key={title}>
               <div className={styles.principleMeta}>
                 <span className={styles.number}>{String(index + 1).padStart(2, '0')}</span>
@@ -133,7 +122,6 @@ export default function Studio({ onEnquire }: { onEnquire: (path: EnquiryPath) =
               </div>
               <h3>{title}</h3>
               <p>{body}</p>
-              <a className={styles.pathLink} href="#lead" onClick={() => onEnquire(path)}>{action}</a>
             </li>
           ))}
         </ol>
@@ -144,11 +132,10 @@ export default function Studio({ onEnquire }: { onEnquire: (path: EnquiryPath) =
             <h3>{content.networkTitle}</h3>
           </header>
           <div className={styles.networkGrid}>
-            {content.networkItems.map(({ title, body, enquiry }) => (
+            {content.networkItems.map(({ title, body }) => (
               <article key={title}>
                 <h4>{title}</h4>
                 <p>{body}</p>
-                {enquiry && <a className={styles.pathLink} href="#lead" onClick={() => onEnquire(enquiry.path)}>{enquiry.action}</a>}
               </article>
             ))}
           </div>

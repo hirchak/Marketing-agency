@@ -97,14 +97,14 @@ export default function Header() {
             </a>
           ))}
           <div className={styles.mobileActions}>
-            <a href="#lead" className={styles.ctaBtn} onClick={closeMenu}>
+            <a href="#method" className={styles.ctaBtn} onClick={closeMenu}>
               {t('cta_audit')}
             </a>
           </div>
         </nav>
 
         <div className={styles.actions}>
-          <a href="#lead" className={styles.ctaBtn}>
+          <a href="#method" className={styles.ctaBtn}>
             {t('cta_audit')}
           </a>
         </div>

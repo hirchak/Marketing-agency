@@ -18,7 +18,6 @@ export interface PricingOffer {
   category: OfferCategoryId;
   title: LocalizedText;
   description: LocalizedText;
-  price: LocalizedText;
   timeline: LocalizedText;
   suitableFor?: LocalizedList;
   scopes: OfferScopeSection[];
@@ -39,7 +38,6 @@ export interface PricingSectionCopy {
   kicker: string;
   title: string;
   subtitle: string;
-  priceLabel: string;
   timelineLabel: string;
   suitableForLabel: string;
   outcomeLabel: string;
@@ -52,10 +50,8 @@ export interface PricingSectionCopy {
     description: string;
     clarifiesLabel: string;
     clarifies: string[];
-    preparation: string;
     startingOptionsLabel: string;
     startingOptions: string[];
-    cta: string;
   };
   conditions: {
     eyebrow: string;
@@ -64,8 +60,7 @@ export interface PricingSectionCopy {
   };
 }
 
-// TODO(founders): confirm published commercial terms. Retain all existing prices, timelines and scopes until then.
-const samePrice = (value: string): LocalizedText => ({ en: value });
+// Prices are hidden until the final version (founders, 11 December 2026): scope and terms are agreed per project.
 
 const marketingGrowth: OfferCategory = {
   id: 'marketing-growth',
@@ -77,7 +72,6 @@ const marketingGrowth: OfferCategory = {
       category: 'marketing-growth',
       title: { en: 'Growth Audit' },
       description: { en: 'A focused diagnosis of the market, offer, customer inquiry path and the points where potential clients are lost.' },
-      price: samePrice('EUR 600–900'),
       timeline: { en: '5–7 working days' },
       scopes: [
         {
@@ -102,7 +96,6 @@ const marketingGrowth: OfferCategory = {
       category: 'marketing-growth',
       title: { en: 'Strategy Sprint' },
       description: { en: 'A deeper strategic engagement covering the market, audience, positioning, offer, messaging and funnel architecture.' },
-      price: samePrice('EUR 1,500–3,500'),
       timeline: { en: '2–3 weeks' },
       scopes: [
         {
@@ -117,7 +110,6 @@ const marketingGrowth: OfferCategory = {
       category: 'marketing-growth',
       title: { en: 'Optimization Partner' },
       description: { en: 'Ongoing work focused on one agreed business priority during each monthly cycle.' },
-      price: { en: 'EUR 1,500–4,500 per month' },
       timeline: { en: 'Monthly engagement' },
       scopes: [
         {
@@ -141,7 +133,6 @@ const websites: OfferCategory = {
       category: 'websites',
       title: { en: 'Starter Website' },
       description: { en: 'A landing page or compact website with foundational analysis, clear messaging and a direct path to contact.' },
-      price: samePrice('EUR 350–900'),
       timeline: { en: '5–12 working days' },
       suitableFor: { en: ['Experts', 'Small businesses', 'Events', 'New services', 'New product launches', 'Simple validation pages'] },
       scopes: [
@@ -158,7 +149,6 @@ const websites: OfferCategory = {
       category: 'websites',
       title: { en: 'Conversion Website' },
       description: { en: 'A complete website with stronger positioning, a more developed offer and a deliberate journey from the first screen to an inquiry.' },
-      price: samePrice('EUR 1,800–4,500'),
       timeline: { en: '2–4 weeks' },
       suitableFor: { en: ['Businesses that require stronger positioning, a more developed offer and a deliberate journey from the first screen to an inquiry'] },
       scopes: [
@@ -182,7 +172,6 @@ const mediaContent: OfferCategory = {
       category: 'media-content',
       title: { en: 'Content and Channel System' },
       description: { en: 'A strategic and operational foundation for planning, producing, publishing and evaluating content consistently.' },
-      price: { en: 'Defined after Fit Check' },
       timeline: { en: '2–3 weeks' },
       suitableFor: { en: ['Businesses, experts, personal brands and products that already have expertise but lack a structured content system'] },
       scopes: [
@@ -203,8 +192,7 @@ const mediaContent: OfferCategory = {
       category: 'media-content',
       title: { en: 'Video Production Sprint' },
       description: { en: 'A defined production cycle for a video series, episode, campaign, product or service launch, or a specific content initiative.' },
-      price: { en: 'Defined after Fit Check' },
-      timeline: { en: 'Defined after Fit Check' },
+      timeline: { en: 'Agreed per project' },
       suitableFor: { en: ['A short-form video series', 'A long-form episode', 'A campaign', 'A product launch', 'A service launch', 'A specific content initiative'] },
       scopes: [
         {
@@ -220,7 +208,6 @@ const mediaContent: OfferCategory = {
       category: 'media-content',
       title: { en: 'Full-Cycle Media Partner' },
       description: { en: 'An ongoing media and content system managed from planning to publication and learning.' },
-      price: { en: 'Defined after Fit Check' },
       timeline: { en: 'Monthly engagement' },
       scopes: [
         {
@@ -246,7 +233,6 @@ const digitalProductsAi: OfferCategory = {
       category: 'digital-products-ai',
       title: { en: 'AI Business System Discovery' },
       description: { en: 'Required for products or processes involving AI, automation, private data, integrations or complex operational logic.' },
-      price: samePrice('EUR 900–2,500'),
       timeline: { en: '1–2 weeks' },
       scopes: [
         {
@@ -261,7 +247,6 @@ const digitalProductsAi: OfferCategory = {
       category: 'digital-products-ai',
       title: { en: 'Product Build' },
       description: { en: 'The build follows the architecture and priorities established during Discovery.' },
-      price: { en: 'From EUR 2,500' },
       timeline: { en: 'Defined after Discovery' },
       scopes: [
         {
@@ -291,9 +276,8 @@ export const offers: PricingOffer[] = offerCategories.flatMap((category) => cate
 export const pricingCopy: Record<OfferLocale, PricingSectionCopy> = {
   en: {
     kicker: 'Services and engagements',
-    title: 'Services, pricing and working method',
+    title: 'Services and working method',
     subtitle: 'Four connected service areas—from digital products and websites to growth diagnosis and media systems. Every engagement starts with a clear task and an agreed scope.',
-    priceLabel: 'Price',
     timelineLabel: 'Timeline',
     suitableForLabel: 'Suitable for',
     outcomeLabel: 'Delivered result',
@@ -302,25 +286,22 @@ export const pricingCopy: Record<OfferLocale, PricingSectionCopy> = {
     categoryLabel: 'Service area',
     fitCheck: {
       eyebrow: 'Starting process',
-      title: 'Start with a 15–20 minute Fit Check',
-      description: 'Every engagement begins with a focused Fit Check to clarify the task, desired result and most suitable next step.',
+      title: 'A short Fit Check comes first',
+      description: 'When enquiries open, every engagement will begin with a focused Fit Check to clarify the task, desired result and most suitable next step. Enquiries are not open yet.',
       clarifiesLabel: 'The Fit Check clarifies',
-      clarifies: ['The business task', 'Desired result', 'Audience', 'Current situation', 'Main constraints', 'Deadline', 'Available budget', 'Suitable engagement', 'Recommended next step'],
-      preparation: 'Before the conversation, provide a website or project link, relevant numbers or a short description of the current process.',
+      clarifies: ['The business task', 'Desired result', 'Audience', 'Current situation', 'Main constraints', 'Deadline', 'Suitable engagement', 'Recommended next step'],
       startingOptionsLabel: 'Main starting options',
-      startingOptions: ['Starter Website — EUR 350–900', 'Growth Audit — EUR 600–900', 'AI Business System Discovery — EUR 900–2,500', 'Media and Content — defined after Fit Check'],
-      cta: 'View Fit Check',
+      startingOptions: ['Starter Website', 'Growth Audit', 'AI Business System Discovery', 'Media and Content'],
     },
     conditions: {
       eyebrow: 'Conditions',
-      title: 'Pricing and scope',
+      title: 'Scope and terms',
       items: [
-        'All prices are starting ranges in EUR; final pricing depends on the agreed scope and complexity.',
-        'Growth Audit fees can be credited toward a larger engagement started within 30 days.',
+        'Scope, timeline and terms are agreed per project before work begins. No prices are published on this page.',
         'Starter Website does not include a separate strategy package.',
-        'Media production is priced after the required platforms, formats, volume, locations and production team are defined.',
+        'Media production is scoped after the required platforms, formats, volume, locations and production team are defined.',
         'Media spend and third-party production expenses are separate.',
-        'Product Build pricing starts from EUR 2,500, but its exact scope is defined after Discovery.',
+        'Product Build scope is defined after Discovery.',
         'Additional languages, integrations, advanced automation, ecommerce, custom backend development, extra production days and additional revision rounds can increase the scope.',
         'Specific results such as revenue, lead volume, rankings, reach or conversion improvement cannot be guaranteed without a separately agreed performance model.',
       ],

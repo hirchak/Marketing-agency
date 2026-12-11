@@ -269,7 +269,7 @@ export default function Hero() {
           <div className={styles.ctas} data-hero-reveal>
             <a
               ref={cta1Ref}
-              href="#lead"
+              href="#method"
               className={styles.ctaPrimary}
             >
               {t('hero_cta_primary')}

@@ -40,7 +40,7 @@ export default function Footer() {
           <div className={styles.section}>
             <h2>{t('footer_contact')}</h2>
             <ul>
-              <li><a href="#lead">{t('cta_audit')}</a></li>
+              <li><a href="#lead">Enquiries: not open yet</a></li>
             </ul>
           </div>
         </div>

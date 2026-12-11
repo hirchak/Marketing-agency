@@ -264,3 +264,12 @@
     animation: none;
   }
 }
+
+.notice {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.notice a { color: var(--text-primary); text-decoration: underline; text-underline-offset: .2em; display: inline-block; min-height: 44px; line-height: 44px; }

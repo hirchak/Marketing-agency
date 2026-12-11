@@ -12,13 +12,12 @@ import Capabilities from './components/sections/Capabilities';
 import Method from './components/sections/Method';
 import Studio from './components/sections/Studio';
 import Pricing from './components/sections/Pricing';
-import LeadForm, { type LeadFormHandle } from './components/sections/LeadForm';
+import LeadForm from './components/sections/LeadForm';
 import AuroraVeil from './components/ambient/AuroraVeil';
 import { AmbientProvider, MotionAtmosphere } from './components/ambient/DeferredAmbient';
 
 function AppContent() {
   const [isLoaded, setIsLoaded] = useState(false);
-  const leadForm = useRef<LeadFormHandle>(null);
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -134,9 +133,9 @@ function AppContent() {
           {createElement("faura-help", { "data-site": "digital" })}
         </section>
         {/* TODO(founders): Publish own projects as cases after MGS and VMS. Label any work samples approved after MGS as Example. */}
-        <Studio onEnquire={path => leadForm.current?.selectPath(path)} />
-        <Pricing onEnquire={offerName => leadForm.current?.selectOffer(offerName)} />
-        <LeadForm ref={leadForm} />
+        <Studio />
+        <Pricing />
+        <LeadForm />
       </main>
       <Footer />
     </div>
