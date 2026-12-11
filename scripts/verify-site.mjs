@@ -36,6 +36,12 @@ for (const needle of ['client, a partner, a team member or a joint project', 'Le
   check(text.includes(needle), `brief section missing: ${needle}`);
 }
 
+// Step 7: one labelled example, no input fields (the no-form check above covers the whole page).
+const example = html.match(/<section[^>]*id="example"[\s\S]*?<\/section>/)?.[0] ?? '';
+check(/<p[^>]*>Example<\/p>/.test(example), 'the example block needs a visible "Example" label');
+check(example.includes('not a real client'), 'the example must say it is not a real client');
+check(example.includes('collects nothing'), 'the example must say it collects nothing');
+
 if (failures.length) {
   console.error(failures.map(f => '✗ ' + f).join('\n'));
   process.exit(1);

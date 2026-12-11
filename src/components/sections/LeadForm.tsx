@@ -16,7 +16,7 @@ export default function LeadForm() {
           <p className={styles.subtitle}>{t('lead_subtitle')}</p>
         </div>
         <p className={styles.notice}>
-          In the meantime, see <a href="#method">how a product is developed</a> or <a href="#capabilities">what we build</a>.
+          In the meantime, read <a href="#example">the example</a>, see <a href="#method">how a product is developed</a> or <a href="#capabilities">what we build</a>.
         </p>
       </div>
     </section>

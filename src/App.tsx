@@ -10,6 +10,7 @@ import ProofStrip from './components/sections/ProofStrip';
 import AgencyStory from './components/sections/AgencyStory';
 import Capabilities from './components/sections/Capabilities';
 import Method from './components/sections/Method';
+import Example from './components/sections/Example';
 import Studio from './components/sections/Studio';
 import Pricing from './components/sections/Pricing';
 import LeadForm from './components/sections/LeadForm';
@@ -117,6 +118,7 @@ function AppContent() {
         <AgencyStory />
         <Capabilities />
         <Method />
+        <Example />
         <section id="help" className="container site-help" aria-labelledby="help-title">
           <h2 id="help-title">Help with Faura Digital</h2>
           <div className="help-topics">

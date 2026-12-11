@@ -25,6 +25,7 @@ function publicMetadata(): Plugin {
           '## On this page', '',
           `- [Capabilities](${origin}/#capabilities) — ${capabilities.join(', ')}`,
           `- [Method](${origin}/#method) — ${stages.join(', ')}`,
+          `- [Example](${origin}/#example) — a fictional review-queue example, not a real client`,
           `- [Enquiries](${origin}/#lead) — not open yet; this site collects no enquiries or contact details and publishes no prices`, '', '## Agencies', '',
           `- [Faura Agency](${hubUrl})`,
           ...agencies.filter(agency => agency.id !== 'digital').map(agency => `- [${agency.name}](${agency.url})`), '',

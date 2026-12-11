@@ -284,12 +284,15 @@ section {
   #method { --section-height: 84rem; }
   #pricing { --section-height: 200rem; }
   #help { --section-height: 24rem; }
+  #example { --section-height: 38rem; }
+  #lead { --section-height: 24rem; }
 }
 @media screen and (max-width: 700px) {
   #agency, #studio { --section-height: 188rem; }
   #capabilities, #method { --section-height: 100rem; }
   #pricing { --section-height: 365rem; }
-  #lead { --section-height: 78rem; }
+  #example { --section-height: 62rem; }
+  #lead { --section-height: 34rem; }
 }
 @media (prefers-contrast: more) {
   :root {
