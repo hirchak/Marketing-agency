@@ -1,5 +1,7 @@
 # Faura Digital — Current Implementation State
 
+Sections 1–5 below describe the current state (final-build branch, 11 December 2026). The dated milestone sections (M8–M15 and the checkpoints) are history: the Fit Check form, Telegram notifications and prices they mention were removed or hidden.
+
 ## M11–M15 review fixes — 4 December 2026
 
 The hidden spam field is now `hp_extra` (it was `company`, a name Chrome fills from saved address profiles), and the endpoint refuses a filled one with 422, so the visitor sees «not confirmed» with the answers kept instead of a false «sent» that also deleted the draft. While a request is on its way, Studio and «Ask about …» links only scroll to the form instead of aborting a request the server may already have delivered; switching during the 3-second wait still cancels as M11 requires. After a failed send, focus moves to the delivery message so it is read out. Checked: `npm run check:api`, `npm run build`, `git diff --check`, and Chrome against the local preview with a mocked endpoint at 1440 and 390 px. Not checked: real browser autofill, Resend delivery, Safari, Firefox, phones.
@@ -78,41 +80,39 @@ This is the technical snapshot for the current repository. When shared with Chat
 
 ## 1. Current product
 
-Faura Digital is the English-language product and technology agency site. It describes the studio’s work for founders, creators, public-interest partners and the other Faura agencies. The public source uses the network’s Digital name, indigo pigment and existing technical origin.
+Faura Digital is the English-language product and technology agency site, preview stage. It describes the studio's work for founders, creators, public-interest partners and the other Faura agencies. It uses the network's Digital name, indigo pigment and the existing technical origin. Enquiries are not open: the page has no form, collects no contact details and publishes no prices.
 
 ## 2. Major capabilities
 
-- The page assembles a hero, agency story, proof strip, four capability areas, working method, studio, case cards, pricing and lead form. Navigation and responsive menu behavior are implemented in the React app.
-- Ten offers in four categories retain their published commercial copy. A single portfolio entry links to the catalogue on this site. The workshop booking journey and its proposed team are labelled Example.
-- The current rendered site is English-only: the i18n provider fixes the locale to English. Ukrainian and Czech copy is preserved in unimported modules under `src/data/locales/`.
-- The Fit Check form posts to `/api/lead`. The Vercel-style function validates the email, trims and length-caps every field (keeps the Telegram message under its 4096-character limit), drops submissions that fill a hidden honeypot field, and sends the lead to configured Telegram chats. It has no lead database or other durable storage. The form keeps a tab-local draft across reloads, offers copying on failure and clears the draft after an explicit acceptance. The source path is implemented, but successful provider delivery depends on server environment configuration and has not been checked live.
-- The page has a skip link, an SVG favicon, an Apple touch icon, a 1200×630 share image, a static 404 and build-generated search metadata.
-- The footer offers only the Fit Check as a contact path. The former `info@sav.agency` and `t.me/andrisav` links were removed on 2026-11-17: `sav.agency` has no mail server and its DNS points to a domain marketplace, and `@andrisav` does not resolve to a Telegram profile. A verified public contact still needs to be supplied.
-- The page includes GSAP motion and ambient visual effects, with reduced-motion handling in the main section animations.
+- The page assembles a hero, agency story, proof strip, four capability areas, working method, one labelled «Example» block, a Help section, Studio, services (section id `pricing`, no prices) and an «Enquiries are not open yet» notice (`#lead`). Navigation and the responsive menu are implemented in the React app.
+- Ten offers in four categories keep their scope, outcome and timeline; prices are removed (decision 11 December 2026), and conditions say scope and terms are agreed per project. There is no portfolio or case section; the only example is the fictional review-queue block (`Example.tsx`, from `mgs/deliverables/08-funnel.md`), which has no fields and collects nothing.
+- Studio covers participation routes, shared certification, temporary participation in a business (Evolara, Impact), Finding Creators outcomes, Learning Together (conditional, no dates), the studio's own community and possible project share (revenue share, equity, joint ventures, own products) without numbers.
+- The Help section and the `<faura-help>` assistant use `public/faq-content.json`: eight questions, each with a verbatim passage of the visible page and an anchor (contract rule 1.3). Off search and the loopback Demo work; FAQPage JSON-LD and `llms.txt` follow the catalogue.
+- The rendered site is English-only. Ukrainian and Czech copy is preserved in unimported modules under `src/data/locales/`.
+- The page has a skip link, favicon, touch icon, share image, static 404 and build-generated search metadata. GSAP motion has reduced-motion handling.
+- The footer links to the enquiry notice; there is no mail or Telegram contact.
 
 ## 3. Technical foundation
 
-The frontend is a React 19 single-page app written in TypeScript and built with Vite 8. It uses CSS Modules plus global styles, GSAP with `@gsap/react`, and three self-hosted Latin variable fonts. A server entry generates the HTML during the build and React hydrates it in the browser. `api/lead.ts` is a Node-style Vercel function and calls the Telegram Bot API using server-side `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_IDS` variables. This site has no authentication, database, CMS, or payment integration.
+React 19 single-page app in TypeScript, built with Vite 8. CSS Modules plus global styles, GSAP with `@gsap/react`, three self-hosted Latin variable fonts. A server entry generates the HTML at build time (`scripts/prerender.mjs`) and React hydrates it. `api/lead.ts` (Resend-based lead handler) stays in the repository but nothing on the page calls it; `src/data/enquiries.ts`, `src/data/enquiryDrafts.ts` and the form styles are unused leftovers kept until the founders approve deleting them. No authentication, database, CMS or payment integration.
 
 ## 4. Useful code map
 
-- `src/App.tsx` — page assembly, section order and main scroll animations.
-- `src/components/sections/` — capability, story, method, cases, studio, pricing and lead-form UI.
-- `src/data/offers.ts` and `src/data/cases.ts` — static offer and portfolio content.
-- `src/lib/i18n.tsx` and `src/data/translations.ts` — English runtime. The other locales live in `src/data/locales/`.
-- `api/lead.ts` — form validation, field limits, honeypot and Telegram notification endpoint. The client build type-checks `src/`; `npm run check:api` checks the handler.
-- `public/` — favicon, touch icon, share image, static 404, Help catalogue and font files with their OFL licences. `vite.config.ts` uses `SITE_URL` for the canonical, share addresses, robots, sitemap and llms.txt. `scripts/prerender.mjs` writes the HTML and structured data using the same canonical.
-- `src/styles/globals.css` — colour tokens. `--text-muted` is `#9A9AA4` (≥4.5:1 on the dark surfaces) and buttons with white labels use `--accent-fill` `#5546B7`; the brighter `--accent` `#9992FF` stays for marks and lines.
-- `package.json` and `vite.config.ts` — existing `npm run dev`, `npm run build`, and `npm run preview` commands; Vite dev port is 3000.
+- `src/App.tsx`: page assembly, section order and scroll animations.
+- `src/components/sections/`: capability, story, method, `Example.tsx`, studio, pricing (services) and `LeadForm.tsx` (now only the enquiry notice).
+- `src/data/offers.ts`: static offer content without prices. `src/data/translations.ts`: English runtime copy.
+- `public/faq-content.json`, `public/help-port.js`, `public/help-controls.js`: Help catalogue and provider port.
+- `vite.config.ts`: canonical, robots, sitemap and `llms.txt` (uses `SITE_URL`). `scripts/prerender.mjs`: HTML and structured data.
+- `scripts/verify-site.mjs` (`npm run verify`, after `npm run build`): guards the absence of forms, `/api/lead` calls, mailto and prices; checks the Example label, shared lines, FAQ count, verbatim passages, anchors and JSON-LD.
+- `src/styles/globals.css`: colour tokens and `content-visibility` section heights.
 
 ## 5. Current limitations and decisions
 
-- Public naming and network links follow the [dated hub contract](docs/shared-content-contract.md). Final domain and language policy remain founder decisions.
-- Ukrainian and Czech localization data is present but runtime language selection is disabled by the current English-only implementation.
-- Offers and portfolio entries are local static content; there is no CMS or application persistence. Lead intake relies on Telegram configuration and is not stored in this app.
-- Provider environment, actual Vercel deployment, public-domain behavior and end-to-end lead delivery are unverified. Local source alone does not establish any of them.
-- Hosting as observed on 2026-11-17 (rechecked the same evening after the Vercel projects were renamed): the Vercel project `faura-digital` (`prj_3clk6CmgsKMG6AdaSVe1seRmCWN9`) in team `andrij-projects` now lists `https://faura-digital-products-agency.vercel.app/` as its only domain; `marketing-agency-seven-theta.vercel.app` is no longer listed. Its latest production deployment dates from 15 August 2026 and serves the same build (identical asset hashes) as `https://sav-agency.vercel.app/` and `https://marketing-agency-dusky.vercel.app/`, matching local commit `1d14bb5`. Those two older addresses are not domains of `faura-digital` and most likely run from the repository owner's Vercel account. Sister sites should link to `faura-digital-products-agency.vercel.app`. Telegram configuration was not rechecked: an earlier check found no environment variables on `faura-digital`, in which case its lead form returns 503. That observation predates this brief-build branch.
-- The npm v3 lockfile is tracked. Reproduce in a clean checkout with `npm ci` on Node 22.12+ (22.x).
+- Final build, 11 December 2026 (branch `andrij/final-build`): forms and prices hidden until the final version; Example block, Studio additions and an eight-question FAQ added. Brand and design are a later stage; no redesign was done. Not merged or deployed.
+- Public naming and network links follow the [dated hub contract](docs/shared-content-contract.md); this copy is the 1.3 snapshot and was not refreshed from the hub.
+- Final domain, language policy and the Vercel connection (project `faura-digital` is not linked to the repository) remain founder decisions.
+- The Example text is a translation of the MGS spec and awaits the founders' approval.
+- The npm v3 lockfile is tracked. Reproduce in a clean checkout with `npm ci` on Node 22.12+.
 
 ## 6. Verification checkpoint
 
