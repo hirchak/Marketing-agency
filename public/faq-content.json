@@ -57,6 +57,128 @@
         }
       ],
       "revision": "2026-12-04"
+    },
+    {
+      "id": "enquiries",
+      "question": "Can I send an enquiry?",
+      "aliases": [
+        "send an enquiry",
+        "enquiry",
+        "enquiries",
+        "contact",
+        "fit check",
+        "how do i start"
+      ],
+      "answer": "Not yet. Enquiries are not open, and this site collects no enquiries or contact details.",
+      "sources": [
+        {
+          "id": "enquiries-closed",
+          "heading": "Enquiries are not open yet",
+          "anchor": "#lead",
+          "passage": "This site is a preview. It does not collect enquiries, email addresses or other contact details."
+        }
+      ],
+      "revision": "2026-12-11"
+    },
+    {
+      "id": "prices",
+      "question": "Are prices published?",
+      "aliases": [
+        "prices",
+        "pricing",
+        "cost",
+        "how much"
+      ],
+      "answer": "No. Prices are not published; scope, timeline and terms are agreed per project before work begins.",
+      "sources": [
+        {
+          "id": "terms",
+          "heading": "Scope and terms",
+          "anchor": "#pricing",
+          "passage": "Scope, timeline and terms are agreed per project before work begins. No prices are published on this page."
+        }
+      ],
+      "revision": "2026-12-11"
+    },
+    {
+      "id": "example",
+      "question": "Is there an example of how the team works?",
+      "aliases": [
+        "example",
+        "case study",
+        "portfolio",
+        "cases"
+      ],
+      "answer": "Yes. One fictional example shows how a team hands work over for review. It is an illustration, not a real client.",
+      "sources": [
+        {
+          "id": "example",
+          "heading": "Example",
+          "anchor": "#example",
+          "passage": "A fictional illustration, not a real client. It has no fields and collects nothing."
+        }
+      ],
+      "revision": "2026-12-11"
+    },
+    {
+      "id": "collaborate",
+      "question": "How can I work with the studio?",
+      "aliases": [
+        "collaborate",
+        "studio",
+        "bring a skill",
+        "creators"
+      ],
+      "answer": "The studio can start a project of its own, and a founder, a specialist, another Faura agency or a community can bring a problem.",
+      "sources": [
+        {
+          "id": "studio",
+          "heading": "Build with the studio",
+          "anchor": "#studio",
+          "passage": "The studio can start a project of its own. A founder, a specialist, another Faura agency or a community can also bring a problem."
+        }
+      ],
+      "revision": "2026-12-11"
+    },
+    {
+      "id": "project-share",
+      "question": "Does the agency take a share in projects?",
+      "aliases": [
+        "revenue share",
+        "equity",
+        "joint ventures",
+        "project share"
+      ],
+      "answer": "It could, in selected projects: through revenue share, equity, joint ventures or products it creates itself. Terms are agreed per project.",
+      "sources": [
+        {
+          "id": "share",
+          "heading": "A share in selected projects",
+          "anchor": "#studio",
+          "passage": "Besides services, the agency could take part in selected projects through revenue share, equity, joint ventures or products it creates itself."
+        }
+      ],
+      "revision": "2026-12-11"
+    },
+    {
+      "id": "agencies",
+      "question": "How does Faura Digital relate to the other Faura agencies?",
+      "aliases": [
+        "other agencies",
+        "faura agencies",
+        "faura network",
+        "handoff"
+      ],
+      "answer": "If a request falls outside digital product work, Faura Digital introduces you to the Faura agency that specialises in it.",
+      "sources": [
+        {
+          "id": "agencies",
+          "heading": "One project, a team across agencies",
+          "anchor": "#studio",
+          "passage": "If your request falls outside digital product work, we introduce you to the Faura agency that specialises in it."
+        }
+      ],
+      "revision": "2026-12-11"
     }
   ]
 }

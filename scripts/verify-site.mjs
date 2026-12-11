@@ -42,6 +42,21 @@ check(/<p[^>]*>Example<\/p>/.test(example), 'the example block needs a visible "
 check(example.includes('not a real client'), 'the example must say it is not a real client');
 check(example.includes('collects nothing'), 'the example must say it collects nothing');
 
+// Step 5: FAQ of 6-8 questions; every answer is backed by a verbatim passage of the visible page and an existing anchor.
+const faq = JSON.parse(await readFile(resolve('public/faq-content.json'), 'utf8'));
+check(faq.entries.length >= 6 && faq.entries.length <= 8, `FAQ must have 6-8 entries, has ${faq.entries.length}`);
+const squash = value => value.replace(/\s+/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&');
+const pageText = squash(text);
+for (const entry of faq.entries) {
+  for (const source of entry.sources) {
+    check(pageText.includes(squash(source.passage)), `FAQ source "${source.id}" is not verbatim in the page`);
+    check(html.includes(`id="${source.anchor.slice(1)}"`), `FAQ anchor ${source.anchor} does not exist`);
+  }
+}
+const faqLd = ld['@graph'].find(node => node['@type'] === 'FAQPage');
+check(faqLd?.mainEntity.length === faq.entries.length, 'FAQPage JSON-LD must list every FAQ entry');
+check(/\/#help\)/.test(llms), 'llms.txt should link the Help section');
+
 if (failures.length) {
   console.error(failures.map(f => '✗ ' + f).join('\n'));
   process.exit(1);
