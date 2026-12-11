@@ -31,6 +31,11 @@ check(text.includes('Scope and terms'), 'the scope-and-terms line is missing');
 check(text.includes('A status is not proof. Check the evidence for yourself.'), 'the shared certification line is missing');
 check(text.includes('learn on the job through Evolara or volunteer with Faura Impact'), 'the temporary-participation line is missing');
 
+// Digital brief: Finding Creators, Learning Together, own community, project share.
+for (const needle of ['client, a partner, a team member or a joint project', 'Learning Together', 'Our own community', 'revenue share, equity, joint ventures']) {
+  check(text.includes(needle), `brief section missing: ${needle}`);
+}
+
 if (failures.length) {
   console.error(failures.map(f => '✗ ' + f).join('\n'));
   process.exit(1);
