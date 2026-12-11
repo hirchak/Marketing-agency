@@ -59,6 +59,8 @@ const copy: Record<Language, StudioCopy> = {
         body: 'If you want feedback on something you are building, describe what someone can try and the question you would like a peer to help you answer.',
       },
       { title: 'A wider creator network', body: 'Linkora profiles could help collaborators discover each other. Platum could host agency groups and tasks, Operum focused team work and Evolara shared learning.' },
+      { title: 'Working inside a business for a time', body: 'Members of different communities could work alongside a business owner for a time to improve how the business runs, or help start a new project. A team could learn on the job through Evolara or volunteer with Faura Impact on public-interest work.' },
+      { title: 'Shared certification', body: 'Each project would set its own criteria. The team responsible for that certification segment would give its opinion based on research and experience. A status is not proof. Check the evidence for yourself.' },
       { title: 'AI-native product development', body: 'Prototype with synthetic or permissioned data. Before sending information to a model, agree what can leave the product. Test outputs against examples and failure cases. A person reviews sensitive decisions and signs off before release.' },
     ],
     ecosystemLabel: 'Wider ecosystem',

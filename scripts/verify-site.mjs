@@ -27,6 +27,10 @@ check(!priced.test(llms), 'no price in llms.txt');
 check(!/"offers"|"price"|priceCurrency/i.test(JSON.stringify(ld)), 'no price in JSON-LD');
 check(text.includes('Scope and terms'), 'the scope-and-terms line is missing');
 
+// Shared ecosystem lines (hub wording, contract section "Platform roles").
+check(text.includes('A status is not proof. Check the evidence for yourself.'), 'the shared certification line is missing');
+check(text.includes('learn on the job through Evolara or volunteer with Faura Impact'), 'the temporary-participation line is missing');
+
 if (failures.length) {
   console.error(failures.map(f => '✗ ' + f).join('\n'));
   process.exit(1);
