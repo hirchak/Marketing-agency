@@ -31,7 +31,10 @@ export function structuredData(url: string) {
         itemListElement: offerCategories.flatMap(category => category.offers)
           .map((offer, index) => ({
             '@type': 'ListItem', position: index + 1,
-            item: { '@type': 'Service', name: offer.title.en, description: offer.description.en },
+            item: {
+              '@type': 'Service', name: offer.title.en, description: offer.description.en,
+              provider: { '@id': url + '#organization' },
+            },
           })),
       },
     ],

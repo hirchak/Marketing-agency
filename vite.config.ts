@@ -1,12 +1,14 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { agencies, hubUrl } from './src/data/network';
+import { offerCategories } from './src/data/offers';
 import { translations } from './src/data/translations';
 
 const siteUrl = process.env.SITE_URL ?? 'https://faura-digital-products-agency.vercel.app';
 const origin = new URL(siteUrl).origin;
 const copy = translations.en;
-const capabilities = [copy.cap_products_title, copy.cap_websites_title, copy.cap_marketing_title, copy.cap_media_title];
+// The capability names are the offer categories shown on the page.
+const capabilities = offerCategories.map(category => category.title.en);
 const stages = [copy.step_understand, copy.step_prioritize, copy.step_plan, copy.step_produce, copy.step_verify, copy.step_improve];
 
 function publicMetadata(): Plugin {
