@@ -16,7 +16,8 @@
   font-family: 'JetBrains Mono';
   src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
   font-weight: 400 700;
-  font-display: swap;
+  /* Decorative labels only: keep the fallback if the font is late, so the hero never reflows (CLS). */
+  font-display: optional;
 }
 
 /* Match fallback x-height and line metrics to the Latin web fonts. */

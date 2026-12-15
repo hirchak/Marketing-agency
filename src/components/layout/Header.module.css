@@ -188,11 +188,13 @@
   }
 }
 
-@media (max-width: 900px) {
-  :global(.app:not(.loaded)) .header { position: static; }
-  :global(.app:not(.loaded)) .container { flex-wrap: wrap; gap: .75rem; }
-  :global(.app:not(.loaded)) .mobileToggle { display: none; }
-  :global(.app:not(.loaded)) .nav {
+/* No-JS phone fallback: the inline menu is chosen by CSS before the first paint,
+   not after hydration, so the header never switches from static to fixed under the hero (CLS). */
+@media (max-width: 900px) and (scripting: none) {
+  .header { position: static; }
+  .container { flex-wrap: wrap; gap: .75rem; }
+  .mobileToggle { display: none; }
+  .nav {
     position: static;
     display: flex;
     flex-flow: row wrap;
@@ -200,6 +202,6 @@
     align-items: center;
     gap: .25rem 1rem;
   }
-  :global(.app:not(.loaded)) .navLink { font-size: 1rem; }
-  :global(.app:not(.loaded)) .mobileActions { margin: 0; }
+  .navLink { font-size: 1rem; }
+  .mobileActions { margin: 0; }
 }
